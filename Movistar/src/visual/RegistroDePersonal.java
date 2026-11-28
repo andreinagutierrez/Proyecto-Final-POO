@@ -9,6 +9,7 @@ import javax.swing.border.EmptyBorder;
 
 import logico.Administrativo;
 import logico.Comercial;
+import logico.Movistar;
 import logico.Personal;
 
 import javax.swing.JLabel;
@@ -47,28 +48,14 @@ public class RegistroDePersonal extends JFrame {
 	private JComboBox cbxZona;
 	private JComboBox cbxCargo;
 
-	/**
-	 * Launch the application.
-	 */
-	public static void main(String[] args) {
-		EventQueue.invokeLater(new Runnable() {
-			public void run() {
-				try {
-					RegistroDePersonal frame = new RegistroDePersonal();
-					frame.setVisible(true);
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-			}
-		});
-	}
+
 
 	/**
 	 * Create the frame.
 	 */
 	public RegistroDePersonal() {
 		setTitle("Registrar Personal");
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		setBounds(100, 100, 579, 600);
 		setLocationRelativeTo(null);
 		contentPane = new JPanel();
@@ -87,7 +74,7 @@ public class RegistroDePersonal extends JFrame {
 		contentPane.add(lblNewLabel_1);
 
 		JLabel lblNewLabel_2 = new JLabel("Nombre");
-		lblNewLabel_2.setBounds(36, 75, 46, 14);
+		lblNewLabel_2.setBounds(36, 75, 69, 14);
 		contentPane.add(lblNewLabel_2);
 
 		txtNombre = new JTextField();
@@ -114,12 +101,12 @@ public class RegistroDePersonal extends JFrame {
 		txtCedula.setColumns(10);
 
 		JLabel lblNewLabel_4 = new JLabel("Fecha de Nacimiento");
-		lblNewLabel_4.setBounds(303, 138, 127, 14);
+		lblNewLabel_4.setBounds(292, 138, 138, 14);
 		contentPane.add(lblNewLabel_4);
 
 		JSpinner spnNacimiento = new JSpinner();
 		spnNacimiento.setModel(new SpinnerDateModel(new Date(1795492800000L), null, null, Calendar.DAY_OF_MONTH));
-		spnNacimiento.setBounds(430, 135, 86, 20);
+		spnNacimiento.setBounds(430, 135, 109, 20);
 		contentPane.add(spnNacimiento);
 		JSpinner.DateEditor editor = new JSpinner.DateEditor(spnNacimiento, "dd/MM/yyyy");
 		spnNacimiento.setEditor(editor);
@@ -138,17 +125,17 @@ public class RegistroDePersonal extends JFrame {
 		lblNewLabel_6.setBounds(98, 232, 154, 14);
 		contentPane.add(lblNewLabel_6);
 
-		JLabel lblNewLabel_7 = new JLabel("Nombre de Usuario");
-		lblNewLabel_7.setBounds(36, 268, 127, 14);
+		JLabel lblNewLabel_7 = new JLabel("Usuario");
+		lblNewLabel_7.setBounds(36, 268, 52, 14);
 		contentPane.add(lblNewLabel_7);
 
 		txtUsuario = new JTextField();
-		txtUsuario.setBounds(138, 265, 169, 20);
+		txtUsuario.setBounds(118, 265, 169, 20);
 		contentPane.add(txtUsuario);
 		txtUsuario.setColumns(10);
 
 		JLabel lblNewLabel_8 = new JLabel("Clave");
-		lblNewLabel_8.setBounds(36, 296, 46, 14);
+		lblNewLabel_8.setBounds(42, 296, 46, 14);
 		contentPane.add(lblNewLabel_8);
 
 		JLabel lblTipoDeTrabajador = new JLabel("Tipo de Trabajador");
@@ -179,16 +166,16 @@ public class RegistroDePersonal extends JFrame {
 		});
 		rdbtnAdm.setFont(new Font("Tahoma", Font.BOLD, 11));
 		buttonGroup.add(rdbtnAdm);
-		rdbtnAdm.setBounds(321, 383, 109, 23);
+		rdbtnAdm.setBounds(321, 383, 130, 23);
 		contentPane.add(rdbtnAdm);
 
 		JLabel lblNewLabel_9 = new JLabel("Zona Asignada");
-		lblNewLabel_9.setBounds(36, 435, 148, 14);
+		lblNewLabel_9.setBounds(36, 418, 148, 14);
 		contentPane.add(lblNewLabel_9);
 
 		cbxZona = new JComboBox();
 		cbxZona.setEnabled(false);
-		cbxZona.setBounds(36, 452, 175, 20);
+		cbxZona.setBounds(36, 433, 175, 20);
 		contentPane.add(cbxZona);
 
 		JLabel lblNewLabel_10 = new JLabel("Departamento");
@@ -215,8 +202,8 @@ public class RegistroDePersonal extends JFrame {
 			public void actionPerformed(ActionEvent arg0) {
 				int opcion = JOptionPane.showConfirmDialog(
 						null,
-						"¿Está seguro de que desea cancelar el registro?",
-						"Confirmar cancelación",
+						"ï¿½Estï¿½ seguro de que desea cancelar el registro?",
+						"Confirmar cancelaciï¿½n",
 						JOptionPane.YES_NO_OPTION,
 						JOptionPane.WARNING_MESSAGE
 						);
@@ -256,6 +243,8 @@ public class RegistroDePersonal extends JFrame {
 				    String zona = cbxZona.getSelectedItem().toString();
 				    String tipo = rdtbnComercial.getText();
 				    nuevoPersonal = new Comercial(1, nombre, apellidos, cedula, fechaNac, correo, "", 0.0, true, usuario, clave, null,0.0, zona, 0.0, tipo);
+				    Movistar.getInstance().registrarPersonal(nuevoPersonal);
+				    Movistar.getInstance().guardarDatos();
 
 				} else if (rdbtnAdm.isSelected()) {
 					String tipo = rdbtnAdm.getText(); 
@@ -267,6 +256,8 @@ public class RegistroDePersonal extends JFrame {
 				        return;
 				    }
 				    nuevoPersonal = new Administrativo(1, nombre, apellidos, cedula, fechaNac, correo,"", 0.0, true, usuario, clave, null,departamento, cargo, tipo);
+				    Movistar.getInstance().registrarPersonal(nuevoPersonal);
+				    Movistar.getInstance().guardarDatos();
 				}
 			}
 			
@@ -275,7 +266,7 @@ public class RegistroDePersonal extends JFrame {
 		contentPane.add(btnRegistrar);
 
 		pwClave = new JPasswordField();
-		pwClave.setBounds(138, 293, 169, 20);
+		pwClave.setBounds(118, 293, 169, 20);
 		contentPane.add(pwClave);
 	}
 }

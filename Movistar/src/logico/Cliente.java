@@ -9,22 +9,44 @@ public class Cliente implements Serializable{
 	private int id;
 	private String nombre;
 	private String apeliidos;
+	private String cedula;
 	private String telefono;
-	private String direccion;
 	private double deuda;
 	private ArrayList<Plan> planesContratados;
 	private boolean contratoActivo;
+	private String usuario;
+	private String clave;
 
-	public Cliente(int id, String nombre, String apeliidos, String telefono, String direccion, double deuda) {
+	public Cliente(int id, String nombre, String apeliidos, String cedula, String telefono, double deuda, String usuario, String clave) {
 		super();
 		this.id = id;
 		this.nombre = nombre;
 		this.apeliidos = apeliidos;
+		this.cedula = cedula;
 		this.telefono = telefono;
-		this.direccion = direccion;
 		this.deuda = deuda;
 		this.planesContratados = new ArrayList<>();
 		this.contratoActivo = true;
+		this.usuario = usuario;
+		this.clave = clave;
+	}
+	public String getCedula() {
+		return cedula;
+	}
+	public void setCedula(String cedula) {
+		this.cedula = cedula;
+	}
+	public String getUsuario() {
+		return usuario;
+	}
+	public void setUsuario(String usuario) {
+		this.usuario = usuario;
+	}
+	public String getClave() {
+		return clave;
+	}
+	public void setClave(String clave) {
+		this.clave = clave;
 	}
 
 	public String getNombre() {
@@ -49,14 +71,6 @@ public class Cliente implements Serializable{
 
 	public void setTelefono(String telefono) {
 		this.telefono = telefono;
-	}
-
-	public String getDireccion() {
-		return direccion;
-	}
-
-	public void setDireccion(String direccion) {
-		this.direccion = direccion;
 	}
 
 	public double getDeuda() {

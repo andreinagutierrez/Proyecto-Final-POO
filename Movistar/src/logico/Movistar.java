@@ -22,6 +22,7 @@ public class Movistar implements Serializable{
 	private ArrayList<Factura> lasFacturas;
 	private ArrayList<Servicio> losServicios;
 	private static Personal usuarioActual;
+	private static Cliente clienteActual;
 	
 	public Movistar() {
 		super();
@@ -42,18 +43,69 @@ public class Movistar implements Serializable{
 		instancia = nueva;
 		
 	}
-	
+	public static void setUsuarioActual(Personal p) {
+		usuarioActual = p;
+	}
+	public static void setClienteActual(Cliente c) {
+		clienteActual = c;
+	}
 	public static Personal getUsuarioActual() {
 		return usuarioActual;
 	}
+	public static Cliente getClienteActual() {
+		return clienteActual;
+	}
 
 	public boolean confirmarSesion(String user, String clave) {
+		if(user == null || clave == null) {
+			return false;
+		}
 		for(Personal p: losEmpleados) {
 			if (user.equals(p.getUsuario()) && clave.equals(p.getClave()) && p.isEstado()) {
 				usuarioActual = p;
+				clienteActual = null;
 				return true;
 			}
 		}
+		for(Cliente c: losClientes) {
+			if(user.equals(c.getUsuario()) && clave.equals(c.getClave()) && c.isContratoActivo()) {
+				clienteActual = c;
+				usuarioActual = null;
+				return true;
+			}
+		}
+		return false;
+	}
+	public boolean existeUsuario(String usuario, Cliente actual, Personal emp) {
+		if (usuario == null || usuario.trim().isEmpty()) {
+			return false;
+		}
+		String buscar = usuario.trim();
+
+		for (Cliente c : losClientes) {
+			if (c == null || c.getUsuario() == null) {
+				continue;
+			}
+			if (actual != null && c.getId() == actual.getId()) {
+				continue;
+			}
+			if (c.getUsuario().equalsIgnoreCase(buscar)) {
+				return true;
+			}
+		}
+
+		for (Personal p : losEmpleados) {
+			if (p == null || p.getUsuario() == null) {
+				continue;
+			}
+			if (emp != null && p.getId() == emp.getId()) {
+				continue;
+			}
+			if (p.getUsuario().equalsIgnoreCase(buscar)) {
+				return true;
+			}
+		}
+
 		return false;
 	}
 	
@@ -102,9 +154,8 @@ public class Movistar implements Serializable{
 		plan.agregarServicio(cable);
 		plan.agregarServicio(telefono);
 		this.registrarPlan(plan);
-		Sucursal sucu = new Sucursal(1, "Manoguayabo", "Manoguayabo??");
-		Administrativo admin = new Administrativo(1, "John", "Doeee", "402182392", new Date(), "dumb@gmail.com",
-		        "8081031", 500, true, "admin", "admin", sucu, "no se", "no se tampoco", "ni idea");
+		Administrativo admin = new Administrativo(1, "John", "Doe", "402182392", new Date(), "dumb@gmail.com",
+		        "8081031", 500, true, "admin", "admin", "La Vega", "no se", "no se tampoco", "ni idea");
 		this.losEmpleados.add(admin);
 			
 	}
@@ -143,7 +194,7 @@ public class Movistar implements Serializable{
 	        aux.setNombre(c.getNombre());
 	        aux.setApeliidos(c.getApeliidos());
 	        aux.setTelefono(c.getTelefono());
-	        aux.setDireccion(c.getDireccion());
+	        aux.setCedula(c.getCedula());
 	        return true;
 	    }
 	    return false;
@@ -516,7 +567,7 @@ public class Movistar implements Serializable{
 	    return resultados;
 	}
 	
-	public ArrayList<Factura> reportePorLocal(Sucursal sucursal) {
+	public ArrayList<Factura> reportePorLocal(String sucursal) {
 	    ArrayList<Factura> resultadosLocal = new ArrayList<>();
 
 	    if (sucursal == null) {

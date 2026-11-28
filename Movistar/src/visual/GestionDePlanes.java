@@ -45,18 +45,6 @@ public class GestionDePlanes extends JDialog {
 	private ArrayList<Servicio> PaquetePlan = new ArrayList<>();
 	private JTable table_Plan_Lista;
 
-	/**
-	 * Launch the application.
-	 */
-	public static void main(String[] args) {
-		try {
-			GestionDePlanes dialog = new GestionDePlanes();
-			dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
-			dialog.setVisible(true);
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-	}
 
 	/**
 	 * Create the dialog.
@@ -237,7 +225,7 @@ public class GestionDePlanes extends JDialog {
 		        
 		        JOptionPane.showMessageDialog(null,
 		                "Plan registrado\nID: " + id + "\nPrecio: " + precio,
-		                "Información", JOptionPane.INFORMATION_MESSAGE);
+		                "Informaciï¿½n", JOptionPane.INFORMATION_MESSAGE);
 			}
 		});
 		btnRegistrar.setBounds(424, 336, 97, 25);
@@ -282,7 +270,7 @@ public class GestionDePlanes extends JDialog {
 		        String nombre = (String) table_Plan_Lista.getValueAt(index, 1);
 
 		        int opcion = JOptionPane.showConfirmDialog(null,
-		                "¿Eliminar el plan " + nombre + "?", "Confirmar",
+		                "ï¿½Eliminar el plan " + nombre + "?", "Confirmar",
 		                JOptionPane.YES_NO_OPTION);
 		        if (opcion != JOptionPane.YES_OPTION) {
 		            return;
@@ -295,7 +283,7 @@ public class GestionDePlanes extends JDialog {
 		            JOptionPane.showMessageDialog(null, "Plan eliminado");
 		        } else {
 		            JOptionPane.showMessageDialog(null,
-		                    "No se pudo eliminar el plan. Puede que algún cliente lo tenga contratado.");
+		                    "No se pudo eliminar el plan. Puede que algï¿½n cliente lo tenga contratado.");
 		        }
 		    }
 		});
@@ -343,10 +331,10 @@ public class GestionDePlanes extends JDialog {
 	            } else if (aux instanceof Internet) {
 	                tipo = "Internet";
 	            } else {
-	                tipo = "Teléfono";
+	                tipo = "Telï¿½fono";
 	            }
 	            row[2] = tipo;
-	            row[3] = aux.getPrecioIndividual();
+	            row[3] = aux.calcularPrecio();
 	            modelDisp.addRow(row);
 	        }
 	    }
@@ -364,18 +352,21 @@ public class GestionDePlanes extends JDialog {
 	            } else if (aux instanceof Internet) {
 	                tipo = "Internet";
 	            } else {
-	                tipo = "Teléfono";
+	                tipo = "Telï¿½fono";
 	            }
 	            row[2] = tipo;
-	            row[3] = aux.getPrecioIndividual();
+	            row[3] = aux.calcularPrecio();
 			  modelPlan.addRow(row);
 		}
 	}
 	
 	private void actualizarTotal() {
-	    float total = 0;
+	    double total = 0;
 	    for (Servicio s : PaquetePlan) {
-	        total += s.getPrecioIndividual();
+	        total += s.calcularPrecio();
+	    }
+	    if(PaquetePlan.size() >= 2) {
+	    	total = total * 0.9;
 	    }
 	    txtPrecio.setText(String.format("%.2f", total));
 	}

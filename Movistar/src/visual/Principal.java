@@ -9,12 +9,21 @@ import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
+
+import logico.Cliente;
+import logico.Comercial;
+import logico.Movistar;
+import logico.Personal;
+
 import javax.swing.JMenuBar;
 import javax.swing.JMenu;
 import javax.swing.JPopupMenu;
 import java.awt.Component;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+
 import javax.swing.JMenuItem;
 import javax.swing.JLabel;
 import java.awt.Font;
@@ -29,24 +38,17 @@ public class Principal extends JFrame {
 	private Dimension dim;
 	private JPopupMenu popupMenu;
 	private JPopupMenu popupMenu_Plan_Servicio;
-
-	/**
-	 * Launch the application.
-	 */
-	public static void main(String[] args) {
-		try {
-			Principal dialog = new Principal();
-			dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
-			dialog.setVisible(true);
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-	}
-
 	/**
 	 * Create the dialog.
 	 */
 	public Principal() {
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		addWindowListener(new WindowAdapter() {
+			@Override
+			public void windowClosing(WindowEvent e) {
+				Movistar.getInstance().guardarDatos();
+			}
+		});
 		setTitle("Pantalla Principal - Movistar");
 		setBounds(100, 100, 1034, 618);
 		
@@ -71,18 +73,18 @@ public class Principal extends JFrame {
 			contentPanel.add(lblNewLabel_1);
 		}
 		
-		JButton btnNewButton = new JButton("Gesti\u00F3n de Personal");
-		btnNewButton.addActionListener(new ActionListener() {
+		JButton btnGestionPersonal = new JButton("Gesti\u00F3n de Personal");
+		btnGestionPersonal.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
-				popupMenu.show(btnNewButton, 0, btnNewButton.getHeight());
+				popupMenu.show(btnGestionPersonal, 0, btnGestionPersonal.getHeight());
 			}
 		});
-		btnNewButton.setFont(new Font("Tahoma", Font.BOLD, 11));
-		btnNewButton.setBounds(68, 217, 157, 23);
-		contentPanel.add(btnNewButton);
+		btnGestionPersonal.setFont(new Font("Tahoma", Font.BOLD, 11));
+		btnGestionPersonal.setBounds(68, 217, 157, 23);
+		contentPanel.add(btnGestionPersonal);
 		
 		popupMenu = new JPopupMenu();
-		addPopup(btnNewButton, popupMenu);
+		addPopup(btnGestionPersonal, popupMenu);
 		
 		JMenuItem mntmNewMenuItem = new JMenuItem("Registrar Personal");
 		mntmNewMenuItem.addActionListener(new ActionListener() {
@@ -97,10 +99,49 @@ public class Principal extends JFrame {
 		JMenuItem mntmNewMenuItem_1 = new JMenuItem("Lista de Personal");
 		popupMenu.add(mntmNewMenuItem_1);
 		
+		
+		JPopupMenu popupMenu_1 = new JPopupMenu();
 		JButton btnControlDeClientes = new JButton("Control de Clientes");
+		addPopup(btnControlDeClientes, popupMenu_1);
+		btnControlDeClientes.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				popupMenu_1.show(btnControlDeClientes, 0, btnControlDeClientes.getHeight());
+			}
+		});
 		btnControlDeClientes.setFont(new Font("Tahoma", Font.BOLD, 11));
 		btnControlDeClientes.setBounds(68, 251, 157, 23);
 		contentPanel.add(btnControlDeClientes);
+		
+		JMenuItem mntmNewMenuItem_4 = new JMenuItem("Registrar Cliente");
+		mntmNewMenuItem_4.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				RegistroCliente dialog = new RegistroCliente();
+				dialog.setLocationRelativeTo(null);
+				dialog.setModal(true);
+				dialog.setVisible(true);
+			}
+		});
+		popupMenu_1.add(mntmNewMenuItem_4);
+		
+		JMenuItem mntmNewMenuItem_5 = new JMenuItem("Gestión de Clientes");
+		mntmNewMenuItem_5.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if(Movistar.getInstance().getLosClientes().isEmpty()) {
+					javax.swing.JOptionPane.showMessageDialog(
+							null,
+							"No hay clientes registrados.",
+							"Aviso",
+							javax.swing.JOptionPane.INFORMATION_MESSAGE
+						);
+						return;
+				}
+				GestionCliente dialogCliente = new GestionCliente();
+				dialogCliente.setLocationRelativeTo(null);
+				dialogCliente.setModal(true);
+				dialogCliente.setVisible(true);
+			}
+		});
+		popupMenu_1.add(mntmNewMenuItem_5);
 		
 		popupMenu_Plan_Servicio = new JPopupMenu();
 		
@@ -152,36 +193,46 @@ public class Principal extends JFrame {
 		btnReportes.setBounds(68, 391, 157, 23);
 		contentPanel.add(btnReportes);
 		
-		JButton btnNewButton_1 = new JButton("Salir");
-		btnNewButton_1.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent arg0) {
-				dispose();
-			}
-		});
-		btnNewButton_1.setBounds(904, 545, 89, 23);
-		contentPanel.add(btnNewButton_1);
-		
-		JLabel lblNewLabel_2 = new JLabel("New label");
+		JLabel lblNewLabel_2 = new JLabel("");
 		lblNewLabel_2.setIcon(new ImageIcon(Principal.class.getResource("/images/imagenderecha.png")));
 		lblNewLabel_2.setBounds(364, 132, 612, 404);
 		contentPanel.add(lblNewLabel_2);
 		
-		JButton btnNewButton_2 = new JButton("Iniciar Sesi\u00F3n");
+		JButton btnNewButton_2 = new JButton("Sesión");
 		btnNewButton_2.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
-				login ventanaLogin = new login();
+				SesionActual ventanaLogin = new SesionActual();
 				ventanaLogin.setLocationRelativeTo(null);
 				ventanaLogin.setVisible(true);
 			}
 		});
-		btnNewButton_2.setBounds(838, 91, 127, 23);
+		btnNewButton_2.setBounds(866, 79, 127, 23);
 		contentPanel.add(btnNewButton_2);
 		
 		JLabel lblNewLabel_3 = new JLabel("New label");
-		lblNewLabel_3.setIcon(new ImageIcon(Principal.class.getResource("/images/user.png")));
-		lblNewLabel_3.setBounds(802, 81, 37, 43);
+		lblNewLabel_3.setIcon(new ImageIcon(Principal.class.getResource("/images/useridk.png")));
+		lblNewLabel_3.setBounds(838, 68, 37, 43);
 		contentPanel.add(lblNewLabel_3);
+		
+		
+		
+		Cliente cli = Movistar.getClienteActual();
+		Personal emp = Movistar.getUsuarioActual();
+		if(emp != null) {
+			if(emp instanceof Comercial) {
+				btnGestionPersonal.setEnabled(false);
+				btnReportes.setEnabled(false);
+				
+			}
+		}else if(cli != null) {
+			btnGestionPersonal.setEnabled(false);
+			btnReportes.setEnabled(false);
+			btnControlDeClientes.setEnabled(false);
+			btnPlanesYServicios.setEnabled(false);
+			btnFacturacin.setEnabled(false);
+		}
 	}
+	
 	private static void addPopup(Component component, final JPopupMenu popup) {
 	}
 }

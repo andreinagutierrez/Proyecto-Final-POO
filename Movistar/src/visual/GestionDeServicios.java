@@ -54,18 +54,6 @@ public class GestionDeServicios extends JDialog {
 	public static DefaultTableModel model;
 	public static Object row[];
 
-	/**
-	 * Launch the application.
-	 */
-	public static void main(String[] args) {
-		try {
-			GestionDeServicios dialog = new GestionDeServicios();
-			dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
-			dialog.setVisible(true);
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-	}
 
 	/**
 	 * Create the dialog.
@@ -148,7 +136,7 @@ public class GestionDeServicios extends JDialog {
 				cl.show(panelCambiante, tipoSeleccionado);
 			}
 		});
-		comboBox_Tipo.setModel(new DefaultComboBoxModel(new String[] {"<<Seleccione>>", "Teléfono", "Cable", "Internet"}));
+		comboBox_Tipo.setModel(new DefaultComboBoxModel(new String[] {"<<Seleccione>>", "Telï¿½fono", "Cable", "Internet"}));
 		comboBox_Tipo.setBounds(421, 324, 138, 22);
 		contentPanel.add(comboBox_Tipo);
 		
@@ -192,7 +180,7 @@ public class GestionDeServicios extends JDialog {
 		            } else {
 		                String numero = txtNumTelefonico.getText().trim();
 		                if (numero.isEmpty()) {
-		                    JOptionPane.showMessageDialog(null, "Escribe el número telefónico");
+		                    JOptionPane.showMessageDialog(null, "Escribe el nï¿½mero telefï¿½nico");
 		                    return;
 		                }
 		                int minutos = Integer.parseInt(txtCantMinutos.getText().trim());
@@ -209,7 +197,7 @@ public class GestionDeServicios extends JDialog {
 		            JOptionPane.showMessageDialog(null, "Servicio registrado");
 		        } catch (NumberFormatException ex) {
 		            JOptionPane.showMessageDialog(null,
-		                    "Revisa que el precio, los canales, las velocidades y los minutos sean números");
+		                    "Revisa que el precio, los canales, las velocidades y los minutos sean nï¿½meros");
 		        }
 			}
 		});
@@ -238,7 +226,7 @@ public class GestionDeServicios extends JDialog {
 		panel_Vacio.setLayout(null);
 		
 		JPanel panel_Telefonico = new JPanel();
-		panelCambiante.add(panel_Telefonico, "Teléfono");
+		panelCambiante.add(panel_Telefonico, "Telï¿½fono");
 		panel_Telefonico.setLayout(null);
 		
 		JLabel label_4 = new JLabel("Numero Tel\u00E9fonico:");
@@ -319,10 +307,10 @@ public class GestionDeServicios extends JDialog {
 	            } else if (aux instanceof Internet) {
 	                tipo = "Internet";
 	            } else {
-	                tipo = "Teléfono";
+	                tipo = "Telï¿½fono";
 	            }
 	            row[2] = tipo;
-	            row[3] = aux.getPrecioIndividual();
+	            row[3] = aux.calcularPrecio();
 	            model.addRow(row);
 	    }
 	}

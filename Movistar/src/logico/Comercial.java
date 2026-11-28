@@ -10,7 +10,7 @@ public class Comercial extends Personal {
 	private double ventasAcumuladas;
 
 	public Comercial(int id, String nombre, String apellidos, String cedula, Date fechaNacimiento, String correo,
-			String telefono, double salarioBase, boolean estado, String usuario, String clave, Sucursal sucursal,
+			String telefono, double salarioBase, boolean estado, String usuario, String clave, String sucursal,
 			double comision, String zonaAsignada, double ventasAcumuladas, String tipo) {
 		super(id, nombre, apellidos, cedula, fechaNacimiento, correo, telefono, salarioBase, estado, usuario, clave,
 				sucursal, tipo);

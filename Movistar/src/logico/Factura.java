@@ -11,7 +11,7 @@ public class Factura implements Serializable{
 	private Date fechaEmision;
 	private Cliente cliente;
 	private Comercial vendedor;
-	private Sucursal sucursal;
+	private String sucursal;
 	private ArrayList<Plan> planesFacturados;
 	private double montoTotal;
 	private boolean pagada;
@@ -35,7 +35,7 @@ public class Factura implements Serializable{
 		}
 		return total;
 	}
-	public Sucursal getSucursal() {
+	public String getSucursal() {
 		return sucursal;
 	}
 	public int getId() {

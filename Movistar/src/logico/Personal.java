@@ -17,11 +17,11 @@ public abstract class Personal implements Serializable{
 	protected boolean estado;
 	protected String usuario;
 	protected String clave;
-	protected Sucursal sucursal;
+	protected String sucursal;
 	protected String tipo;
 	
 	public Personal(int id, String nombre, String apellidos, String cedula, Date fechaNacimiento, String correo,
-			String telefono, double salarioBase, boolean estado, String usuario, String clave, Sucursal sucursal, String tipo) {
+			String telefono, double salarioBase, boolean estado, String usuario, String clave, String sucursal, String tipo) {
 		super();
 		this.id = id;
 		this.nombre = nombre;
@@ -118,11 +118,11 @@ public abstract class Personal implements Serializable{
 		this.clave = clave;
 	}
 
-	public void setSucursal(Sucursal sucursal) {
+	public void setSucursal(String sucursal) {
 		this.sucursal = sucursal;
 	}
 
-	public Sucursal getSucursal() {
+	public String getSucursal() {
 		return sucursal;
 	}
 
