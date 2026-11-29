@@ -54,7 +54,7 @@ public class GestionCliente extends JDialog {
 		modeloTabla.addColumn("Apellidos");
 		modeloTabla.addColumn("Deuda");
 		modeloTabla.addColumn("Estado");
-		setTitle("Gestión de Clientes");
+		setTitle("Gesti\u00F3n de Clientes");
 		setBounds(100, 100, 750, 450);
 		getContentPane().setLayout(new BorderLayout());
 		contentPanel.setBorder(new EmptyBorder(5, 5, 5, 5));

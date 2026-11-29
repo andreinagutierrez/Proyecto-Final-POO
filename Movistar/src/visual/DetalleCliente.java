@@ -70,7 +70,7 @@ public class DetalleCliente extends JDialog {
 		modeloDisponibles.addColumn("Precio");
 		setTitle("Detalle Cliente");
 		this.cliente = cliente;
-		setBounds(100, 100, 791, 490);
+		setBounds(100, 100, 824, 490);
 		getContentPane().setLayout(new BorderLayout());
 		contentPanel.setBorder(new EmptyBorder(5, 5, 5, 5));
 		getContentPane().add(contentPanel, BorderLayout.CENTER);
@@ -186,13 +186,13 @@ public class DetalleCliente extends JDialog {
 		textApellido = new JTextField();
 		textApellido.setColumns(10);
 		
-		JLabel lblCdula = new JLabel("Cédula");
+		JLabel lblCdula = new JLabel("C\u00E9dula");
 		
 		textCedula = new JTextField();
 		textCedula.setEditable(false);
 		textCedula.setColumns(10);
 		
-		JLabel lblTelefono = new JLabel("Teléfono");
+		JLabel lblTelefono = new JLabel("Tel\u00E9fono");
 		
 		textTelefono = new JTextField();
 		textTelefono.setColumns(10);
@@ -205,7 +205,7 @@ public class DetalleCliente extends JDialog {
 		textUsuario = new JTextField();
 		textUsuario.setColumns(10);
 		
-		JLabel lblContrasea = new JLabel("Contraseña");
+		JLabel lblContrasea = new JLabel("Contrase\u00F1a");
 		
 		passwordField = new JPasswordField();
 		textNombre.setText(cliente.getNombre());

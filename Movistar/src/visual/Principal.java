@@ -30,6 +30,7 @@ import java.awt.Font;
 import javax.swing.ImageIcon;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
+import java.awt.SystemColor;
 
 public class Principal extends JFrame {
 
@@ -57,6 +58,7 @@ public class Principal extends JFrame {
 		setLocationRelativeTo(null);
 		
 		getContentPane().setLayout(new BorderLayout());
+		contentPanel.setBackground(SystemColor.inactiveCaptionBorder);
 		contentPanel.setBorder(new EmptyBorder(5, 5, 5, 5));
 		getContentPane().add(contentPanel, BorderLayout.CENTER);
 		contentPanel.setLayout(null);
@@ -123,7 +125,7 @@ public class Principal extends JFrame {
 		});
 		popupMenu_1.add(mntmNewMenuItem_4);
 		
-		JMenuItem mntmNewMenuItem_5 = new JMenuItem("Gestión de Clientes");
+		JMenuItem mntmNewMenuItem_5 = new JMenuItem("Gesti\u00F3n de Clientes");
 		mntmNewMenuItem_5.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if(Movistar.getInstance().getLosClientes().isEmpty()) {
@@ -158,24 +160,37 @@ public class Principal extends JFrame {
 		
 		addPopup(btnPlanesYServicios, popupMenu_Plan_Servicio);
 		
-		JMenuItem mntmNewMenuItem_2 = new JMenuItem("Gesti\u00F3n de Servicios");
-		mntmNewMenuItem_2.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				GestionDeServicios servicios = new GestionDeServicios();
-				servicios.setLocationRelativeTo(null); 
-				servicios.setVisible(true);
-			}
-		});
-		popupMenu_Plan_Servicio.add(mntmNewMenuItem_2);
-		
 		JMenuItem mntmNewMenuItem_3 = new JMenuItem("Gesti\u00F3n de Planes");
 		mntmNewMenuItem_3.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				GestionDePlanes planes = new GestionDePlanes();
+				GestionDePlanes planes = new GestionDePlanes(null);
 				planes.setLocationRelativeTo(null); 
 				planes.setVisible(true);
 			}
 		});
+		
+		JMenu mnNewMenu = new JMenu("Gesti\u00F3n de Servicios");
+		popupMenu_Plan_Servicio.add(mnNewMenu);
+		
+		JMenuItem mntmNewMenuItem_2 = new JMenuItem("Registrar Servicios");
+		mntmNewMenuItem_2.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				GestionDeServicios servicios = new GestionDeServicios(null);
+				servicios.setLocationRelativeTo(null); 
+				servicios.setVisible(true);
+			}
+		});
+		mnNewMenu.add(mntmNewMenuItem_2);
+		
+		JMenuItem mntmNewMenuItem_6 = new JMenuItem("Listado de Servicios");
+		mntmNewMenuItem_6.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				ListServicios listado = new ListServicios();
+				listado.setLocationRelativeTo(null); 
+				listado.setVisible(true);
+			}
+		});
+		mnNewMenu.add(mntmNewMenuItem_6);
 		popupMenu_Plan_Servicio.add(mntmNewMenuItem_3);
 		
 		JButton btnFacturacin = new JButton("Facturaci\u00F3n");
@@ -198,7 +213,7 @@ public class Principal extends JFrame {
 		lblNewLabel_2.setBounds(364, 132, 612, 404);
 		contentPanel.add(lblNewLabel_2);
 		
-		JButton btnNewButton_2 = new JButton("Sesión");
+		JButton btnNewButton_2 = new JButton("Sesi\u00F3n");
 		btnNewButton_2.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				SesionActual ventanaLogin = new SesionActual();

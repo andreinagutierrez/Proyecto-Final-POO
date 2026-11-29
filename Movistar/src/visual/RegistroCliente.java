@@ -52,7 +52,7 @@ public class RegistroCliente extends JDialog {
 		textApellidos = new JTextField();
 		textApellidos.setColumns(10);
 
-		JLabel lblCdula = new JLabel("Cédula");
+		JLabel lblCdula = new JLabel("C\u00E9dula");
 
 		textCedula = new JTextField();
 		textCedula.setColumns(10);
