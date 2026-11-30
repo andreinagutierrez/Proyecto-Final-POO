@@ -194,9 +194,80 @@ public class Principal extends JFrame {
 		popupMenu_Plan_Servicio.add(mntmNewMenuItem_3);
 		
 		JButton btnFacturacin = new JButton("Facturaci\u00F3n");
+
 		btnFacturacin.setFont(new Font("Tahoma", Font.BOLD, 11));
 		btnFacturacin.setBounds(68, 323, 157, 23);
 		contentPanel.add(btnFacturacin);
+
+		JPopupMenu popupMenuFacturas = new JPopupMenu();
+		addPopup(btnFacturacin, popupMenuFacturas);
+
+		JMenuItem itemFacturasLista = new JMenuItem("Listar Facturas");
+		itemFacturasLista.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if (Movistar.getInstance().getLasFacturas().isEmpty()) {
+					javax.swing.JOptionPane.showMessageDialog(
+						null,
+						"No hay facturas registradas.",
+						"Aviso",
+						javax.swing.JOptionPane.INFORMATION_MESSAGE
+					);
+					return;
+				}
+				ListarFacturas listar = new ListarFacturas();
+				listar.setLocationRelativeTo(null);
+				listar.setVisible(true);
+			}
+		});
+		
+		JMenu menuGenerarFacturas = new JMenu("Generar Facturas");
+				
+		JMenuItem itemGenerarMes = new JMenuItem("Generar Facturas del Mes");
+		itemGenerarMes.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					
+					int opcion = javax.swing.JOptionPane.showConfirmDialog(
+							Principal.this,
+							"Se generaran las facturas faltantes del mes actual.\n\n"
+							+ "Aviso: Esta accion puede desactivar contratos.\n\n\n"
+							+ "Desea continuar?",
+							"Confirmar",
+							javax.swing.JOptionPane.YES_NO_OPTION
+						);
+
+						if (opcion == javax.swing.JOptionPane.YES_OPTION) {
+							
+							for(Cliente c: Movistar.getInstance().getLosClientes()) {
+								Movistar.getInstance().generarFactura(c.getId(), Movistar.getUsuarioActual().getId());
+							}
+							Movistar.getInstance().guardarDatos();
+							javax.swing.JOptionPane.showMessageDialog(
+								Principal.this,
+								"Proceso completado.",
+								"Facturación",
+								javax.swing.JOptionPane.INFORMATION_MESSAGE
+							);
+						}
+						}
+				});
+						
+		JMenuItem itemGenerarSeleccion = new JMenuItem("Generar Seleccion");
+		itemGenerarSeleccion.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+						// TODO xd
+						}
+				});
+								
+		menuGenerarFacturas.add(itemGenerarMes);
+		menuGenerarFacturas.add(itemGenerarSeleccion);
+		popupMenuFacturas.add(menuGenerarFacturas);
+		popupMenuFacturas.add(itemFacturasLista);
+
+		btnFacturacin.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				popupMenuFacturas.show(btnFacturacin, 0, btnFacturacin.getHeight());
+			}
+		});
 		
 		JButton btnConsultas = new JButton("Consultas");
 		btnConsultas.setFont(new Font("Tahoma", Font.BOLD, 11));

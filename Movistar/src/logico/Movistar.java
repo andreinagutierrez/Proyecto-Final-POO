@@ -399,12 +399,12 @@ public class Movistar implements Serializable{
 	
 	public Factura generarFactura(int idCliente, int idVendedor) {
 	    Cliente cliente = buscarCliente(idCliente);
-	    Personal p = buscarEmpleado(idVendedor);
+	    Personal vendedor = buscarEmpleado(idVendedor);
 	    Calendar hoy = Calendar.getInstance();
 	    int mes = hoy.get(Calendar.MONTH) + 1;
 	    int anio = hoy.get(Calendar.YEAR);
 
-	    if (cliente == null || !(p instanceof Comercial)) {
+	    if (cliente == null || vendedor == null) {
 	        return null;
 	    }
 	    
@@ -425,12 +425,12 @@ public class Movistar implements Serializable{
 	    	return null;
 	    }
 
-	    Comercial vendedor = (Comercial) p;
-
-	    Factura f = new Factura(lasFacturas.size() + 1, new Date(), cliente, vendedor);
+	    Factura f = new Factura(lasFacturas.size() + 1, cliente, vendedor);
 	    lasFacturas.add(f);
 	    cliente.aumentarDeuda(f.getMontoTotal());
-	    vendedor.registrarVenta(f.getMontoTotal());
+	    if(vendedor instanceof Comercial) {
+	    	((Comercial)vendedor).registrarVenta(f.getMontoTotal());
+	    }
 	    return f;
 	}
 	
@@ -441,7 +441,7 @@ public class Movistar implements Serializable{
 			return false;
 		}
 		
-		busqueda.setPagada(true);
+		busqueda.marcarPagada();
 		busqueda.getCliente().reducirDeuda(busqueda.getMontoTotal());
 		return true;
 		
@@ -450,6 +450,7 @@ public class Movistar implements Serializable{
 	public int contarFacturasPendientes(int idCliente) {
 		int contador = 0;
 		for(Factura f: lasFacturas) {
+			f.actualizarVencimiento(null);
 			if(f.getCliente().getId() == idCliente && !f.isPagada()) {
 				contador++;
 			}

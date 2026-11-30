@@ -47,6 +47,7 @@ public class DetalleCliente extends JDialog {
 	private ArrayList<Plan> disponiblesVista = new ArrayList<>();
 	 
 	public DetalleCliente(java.awt.Window owner, Cliente cliente) {
+		
 		super(owner);
 		setModal(true);
 		setLocationRelativeTo(owner);
@@ -214,6 +215,57 @@ public class DetalleCliente extends JDialog {
 		textTelefono.setText(cliente.getTelefono());
 		textUsuario.setText(cliente.getUsuario());
 		passwordField.setText(cliente.getClave());
+		
+		JButton btnNewButton;
+		if(cliente.isContratoActivo()) {
+		btnNewButton = new JButton("Desactivar Contrato");
+		btnNewButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				int opcion = JOptionPane.showConfirmDialog(
+					DetalleCliente.this,
+					"¿Seguro que deseas desactivar el contrato de este cliente?",
+					"Confirmar desactivación",
+					JOptionPane.YES_NO_OPTION
+				);
+
+				if (opcion == JOptionPane.YES_OPTION) {
+					Movistar.getInstance().cancelarContrato(cliente.getId());
+					Movistar.getInstance().guardarDatos();
+					JOptionPane.showMessageDialog(
+						DetalleCliente.this,
+						"Cliente desactivado.",
+						"Listo",
+						JOptionPane.INFORMATION_MESSAGE
+					);
+					dispose();
+				}
+			}
+		});
+		}else {
+			btnNewButton = new JButton("Activar Contrato");
+			btnNewButton.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					int opcion = JOptionPane.showConfirmDialog(
+						DetalleCliente.this,
+						"¿Seguro que deseas activar el contrato de este cliente?",
+						"Confirmar activacion",
+						JOptionPane.YES_NO_OPTION
+					);
+
+					if (opcion == JOptionPane.YES_OPTION) {
+						Movistar.getInstance().renovarContrato(cliente.getId());
+						Movistar.getInstance().guardarDatos();
+						JOptionPane.showMessageDialog(
+							DetalleCliente.this,
+							"Cliente activado.",
+							"Listo",
+							JOptionPane.INFORMATION_MESSAGE
+						);
+						dispose();
+					}
+				}
+			});
+		}
 		GroupLayout gl_panel = new GroupLayout(panel);
 		gl_panel.setHorizontalGroup(
 			gl_panel.createParallelGroup(Alignment.TRAILING)
@@ -247,6 +299,9 @@ public class DetalleCliente extends JDialog {
 							.addPreferredGap(ComponentPlacement.RELATED)
 							.addComponent(passwordField)))
 					.addContainerGap(22, Short.MAX_VALUE))
+				.addGroup(gl_panel.createSequentialGroup()
+					.addContainerGap(177, Short.MAX_VALUE)
+					.addComponent(btnNewButton))
 		);
 		gl_panel.setVerticalGroup(
 			gl_panel.createParallelGroup(Alignment.LEADING)
@@ -279,7 +334,8 @@ public class DetalleCliente extends JDialog {
 					.addGroup(gl_panel.createParallelGroup(Alignment.BASELINE)
 						.addComponent(textUsuario, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
 						.addComponent(passwordField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
-					.addContainerGap(99, Short.MAX_VALUE))
+					.addPreferredGap(ComponentPlacement.RELATED, 70, Short.MAX_VALUE)
+					.addComponent(btnNewButton))
 		);
 		panel.setLayout(gl_panel);
 		contentPanel.setLayout(gl_contentPanel);
@@ -394,5 +450,4 @@ public class DetalleCliente extends JDialog {
 			}
 		}
 	}
-	
 }
