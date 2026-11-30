@@ -65,6 +65,7 @@ public class GestionDePlanes extends JDialog {
 	 * Create the dialog.
 	 */
 	public GestionDePlanes(Plan aux) {
+		plan = aux;
 		setBounds(100, 100, 578, 604);
 		setLocationRelativeTo(null);
 		getContentPane().setLayout(new BorderLayout());
@@ -313,13 +314,10 @@ public class GestionDePlanes extends JDialog {
 			table_Plan_Lista.addMouseListener(new MouseAdapter() {
 				@Override
 				public void mouseClicked(MouseEvent e) {
-					int index = -1;
-					index = table_Plan_Lista.getSelectedRow();
+					int index = table_Plan_Lista.getSelectedRow();
 					if(index > -1) {
 						btnModificar.setEnabled(true);
 						btnEliminar.setEnabled(true);
-						int codigo = (int) table_Plan_Lista.getValueAt(index, 0);
-						 plan = Movistar.getInstance().buscarPlan(codigo);							 
 					} else {
 						JOptionPane.showMessageDialog(null, "Selecciona un Servicio");
 				        return;
