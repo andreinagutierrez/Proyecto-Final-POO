@@ -236,17 +236,29 @@ public class Principal extends JFrame {
 						);
 
 						if (opcion == javax.swing.JOptionPane.YES_OPTION) {
-							
-							for(Cliente c: Movistar.getInstance().getLosClientes()) {
-								Movistar.getInstance().generarFactura(c.getId(), Movistar.getUsuarioActual().getId());
+							int idVendedor = Movistar.getUsuarioActual().getId();
+							int generadas = 0;
+							for (Cliente c : Movistar.getInstance().getLosClientes()) {
+								if (Movistar.getInstance().generarFactura(c.getId(), idVendedor) != null) {
+									generadas++;
+								}
 							}
-							Movistar.getInstance().guardarDatos();
-							javax.swing.JOptionPane.showMessageDialog(
-								Principal.this,
-								"Proceso completado.",
-								"Facturación",
-								javax.swing.JOptionPane.INFORMATION_MESSAGE
-							);
+							if (generadas == 0) {
+								javax.swing.JOptionPane.showMessageDialog(
+									Principal.this,
+									"No hay facturas pendientes por generar para el mes actual.",
+									"Facturación",
+									javax.swing.JOptionPane.INFORMATION_MESSAGE
+								);
+							} else {
+								Movistar.getInstance().guardarDatos();
+								javax.swing.JOptionPane.showMessageDialog(
+									Principal.this,
+									"Proceso completado. Facturas generadas: " + generadas,
+									"Facturación",
+									javax.swing.JOptionPane.INFORMATION_MESSAGE
+								);
+							}
 						}
 						}
 				});
@@ -254,7 +266,19 @@ public class Principal extends JFrame {
 		JMenuItem itemGenerarSeleccion = new JMenuItem("Generar Seleccion");
 		itemGenerarSeleccion.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-						// TODO xd
+					if (!Movistar.getInstance().hayClientesPendientesFacturacion()) {
+						javax.swing.JOptionPane.showMessageDialog(
+							Principal.this,
+							"No hay clientes pendientes por facturar en el mes actual.",
+							"Facturación",
+							javax.swing.JOptionPane.INFORMATION_MESSAGE
+						);
+						return;
+					}
+
+						GenerarSeleccionFacturas ventana = new GenerarSeleccionFacturas();
+						ventana.setLocationRelativeTo(null);
+						ventana.setVisible(true);
 						}
 				});
 								
@@ -273,7 +297,74 @@ public class Principal extends JFrame {
 		btnConsultas.setFont(new Font("Tahoma", Font.BOLD, 11));
 		btnConsultas.setBounds(68, 357, 157, 23);
 		contentPanel.add(btnConsultas);
+		JPopupMenu popupConsultas = new JPopupMenu();
+		if(Movistar.getClienteActual() != null) {
+		addPopup(btnConsultas, popupConsultas);
 		
+		JMenuItem itemMisFacturas = new JMenuItem("Mis Facturas");
+		popupConsultas.add(itemMisFacturas);
+		itemMisFacturas.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				ListarFacturas tabla = new ListarFacturas();
+				tabla.setLocationRelativeTo(null);
+				tabla.setVisible(true);
+			}
+		});
+		JMenuItem itemMisPlanes = new JMenuItem("Mis Planes");
+		popupConsultas.add(itemMisPlanes);
+		itemMisPlanes.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if(Movistar.getClienteActual().getPlanesContratados().isEmpty()) {
+					javax.swing.JOptionPane.showMessageDialog(
+						Principal.this,
+						"Usted no tiene planes registrados.",
+						"Aviso",
+						javax.swing.JOptionPane.INFORMATION_MESSAGE
+					);
+					return;
+				}
+				MisPlanes tabla = new MisPlanes();
+				tabla.setLocationRelativeTo(null);
+				tabla.setVisible(true);
+			}
+		});
+		
+		JMenuItem itemMiDeuda = new JMenuItem("Mi Deuda");
+		popupConsultas.add(itemMiDeuda);
+		itemMiDeuda.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				int debe = Movistar.getInstance().contarFacturasPendientes(Movistar.getClienteActual().getId());
+				if(debe == 0) {
+					javax.swing.JOptionPane.showMessageDialog(
+						Principal.this,
+						"Usted no debe ninguna factura.",
+						"Deuda",
+						javax.swing.JOptionPane.INFORMATION_MESSAGE
+					);
+					return;
+				}
+				DeudaFacturas tabla = new DeudaFacturas();
+				tabla.setLocationRelativeTo(null);
+				tabla.setVisible(true);
+			}
+		});
+		}else {
+			JMenuItem itemConsultaPersonal = new JMenuItem("Consultar Cliente");
+			popupConsultas.add(itemConsultaPersonal);
+			itemConsultaPersonal.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					ListarClientes tabla = new ListarClientes();
+					tabla.setLocationRelativeTo(null);
+					tabla.setVisible(true);
+				}
+			});
+
+		}
+		btnConsultas.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				popupConsultas.show(btnConsultas, 0, btnConsultas.getHeight());
+			}
+		});
 		JButton btnReportes = new JButton("Reportes");
 		btnReportes.setFont(new Font("Tahoma", Font.BOLD, 11));
 		btnReportes.setBounds(68, 391, 157, 23);

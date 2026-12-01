@@ -288,11 +288,16 @@ public class DetalleFactura extends JDialog {
 		});
 
 		btnPagarFactura = new JButton("Pagar Factura");
-		btnPagarFactura.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				pagarFacturaActual();
-			}
-		});
+		if(Movistar.getUsuarioActual() != null) {
+			btnPagarFactura.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					pagarFacturaActual();
+				}
+			});
+		}else {
+			btnPagarFactura.setEnabled(false);
+			btnPagarFactura.setVisible(false);
+		}
 
 		GroupLayout gl_contentPanel = new GroupLayout(contentPanel);
 		gl_contentPanel.setHorizontalGroup(
@@ -400,7 +405,7 @@ public class DetalleFactura extends JDialog {
 			textEstadoC.setText("—");
 		}
 
-		textMonto.setText(String.valueOf(factura.calcularTotal()));
+		textMonto.setText(String.valueOf(factura.getMontoTotal()));
 	}
 
 	private void pagarFacturaActual() {

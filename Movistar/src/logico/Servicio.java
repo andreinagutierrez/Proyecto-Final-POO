@@ -17,6 +17,7 @@ public abstract class Servicio implements Serializable{
 	}
 	
 	public abstract double calcularPrecio();
+	public abstract Servicio copiarParaFactura();
 	
 	public int getId() {
 		return id;

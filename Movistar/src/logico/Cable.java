@@ -23,5 +23,11 @@ public class Cable extends Servicio{
 	public double calcularPrecio() {
 		return precioBase + (cantCanales * 10);
 	}
+
+	@Override
+	public Servicio copiarParaFactura() {
+		Cable copia = new Cable(id, nombre, precioBase, cantCanales);
+		return copia;
+	}
 	
 }

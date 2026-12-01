@@ -81,4 +81,11 @@ public class Plan implements Serializable{
 	    serviciosIncluidos.addAll(copia);
 	    this.precioMensual = calcularPrecio();
 	}
+	public Plan copiarParaFactura() {
+		Plan copia = new Plan(id, nombre);
+		for(Servicio s: serviciosIncluidos) {
+			copia.agregarServicio(s.copiarParaFactura());
+		}
+		return copia;
+	}
 }

@@ -42,5 +42,12 @@ public class Internet extends Servicio{
 			return precioBase + ((velocidadSubida + velocidadBajada) * 3);
 		}
 	}
+
+
+	@Override
+	public Servicio copiarParaFactura() {
+		Internet copia = new Internet(id, nombre, precioBase, velocidadSubida, velocidadBajada, tipo);
+		return copia;
+	}
 	
 }

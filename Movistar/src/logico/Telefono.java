@@ -29,6 +29,12 @@ public class Telefono extends Servicio{
 	public double calcularPrecio() {
 		return precioBase + (cantMinutos * 3);
 	}
+
+	@Override
+	public Servicio copiarParaFactura() {
+		Telefono copia = new Telefono(id, nombre, precioBase, numTelefono, cantMinutos);
+		return copia;
+	}
 	
 
 }

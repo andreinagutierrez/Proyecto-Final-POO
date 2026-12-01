@@ -93,17 +93,31 @@ public class ListarFacturas extends JDialog {
 		lblNewLabel.setFont(new Font("Times New Roman", Font.BOLD, 14));
 		textFiltro = new JTextField();
 		textFiltro.setColumns(10);
-		cargarFacturas("");
+		if(Movistar.getClienteActual() != null) {
+			textFiltro.setVisible(false);
+			String nombreCompleto = Movistar.getClienteActual().getNombre() + " " + Movistar.getClienteActual().getApeliidos();
+			cargarFacturas(nombreCompleto);
+		}else {
+			cargarFacturas("");
+		}
 		
 		JButton btnBuscar = new JButton("Buscar");
-		btnBuscar.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				String filtro = textFiltro.getText().trim().toLowerCase();
-				cargarFacturas(filtro);
-			}
-		});
+		if(Movistar.getClienteActual() != null) {
+			btnBuscar.setEnabled(false);
+			btnBuscar.setVisible(false);
+		}else {
+			btnBuscar.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					String filtro = textFiltro.getText().trim().toLowerCase();
+					cargarFacturas(filtro);
+				}
+			});
+		}
 		
 		JLabel lblNewLabel_1 = new JLabel("Cliente:");
+		if(Movistar.getClienteActual() != null) {
+			lblNewLabel_1.setVisible(false);
+		}
 		
 		JLabel lblNewLabel_2 = new JLabel("");
 		lblNewLabel_2.setIcon(new ImageIcon(GestionCliente.class.getResource("/images/miniatura.png")));
@@ -185,7 +199,13 @@ public class ListarFacturas extends JDialog {
 		detalle.setLocationRelativeTo(null);
 		detalle.setModal(true);
 		detalle.setVisible(true);
-		cargarFacturas("");
+		if(Movistar.getClienteActual() != null) {
+			textFiltro.setVisible(false);
+			String nombreCompleto = Movistar.getClienteActual().getNombre() + " " + Movistar.getClienteActual().getApeliidos();
+			cargarFacturas(nombreCompleto);
+		}else {
+			cargarFacturas("");
+		}
 	}
 	private void cargarFacturas(String filtro) {
 		modeloTabla.setRowCount(0);
@@ -209,7 +229,7 @@ public class ListarFacturas extends JDialog {
 					c.getCliente().getNombre() + " " + c.getCliente().getApeliidos() ,
 					c.getVendedor().getNombre(),
 					c.getSucursal(),
-					c.calcularTotal(),
+					c.getMontoTotal(),
 					estadoTexto
 				});
 			}

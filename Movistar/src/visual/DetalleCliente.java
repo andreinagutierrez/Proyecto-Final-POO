@@ -252,8 +252,10 @@ public class DetalleCliente extends JDialog {
 						JOptionPane.YES_NO_OPTION
 					);
 
-					if (opcion == JOptionPane.YES_OPTION) {
-						Movistar.getInstance().renovarContrato(cliente.getId());
+					if(opcion != JOptionPane.YES_OPTION) {
+						return;
+					}
+					if (Movistar.getInstance().renovarContrato(cliente.getId())) {
 						Movistar.getInstance().guardarDatos();
 						JOptionPane.showMessageDialog(
 							DetalleCliente.this,
@@ -262,6 +264,15 @@ public class DetalleCliente extends JDialog {
 							JOptionPane.INFORMATION_MESSAGE
 						);
 						dispose();
+					}
+					else {
+						JOptionPane.showMessageDialog(
+								DetalleCliente.this,
+								"El cliente no puede ser activado, debe 2 o mas facturas.",
+								"Error",
+								JOptionPane.WARNING_MESSAGE
+							);
+							dispose();
 					}
 				}
 			});

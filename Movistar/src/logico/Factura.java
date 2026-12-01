@@ -27,14 +27,19 @@ public class Factura implements Serializable{
 		this.cliente = cliente;
 		this.vendedor = vendedor;
 		this.sucursal = vendedor.getSucursal();
-		this.planesFacturados = new ArrayList<>(cliente.getPlanesContratados());
+		this.planesFacturados = new ArrayList<>();
+		for(Plan p: cliente.getPlanesContratados()) {
+			if(p != null) {
+				planesFacturados.add(p.copiarParaFactura());
+			}
+		}
 		this.montoTotal = calcularTotal();
 		this.pagada = false;
 		this.fechaCorte = calcularFechaCorte(fechaEmision, 30);
 		this.vencida = false;
 	}
 	
-	public double calcularTotal() {
+	private double calcularTotal() {
 		double total = 0.0;
 		for(Plan p: planesFacturados) {
 			total += p.calcularPrecio();
@@ -82,7 +87,9 @@ public class Factura implements Serializable{
 		return planesFacturados;
 	}
 	public void agregarPlan(Plan p) {
-		planesFacturados.add(p);
+		if(p != null) {
+			planesFacturados.add(p.copiarParaFactura());
+		}
 		this.montoTotal = calcularTotal();
 	}
 	public double getMontoTotal() {

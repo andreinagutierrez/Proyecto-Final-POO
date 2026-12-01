@@ -592,4 +592,20 @@ public class Movistar implements Serializable{
 		}
 		return facturasCliente;
 	}
+	
+	public boolean hayClientesPendientesFacturacion() {
+		Calendar hoy = Calendar.getInstance();
+		int mes = hoy.get(Calendar.MONTH) + 1;
+		int anio = hoy.get(Calendar.YEAR);
+
+		for (Cliente c : losClientes) {
+			if (c.isContratoActivo()
+					&& !c.getPlanesContratados().isEmpty()
+					&& buscarFacturaClienteMes(c.getId(), mes, anio) == null) {
+				return true;
+			}
+		}
+		return false;
+	}
+	
 }
