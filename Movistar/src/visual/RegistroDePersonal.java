@@ -45,10 +45,8 @@ public class RegistroDePersonal extends JFrame {
 	private final ButtonGroup buttonGroup = new ButtonGroup();
 	private JTextField txtDepartamento;
 	private JPasswordField pwClave;
-	private JComboBox cbxZona;
-	private JComboBox cbxCargo;
-
-
+	private JComboBox<String> cbxZona;
+	private JComboBox<String> cbxCargo;
 
 	/**
 	 * Create the frame.
@@ -174,6 +172,8 @@ public class RegistroDePersonal extends JFrame {
 		contentPane.add(lblNewLabel_9);
 
 		cbxZona = new JComboBox();
+		String[] zonasAsignadas = {"La Vega", "Santiago", "El Seibo", "Puerto Plata", "Santo Domingo", "Monte Cristi", "Samaná", "La Altagracia", "Azua", "San Juan", "Pedernales"};
+		cbxZona = new JComboBox<String>(zonasAsignadas);
 		cbxZona.setEnabled(false);
 		cbxZona.setBounds(36, 433, 175, 20);
 		contentPane.add(cbxZona);
@@ -193,6 +193,8 @@ public class RegistroDePersonal extends JFrame {
 		contentPane.add(lblNewLabel_11);
 
 		cbxCargo = new JComboBox();
+		String[] cargos = {"Gerente", "Supervisor", "Analista", "Asistente", "Recursos Humanos"};
+		cbxCargo = new JComboBox<String>(cargos);
 		cbxCargo.setEnabled(false);
 		cbxCargo.setBounds(356, 463, 144, 20);
 		contentPane.add(cbxCargo);
@@ -202,8 +204,8 @@ public class RegistroDePersonal extends JFrame {
 			public void actionPerformed(ActionEvent arg0) {
 				int opcion = JOptionPane.showConfirmDialog(
 						null,
-						"ï¿½Estï¿½ seguro de que desea cancelar el registro?",
-						"Confirmar cancelaciï¿½n",
+						"¿Está seguro de que desea cancelar el registro?",
+						"Confirmar cancelación",
 						JOptionPane.YES_NO_OPTION,
 						JOptionPane.WARNING_MESSAGE
 						);
@@ -238,16 +240,17 @@ public class RegistroDePersonal extends JFrame {
 				}
 				
 				Personal nuevoPersonal = null;
+				int id = Movistar.getInstance().getLosEmpleados().size() + 1;
 
 				if (rdtbnComercial.isSelected()) {
 				    String zona = cbxZona.getSelectedItem().toString();
 				    String tipo = rdtbnComercial.getText();
-				    nuevoPersonal = new Comercial(1, nombre, apellidos, cedula, fechaNac, correo, "", 0.0, true, usuario, clave, null,0.0, zona, 0.0, tipo);
+				    nuevoPersonal = new Comercial(id, nombre, apellidos, cedula, fechaNac, correo, "", 0.0, true, usuario, clave, null, 0.0, zona, 0.0, tipo);
 				    Movistar.getInstance().registrarPersonal(nuevoPersonal);
 				    Movistar.getInstance().guardarDatos();
 
 				} else if (rdbtnAdm.isSelected()) {
-					String tipo = rdbtnAdm.getText(); 
+				    String tipo = rdbtnAdm.getText();
 				    String departamento = txtDepartamento.getText().trim();
 				    String cargo = cbxCargo.getSelectedItem().toString();
 
@@ -255,10 +258,13 @@ public class RegistroDePersonal extends JFrame {
 				        JOptionPane.showMessageDialog(null, "Debe ingresar el departamento", "Campos incompletos", JOptionPane.WARNING_MESSAGE);
 				        return;
 				    }
-				    nuevoPersonal = new Administrativo(1, nombre, apellidos, cedula, fechaNac, correo,"", 0.0, true, usuario, clave, null,departamento, cargo, tipo);
+				    nuevoPersonal = new Administrativo(id, nombre, apellidos, cedula, fechaNac, correo, "", 0.0, true, usuario, clave, null, departamento, cargo, tipo);
 				    Movistar.getInstance().registrarPersonal(nuevoPersonal);
 				    Movistar.getInstance().guardarDatos();
 				}
+
+				JOptionPane.showMessageDialog(null, "Personal registrado exitosamente.", "Registro completado", JOptionPane.INFORMATION_MESSAGE);
+				dispose();
 			}
 			
 		});
