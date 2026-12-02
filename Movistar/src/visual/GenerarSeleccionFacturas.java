@@ -52,13 +52,13 @@ public class GenerarSeleccionFacturas extends JDialog {
 			}
 		};
 		modeloTabla.addColumn("Seleccionar");
-		modeloTabla.addColumn("Cedula");
+		modeloTabla.addColumn("C\u00e9dula");
 		modeloTabla.addColumn("Nombre");
 		modeloTabla.addColumn("Apellidos");
 		modeloTabla.addColumn("Deuda");
 		modeloTabla.addColumn("Estado");
 
-		setTitle("Generar Facturas por Selección");
+		setTitle("Generar Facturas por Selecci\u00f3n");
 		setBounds(100, 100, 750, 450);
 		getContentPane().setLayout(new BorderLayout());
 		contentPanel.setBorder(new EmptyBorder(5, 5, 5, 5));
@@ -214,7 +214,7 @@ public class GenerarSeleccionFacturas extends JDialog {
 		if (Movistar.getUsuarioActual() == null) {
 			JOptionPane.showMessageDialog(
 				this,
-				"No hay una sesión de empleado activa.",
+				"No hay una sesi\u00f3n de empleado activa.",
 				"Aviso",
 				JOptionPane.WARNING_MESSAGE
 			);
@@ -223,9 +223,9 @@ public class GenerarSeleccionFacturas extends JDialog {
 
 		int opcion = JOptionPane.showConfirmDialog(
 			this,
-			"Se generarán las facturas para " + elegidos.size() + " cliente(s) marcado(s).\n\n"
-			+ "Aviso: Esta acción puede desactivar contratos.\n\n"
-			+ "¿Desea continuar?",
+			"Se generar\u00e1n las facturas para " + elegidos.size() + " cliente(s) marcado(s).\n\n"
+			+ "Aviso: Esta acci\u00f3n puede desactivar contratos.\n\n"
+			+ "\u00bfDesea continuar?",
 			"Confirmar",
 			JOptionPane.YES_NO_OPTION
 		);
@@ -244,7 +244,7 @@ public class GenerarSeleccionFacturas extends JDialog {
 			JOptionPane.showMessageDialog(
 				this,
 				"Proceso completado. Facturas generadas: " + generadas,
-				"Facturación",
+				"Facturaci\u00f3n",
 				JOptionPane.INFORMATION_MESSAGE
 			);
 			cargarClientes(textFiltro.getText().trim().toLowerCase());

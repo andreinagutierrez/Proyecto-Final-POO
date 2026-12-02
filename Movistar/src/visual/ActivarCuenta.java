@@ -45,7 +45,7 @@ public class ActivarCuenta extends JDialog {
 		JPanel panel = new JPanel();
 		panel.setBorder(new TitledBorder(null, "", TitledBorder.LEADING, TitledBorder.TOP, null, null));
 		
-		JLabel lblNewLabel_2 = new JLabel("Ingresa tu Cedula:");
+		JLabel lblNewLabel_2 = new JLabel("Ingresa tu C\u00e9dula:");
 		lblNewLabel_2.setFont(new Font("Lucida Grande", Font.BOLD, 14));
 		
 		textCedula = new JTextField();
@@ -130,7 +130,7 @@ public class ActivarCuenta extends JDialog {
 		JLabel lblNewLabel = new JLabel("");
 		lblNewLabel.setIcon(new ImageIcon(ActivarCuenta.class.getResource("/images/miniatura.png")));
 		
-		JLabel lblNewLabel_1 = new JLabel("Bienvenido a Movistar!");
+		JLabel lblNewLabel_1 = new JLabel("\u00a1Bienvenido a Movistar!");
 		lblNewLabel_1.setFont(new Font("Lucida Grande", Font.BOLD, 14));
 		GroupLayout gl_panel = new GroupLayout(panel);
 		gl_panel.setHorizontalGroup(
@@ -175,7 +175,7 @@ public class ActivarCuenta extends JDialog {
 				JButton cancelButton = new JButton("Cerrar");
 				cancelButton.addActionListener(new ActionListener() {
 					public void actionPerformed(ActionEvent e) {
-						int opcion = JOptionPane.showConfirmDialog(null, "Desea cancelar el registro?", "Aviso",JOptionPane.YES_NO_OPTION);
+						int opcion = JOptionPane.showConfirmDialog(null, "\u00bfDesea cancelar el registro?", "Aviso",JOptionPane.YES_NO_OPTION);
 						if(opcion == JOptionPane.YES_OPTION) {
 							dispose();
 						}
@@ -207,7 +207,7 @@ public class ActivarCuenta extends JDialog {
 				c.setClave(clave);
 				c.setCuentaActiva(true);
 				Movistar.getInstance().guardarDatos();
-				JOptionPane.showMessageDialog(this, "¡Bienvenido a Movistar!\n\nCuenta activada con exito!");
+				JOptionPane.showMessageDialog(this, "¡Bienvenido a Movistar!\n\nCuenta activada con \u00e9xito!");
 				dispose();
 				return;
 			}
@@ -218,12 +218,12 @@ public class ActivarCuenta extends JDialog {
 				c.setClave(clave);
 				c.setCuentaActiva(true);
 				Movistar.getInstance().guardarDatos();
-				JOptionPane.showMessageDialog(this, "¡Bienvenido a Movistar!\n\nCuenta activada con exito!");
+				JOptionPane.showMessageDialog(this, "¡Bienvenido a Movistar!\n\nCuenta activada con \u00e9xito!");
 				dispose();
 				return;
 			}
 		}
-		JOptionPane.showMessageDialog(this, "La cedula no esta registrada o ya fue activada.");
+		JOptionPane.showMessageDialog(this, "La c\u00e9dula no esta registrada o ya fue activada.");
 		
 	}
 }

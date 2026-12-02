@@ -42,7 +42,7 @@ public class SesionActual extends JDialog {
 	 * Create the dialog.
 	 */
 	public SesionActual() {
-		setTitle("Sesión Actual");
+		setTitle("Sesi\u00f3n Actual");
 		setBounds(100, 100, 390, 339);
 		getContentPane().setLayout(new BorderLayout());
 		contentPanel.setBorder(new EmptyBorder(5, 5, 5, 5));
@@ -171,7 +171,7 @@ public class SesionActual extends JDialog {
 				getRootPane().setDefaultButton(okButton);
 			}
 			{
-				JButton cancelButton = new JButton("Cerrar Sesion");
+				JButton cancelButton = new JButton("Cerrar Sesi\u00f3n");
 				cancelButton.addActionListener(new ActionListener() {
 					public void actionPerformed(ActionEvent e) {
 						Movistar.setClienteActual(null);

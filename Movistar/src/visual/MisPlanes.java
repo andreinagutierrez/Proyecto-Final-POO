@@ -182,7 +182,7 @@ public class MisPlanes extends JDialog {
 			if (mostrarAvisoVacio) {
 				JOptionPane.showMessageDialog(
 					this,
-					"No hay un cliente en sesión.",
+					"No hay un cliente en sesi\u00f3n.",
 					"Aviso",
 					JOptionPane.INFORMATION_MESSAGE
 				);

@@ -136,7 +136,7 @@ public class ReportesPlanesContratados extends JDialog {
 					}
 				}
 			}
-		});
+		}); 
 		hiloGrafico.start();
 	}
 

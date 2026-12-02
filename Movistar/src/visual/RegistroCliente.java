@@ -55,7 +55,7 @@ public class RegistroCliente extends JDialog {
 		textCedula = new JTextField();
 		textCedula.setColumns(10);
 
-		JLabel lblTelefono = new JLabel("Telefono");
+		JLabel lblTelefono = new JLabel("Tel\u00e9fono");
 
 		textTelefono = new JTextField();
 		textTelefono.setColumns(10);
@@ -64,7 +64,7 @@ public class RegistroCliente extends JDialog {
 		lblNewLabel_2.setFont(new Font("Lucida Grande", Font.BOLD, 13));
 		lblNewLabel_2.setIcon(new ImageIcon(RegistroCliente.class.getResource("/images/logomini.png")));
 
-		JLabel lblNewLabel_3 = new JLabel("Unete a Movistar!");
+		JLabel lblNewLabel_3 = new JLabel("\u00a1Unete a Movistar!");
 		lblNewLabel_3.setFont(new Font("Times New Roman", Font.BOLD, 14));
 		GroupLayout gl_contentPanel = new GroupLayout(contentPanel);
 		gl_contentPanel.setHorizontalGroup(
@@ -175,8 +175,8 @@ public class RegistroCliente extends JDialog {
 		
 		if(Movistar.getInstance().existeCedula(cedula)){
 			JOptionPane.showMessageDialog(this,
-					"La cedula ya esta registrada. Intenta con otra",
-					"Cedula Existente",
+					"La c\u00e9dula ya esta registrada. Intenta con otra",
+					"C\u00e9dula Existente",
 					JOptionPane.WARNING_MESSAGE);
 			return;
 		}
@@ -199,7 +199,7 @@ public class RegistroCliente extends JDialog {
 		}
 
 		Movistar.getInstance().guardarDatos();
-		JOptionPane.showMessageDialog(this, "Cliente registrado con Exito.\n\n" + "Cree su Usuario en \"Activar\"\n\n", "Registro completado", JOptionPane.INFORMATION_MESSAGE);
+		JOptionPane.showMessageDialog(this, "Cliente registrado con \u00c9xito.\n\n" + "Cree su Usuario en \"Activar\"\n\n", "Registro completado", JOptionPane.INFORMATION_MESSAGE);
 		dispose();
 	}
 }

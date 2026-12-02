@@ -210,8 +210,8 @@ public class RegistroDePersonal extends JFrame {
 				
 				if(Movistar.getInstance().existeCedula(cedula)){
 					JOptionPane.showMessageDialog(null,
-							"La cedula ya esta registrada. Intenta con otra",
-							"Cedula Existente",
+							"La c\u00e9dula ya esta registrada. Intenta con otra",
+							"C\u00e9dula Existente",
 							JOptionPane.WARNING_MESSAGE);
 					return;
 				}

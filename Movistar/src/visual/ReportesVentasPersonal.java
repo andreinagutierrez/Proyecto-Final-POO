@@ -211,8 +211,8 @@ public class ReportesVentasPersonal extends JDialog {
 			if(alertas) {
 				JOptionPane.showMessageDialog(
 						this,
-						"Usa el formato DD-MM-AAAA (ej. 01-12-2026) o deja vacio sin filtro.",
-						"Fecha invalida",
+						"Usa el formato DD-MM-AAAA (ej. 01-12-2026) o deja vac\u00edo sin filtro.",
+						"Fecha inv\u00e1lida",
 						JOptionPane.WARNING_MESSAGE
 						);
 			}
@@ -225,7 +225,7 @@ public class ReportesVentasPersonal extends JDialog {
 				JOptionPane.showMessageDialog(
 						this,
 						"La fecha 'Desde' no puede ser mayor que 'Hasta'.",
-						"Rango invalido",
+						"Rango inv\u00e1lido",
 						JOptionPane.WARNING_MESSAGE
 						);
 			}

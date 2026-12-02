@@ -99,7 +99,7 @@ public class ListarPersonal extends JDialog {
 		scrollPane.setViewportView(tablePersonal);
 
 		model = new DefaultTableModel();
-		String[] headers = {"ID", "C�dula", "Nombre", "Apellidos", "Tipo", "Usuario"};
+		String[] headers = {"ID", "C\u00e9dula", "Nombre", "Apellidos", "Tipo", "Usuario"};
 		model.setColumnIdentifiers(headers);
 		tablePersonal.setModel(model);
 
