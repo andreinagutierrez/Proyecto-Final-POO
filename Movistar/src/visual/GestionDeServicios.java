@@ -206,7 +206,7 @@ public class GestionDeServicios extends JDialog {
 		            } else {
 		                String numero = txtNumTelefonico.getText().trim();
 		                if (numero.isEmpty()) {
-		                    JOptionPane.showMessageDialog(null, "Escribe el n�mero telef�nico");
+		                    JOptionPane.showMessageDialog(null, "Escribe el n\u00famero telef\u00f3nico");
 		                    return;
 		                }
 		                int minutos = Integer.parseInt(txtCantMinutos.getText().trim());
@@ -223,7 +223,7 @@ public class GestionDeServicios extends JDialog {
 		            JOptionPane.showMessageDialog(null, "Servicio registrado");
 		        } catch (NumberFormatException ex) {
 		            JOptionPane.showMessageDialog(null,
-		                    "Revisa que el precio, los canales, las velocidades y los minutos sean n�meros");
+		                    "Revisa que el precio, los canales, las velocidades y los minutos sean n\u00fameros");
 		        }
 			}
 		});

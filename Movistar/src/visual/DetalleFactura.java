@@ -89,7 +89,7 @@ public class DetalleFactura extends JDialog {
 		panel_1.setBorder(new TitledBorder(null, "", TitledBorder.LEADING, TitledBorder.TOP, null, null));
 
 		JLabel lblNombre_1 = new JLabel("Nombre");
-		JLabel lblCedula = new JLabel("Cedula");
+		JLabel lblCedula = new JLabel("C\u00e9dula");
 
 		textNombreC = new JTextField();
 		textNombreC.setEditable(false);
@@ -103,7 +103,7 @@ public class DetalleFactura extends JDialog {
 		textTelefonoC.setEditable(false);
 		textTelefonoC.setColumns(10);
 
-		JLabel lblTelefono_1 = new JLabel("Telefono");
+		JLabel lblTelefono_1 = new JLabel("Tel\u00e9fono");
 		JLabel lblDeudaTotal = new JLabel("Estado");
 
 		textEstadoC = new JTextField();
@@ -182,7 +182,7 @@ public class DetalleFactura extends JDialog {
 		textVendedor.setEditable(false);
 		textVendedor.setColumns(10);
 
-		JLabel lblFechaDeEmision = new JLabel("Fecha de Emision");
+		JLabel lblFechaDeEmision = new JLabel("Fecha de Emisi\u00f3n");
 		textFechaEmision = new JTextField();
 		textFechaEmision.setEditable(false);
 		textFechaEmision.setColumns(10);
@@ -375,19 +375,19 @@ public class DetalleFactura extends JDialog {
 		textVendedor.setText(factura.getVendedor() != null ? factura.getVendedor().getNombre() : "Sin vendedor");
 
 		textFechaEmision.setText(
-			factura.getFechaEmision() != null ? sdf.format(factura.getFechaEmision()) : "—"
+			factura.getFechaEmision() != null ? sdf.format(factura.getFechaEmision()) : "-"
 		);
 
 		if (factura.isPagada()) {
 			lblFechaDeCorte.setText("Fecha de Pago");
 			textFechaCorteP.setText(
-				factura.getFechaPago() != null ? sdf.format(factura.getFechaPago()) : "—"
+				factura.getFechaPago() != null ? sdf.format(factura.getFechaPago()) : "-"
 			);
 			btnPagarFactura.setVisible(false);
 		} else {
 			lblFechaDeCorte.setText("Fecha de Corte");
 			textFechaCorteP.setText(
-				factura.getFechaCorte() != null ? sdf.format(factura.getFechaCorte()) : "—"
+				factura.getFechaCorte() != null ? sdf.format(factura.getFechaCorte()) : "-"
 			);
 			btnPagarFactura.setVisible(true);
 		}
@@ -399,10 +399,10 @@ public class DetalleFactura extends JDialog {
 			textTelefonoC.setText(cli.getTelefono() != null ? cli.getTelefono() : "");
 			textEstadoC.setText(cli.isContratoActivo() ? "Activo" : "Inactivo");
 		} else {
-			textNombreC.setText("—");
-			textCedulaC.setText("—");
-			textTelefonoC.setText("—");
-			textEstadoC.setText("—");
+			textNombreC.setText("-");
+			textCedulaC.setText("-");
+			textTelefonoC.setText("-");
+			textEstadoC.setText("-");
 		}
 
 		textMonto.setText(String.valueOf(factura.getMontoTotal()));
@@ -414,7 +414,7 @@ public class DetalleFactura extends JDialog {
 		}
 		int opcion = JOptionPane.showConfirmDialog(
 			this,
-			"¿Confirmar pago completo de esta factura?",
+			"\u00bfConfirmar pago completo de esta factura?",
 			"Confirmar pago",
 			JOptionPane.YES_NO_OPTION
 		);

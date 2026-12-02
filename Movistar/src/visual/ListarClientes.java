@@ -49,7 +49,7 @@ public class ListarClientes extends JDialog {
 				return false;
 			}
 		};
-		modeloTabla.addColumn("Cedula");
+		modeloTabla.addColumn("C\u00e9dula");
 		modeloTabla.addColumn("Nombre");
 		modeloTabla.addColumn("Apellidos");
 		modeloTabla.addColumn("Deuda");

@@ -218,8 +218,8 @@ public class DetalleCliente extends JDialog {
 			public void actionPerformed(ActionEvent e) {
 				int opcion = JOptionPane.showConfirmDialog(
 					DetalleCliente.this,
-					"¿Seguro que deseas desactivar el contrato de este cliente?",
-					"Confirmar desactivación",
+					"\u00bfSeguro que deseas desactivar el contrato de este cliente?",
+					"Confirmar desactivaci\u00f3n",
 					JOptionPane.YES_NO_OPTION
 				);
 
@@ -242,8 +242,8 @@ public class DetalleCliente extends JDialog {
 				public void actionPerformed(ActionEvent e) {
 					int opcion = JOptionPane.showConfirmDialog(
 						DetalleCliente.this,
-						"�Seguro que deseas activar el contrato de este cliente?",
-						"Confirmar activacion",
+						"\u00bfSeguro que deseas activar el contrato de este cliente?",
+						"Confirmar activaci\u00f3n",
 						JOptionPane.YES_NO_OPTION
 					);
 
@@ -263,7 +263,7 @@ public class DetalleCliente extends JDialog {
 					else {
 						JOptionPane.showMessageDialog(
 								DetalleCliente.this,
-								"El cliente no puede ser activado, debe 2 o mas facturas.",
+								"El cliente no puede ser activado, debe 2 o m\u00e1s facturas.",
 								"Error",
 								JOptionPane.WARNING_MESSAGE
 							);
@@ -393,7 +393,7 @@ public class DetalleCliente extends JDialog {
 			javax.swing.JOptionPane.showMessageDialog(
 				DetalleCliente.this,
 				"Completa todos los campos antes de guardar.",
-				"Campos vaci\u00EDos",
+				"Campos vac\u00edos",
 				javax.swing.JOptionPane.WARNING_MESSAGE
 			);
 			return false;

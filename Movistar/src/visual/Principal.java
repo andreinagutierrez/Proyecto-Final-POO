@@ -246,9 +246,9 @@ public class Principal extends JFrame {
 					
 					int opcion = javax.swing.JOptionPane.showConfirmDialog(
 							Principal.this,
-							"Se generaran las facturas faltantes del mes actual.\n\n"
-							+ "Aviso: Esta accion puede desactivar contratos.\n\n\n"
-							+ "Desea continuar?",
+							"Se generar\u00e1n las facturas faltantes del mes actual.\n\n"
+							+ "Aviso: Esta acci\u00f3n puede desactivar contratos.\n\n\n"
+							+ "\u00bfDesea continuar?",
 							"Confirmar",
 							javax.swing.JOptionPane.YES_NO_OPTION
 						);
@@ -265,7 +265,7 @@ public class Principal extends JFrame {
 								javax.swing.JOptionPane.showMessageDialog(
 									Principal.this,
 									"No hay facturas pendientes por generar para el mes actual.",
-									"Facturación",
+									"Facturaci\u00f3n",
 									javax.swing.JOptionPane.INFORMATION_MESSAGE
 								);
 							} else {
@@ -273,7 +273,7 @@ public class Principal extends JFrame {
 								javax.swing.JOptionPane.showMessageDialog(
 									Principal.this,
 									"Proceso completado. Facturas generadas: " + generadas,
-									"Facturación",
+									"Facturaci\u00f3n",
 									javax.swing.JOptionPane.INFORMATION_MESSAGE
 								);
 							}
@@ -288,7 +288,7 @@ public class Principal extends JFrame {
 						javax.swing.JOptionPane.showMessageDialog(
 							Principal.this,
 							"No hay clientes pendientes por facturar en el mes actual.",
-							"Facturación",
+							"Facturaci\u00f3n",
 							javax.swing.JOptionPane.INFORMATION_MESSAGE
 						);
 						return;
