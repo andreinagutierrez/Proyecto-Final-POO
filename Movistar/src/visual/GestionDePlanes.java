@@ -14,7 +14,9 @@ import javax.swing.JTextField;
 import javax.swing.border.TitledBorder;
 import javax.swing.table.DefaultTableModel;
 
+import logico.Administrativo;
 import logico.Cable;
+import logico.Comercial;
 import logico.Internet;
 import logico.Movistar;
 import logico.Plan;
@@ -81,8 +83,11 @@ public class GestionDePlanes extends JDialog {
 		
 		JPanel panel = new JPanel();
 		panel.setBackground(SystemColor.inactiveCaptionBorder);
-		tabbedPane.addTab("Registrar Planes", null, panel, null);
-		panel.setLayout(null);
+		if(Movistar.getUsuarioActual() != null && Movistar.getUsuarioActual() instanceof Administrativo) {
+			tabbedPane.addTab("Registrar Planes", null, panel, null);
+			panel.setLayout(null);
+		}
+		
 		
 		JLabel lblNewLabel = new JLabel("ID:");
 		lblNewLabel.setFont(new Font("Tahoma", Font.BOLD, 13));
@@ -286,6 +291,7 @@ public class GestionDePlanes extends JDialog {
 		                "Información", JOptionPane.INFORMATION_MESSAGE);
 			}
 		});
+		
 		btnRegistrar.setBounds(417, 473, 104, 39);
 		panel.add(btnRegistrar);
 		
@@ -371,6 +377,9 @@ public class GestionDePlanes extends JDialog {
 		        }
 		    }
 		});
+		if(Movistar.getUsuarioActual() != null && Movistar.getUsuarioActual() instanceof Comercial) {
+			btnEliminar.setVisible(false);
+		}
 		btnEliminar.setBounds(426, 469, 102, 35);
 		panel_1.add(btnEliminar);
 		
@@ -396,6 +405,9 @@ public class GestionDePlanes extends JDialog {
 		        }
 			}
 		});
+		if(Movistar.getUsuarioActual() != null && Movistar.getUsuarioActual() instanceof Comercial) {
+			btnModificar.setVisible(false);
+		}
 		btnModificar.setBounds(12, 469, 102, 35);
 		panel_1.add(btnModificar);
 		

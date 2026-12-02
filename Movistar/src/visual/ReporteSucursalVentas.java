@@ -47,7 +47,7 @@ public class ReporteSucursalVentas extends JDialog {
 	 * Create the dialog.
 	 */
 	public ReporteSucursalVentas() {
-		setTitle("Reporte Ventas Sucursal");
+		setTitle("Reporte Facturas Sucursal");
 		setModal(false);
 		setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
 		setBounds(100, 100, 672, 476);
@@ -61,7 +61,7 @@ public class ReporteSucursalVentas extends JDialog {
 		panel.setBorder(new TitledBorder(null, "", TitledBorder.LEADING, TitledBorder.TOP, null, null));
 
 		panelGraficoContenedor = new JPanel(new BorderLayout());
-		lblSinDatos = new JLabel("No hay ventas para mostrar.", JLabel.CENTER);
+		lblSinDatos = new JLabel("No hay facturas para mostrar.", JLabel.CENTER);
 		lblSinDatos.setFont(new Font("Lucida Grande", Font.BOLD, 14));
 
 		GroupLayout gl_contentPanel = new GroupLayout(contentPanel);
@@ -80,7 +80,7 @@ public class ReporteSucursalVentas extends JDialog {
 
 		JLabel lblNewLabel = new JLabel("");
 		lblNewLabel.setIcon(new ImageIcon(ReporteSucursalVentas.class.getResource("/images/miniatura.png")));
-		JLabel lblNewLabel_1 = new JLabel("Ventas por Sucursal");
+		JLabel lblNewLabel_1 = new JLabel("Facturas por Sucursal");
 		lblNewLabel_1.setFont(new Font("Lucida Grande", Font.BOLD, 14));
 
 		JLabel lblNewLabel_2 = new JLabel("Desde:");
@@ -242,7 +242,7 @@ public class ReporteSucursalVentas extends JDialog {
 		}
 
 		JFreeChart chart = ChartFactory.createPieChart(
-				"Ventas por Sucursal",
+				"Facturas por Sucursal",
 				datos,
 				true,
 				true,

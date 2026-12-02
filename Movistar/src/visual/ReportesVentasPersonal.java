@@ -48,7 +48,7 @@ public class ReportesVentasPersonal extends JDialog {
 	 * Create the dialog.
 	 */
 	public ReportesVentasPersonal() {
-		setTitle("Reporte Ventas Personal");
+		setTitle("Reporte Facturas Personal");
 		setModal(true);
 		setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
 		setBounds(100, 100, 672, 476);
@@ -62,7 +62,7 @@ public class ReportesVentasPersonal extends JDialog {
 		panel.setBorder(new TitledBorder(null, "", TitledBorder.LEADING, TitledBorder.TOP, null, null));
 
 		panelGraficoContenedor = new JPanel(new BorderLayout());
-		lblSinDatos = new JLabel("No hay ventas.", JLabel.CENTER);
+		lblSinDatos = new JLabel("No hay facturas.", JLabel.CENTER);
 		lblSinDatos.setFont(new Font("Lucida Grande", Font.BOLD, 14));
 
 		GroupLayout gl_contentPanel = new GroupLayout(contentPanel);
@@ -81,7 +81,7 @@ public class ReportesVentasPersonal extends JDialog {
 
 		JLabel lblNewLabel = new JLabel("");
 		lblNewLabel.setIcon(new ImageIcon(ReportesVentasPersonal.class.getResource("/images/miniatura.png")));
-		JLabel lblNewLabel_1 = new JLabel("Ventas por Personal");
+		JLabel lblNewLabel_1 = new JLabel("Facturas por Personal");
 		lblNewLabel_1.setFont(new Font("Lucida Grande", Font.BOLD, 14));
 
 		JLabel lblNewLabel_2 = new JLabel("Desde:");
@@ -245,7 +245,7 @@ public class ReportesVentasPersonal extends JDialog {
 		}
 
 		JFreeChart chart = ChartFactory.createBarChart(
-				"Ventas por Personal",
+				"Facturas por Personal",
 				"Personal",
 				"Monto",
 				datos,
@@ -284,12 +284,12 @@ public class ReportesVentasPersonal extends JDialog {
 
 			double monto = 0;
 			if (datos.getColumnIndex(vendedor) >= 0) {
-				Number actual = datos.getValue("Ventas", vendedor);
+				Number actual = datos.getValue("Facturas", vendedor);
 				if (actual != null) {
 					monto = actual.doubleValue();
 				}
 			}
-			datos.setValue(monto + f.getMontoTotal(), "Ventas", vendedor);
+			datos.setValue(monto + f.getMontoTotal(), "Facturas", vendedor);
 		}
 
 		return datos;

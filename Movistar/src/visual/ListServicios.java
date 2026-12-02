@@ -10,6 +10,7 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
 
 import logico.Cable;
+import logico.Comercial;
 import logico.Internet;
 import logico.Movistar;
 import logico.Servicio;
@@ -39,19 +40,6 @@ public class ListServicios extends JDialog {
 	public static DefaultTableModel model;
 	public static Object row[];
 	private Servicio servicio = null;
-
-	/**
-	 * Launch the application.
-	 */
-	public static void main(String[] args) {
-		try {
-			ListServicios dialog = new ListServicios();
-			dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
-			dialog.setVisible(true);
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-	}
 
 	/**
 	 * Create the dialog.
@@ -145,6 +133,9 @@ public class ListServicios extends JDialog {
 						act.setVisible(true);
 					}
 				});
+				if(Movistar.getUsuarioActual() != null && Movistar.getUsuarioActual() instanceof Comercial) {
+					btnModificar.setVisible(false);
+				}
 				btnModificar.setForeground(SystemColor.text);
 				btnModificar.setFont(new Font("Microsoft YaHei UI", Font.BOLD, 14));
 				btnModificar.setBackground(SystemColor.textHighlight);
@@ -184,6 +175,9 @@ public class ListServicios extends JDialog {
 						}
 					}
 				});
+				if(Movistar.getUsuarioActual() != null && Movistar.getUsuarioActual() instanceof Comercial) {
+					btnEliminar.setVisible(false);
+				}
 				btnEliminar.setEnabled(false);
 				btnEliminar.setBackground(Color.RED);
 				btnEliminar.setForeground(SystemColor.text);

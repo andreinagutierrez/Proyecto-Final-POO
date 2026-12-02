@@ -245,7 +245,7 @@ public class RegistroDePersonal extends JFrame {
 				        JOptionPane.showMessageDialog(null, "Debe ingresar el departamento", "Campos incompletos", JOptionPane.WARNING_MESSAGE);
 				        return;
 				    }
-				    nuevoPersonal = new Administrativo(id, nombre, apellidos, cedula, fechaNac, correo, "", 0.0, true,null, null, null, departamento, cargo, tipo);
+				    nuevoPersonal = new Administrativo(id, nombre, apellidos, cedula, fechaNac, correo, "", 0.0, true,null, null, "Oficina Central", departamento, cargo, "Administrativo");
 				    Movistar.getInstance().registrarPersonal(nuevoPersonal);
 				    Movistar.getInstance().guardarDatos();
 				}
