@@ -23,11 +23,11 @@ public class Main {
 //		Cliente clientePrueba = new Cliente(1, "Jane", "Doe", "12312124","Manoguayabo",13124124, "jaja","123");
 //		m.registrarCliente(clientePrueba);
 //		m.guardarDatos();
-//		Comercial comercialPrueba = new Comercial(3, "comercial", "apellido", "123", new Date(), "@", "123", 12.0, true, "qsy", "123", "idk", 0, "no se", 0, "idk");
+		//Comercial comercialPrueba = new Comercial(3, "comercial", "apellido", "123", new Date(), "@", "123", 12.0, true, "qsy", "123", "Santiago", 0, "no se", 0, "idk");
 //		Factura facturaPrueba = new Factura(3, m.getLosClientes().get(0), comercialPrueba);
 //		m.getLasFacturas().add(facturaPrueba);
-//		m.registrarPersonal(comercialPrueba);
-//		m.guardarDatos();
+		//m.registrarPersonal(comercialPrueba);
+		//m.guardarDatos();
 		
 		for(Cliente c: m.getLosClientes()) {
 			System.out.println("Cliente: " + c.getNombre());

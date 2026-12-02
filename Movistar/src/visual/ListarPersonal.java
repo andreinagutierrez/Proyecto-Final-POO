@@ -34,21 +34,6 @@ public class ListarPersonal extends JDialog {
 	private JRadioButton rdbtnComercial;
 	private JRadioButton rdbtnTodos;
 
-	/**
-	 * Launch the application.
-	 */
-	public static void main(String[] args) {
-		EventQueue.invokeLater(new Runnable() {
-			public void run() {
-				try {
-					ListarPersonal frame = new ListarPersonal();
-					frame.setVisible(true);
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-			}
-		});
-	}
 
 	private static DefaultTableModel model;
 	private static Object[] columnas;
@@ -114,7 +99,7 @@ public class ListarPersonal extends JDialog {
 		scrollPane.setViewportView(tablePersonal);
 
 		model = new DefaultTableModel();
-		String[] headers = {"ID", "Cédula", "Nombre", "Apellidos", "Tipo", "Usuario"};
+		String[] headers = {"ID", "Cï¿½dula", "Nombre", "Apellidos", "Tipo", "Usuario"};
 		model.setColumnIdentifiers(headers);
 		tablePersonal.setModel(model);
 

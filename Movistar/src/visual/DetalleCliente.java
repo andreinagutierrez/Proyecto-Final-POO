@@ -38,7 +38,6 @@ public class DetalleCliente extends JDialog {
 	private JTextField textCedula;
 	private JTextField textTelefono;
 	private JTextField textUsuario;
-	private JPasswordField passwordField;
 	private JTable tableDispo;
 	private JTable tableContratados;
 	private DefaultTableModel modeloContratados;
@@ -202,19 +201,15 @@ public class DetalleCliente extends JDialog {
 		lblDatosUsuario.setFont(new Font("Lucida Grande", Font.BOLD, 14));
 		
 		JLabel lblUsuari = new JLabel("Usuario");
-		
 		textUsuario = new JTextField();
 		textUsuario.setColumns(10);
-		
-		JLabel lblContrasea = new JLabel("Contrase\u00F1a");
-		
-		passwordField = new JPasswordField();
+		textUsuario.setEditable(false);
+
 		textNombre.setText(cliente.getNombre());
 		textApellido.setText(cliente.getApeliidos());
 		textCedula.setText(cliente.getCedula());
 		textTelefono.setText(cliente.getTelefono());
 		textUsuario.setText(cliente.getUsuario());
-		passwordField.setText(cliente.getClave());
 		
 		JButton btnNewButton;
 		if(cliente.isContratoActivo()) {
@@ -247,7 +242,7 @@ public class DetalleCliente extends JDialog {
 				public void actionPerformed(ActionEvent e) {
 					int opcion = JOptionPane.showConfirmDialog(
 						DetalleCliente.this,
-						"¿Seguro que deseas activar el contrato de este cliente?",
+						"�Seguro que deseas activar el contrato de este cliente?",
 						"Confirmar activacion",
 						JOptionPane.YES_NO_OPTION
 					);
@@ -303,12 +298,10 @@ public class DetalleCliente extends JDialog {
 						.addComponent(lblDatosUsuario, GroupLayout.PREFERRED_SIZE, 146, GroupLayout.PREFERRED_SIZE)
 						.addGroup(gl_panel.createSequentialGroup()
 							.addComponent(lblUsuari, GroupLayout.PREFERRED_SIZE, 85, GroupLayout.PREFERRED_SIZE)
-							.addGap(52)
-							.addComponent(lblContrasea, GroupLayout.PREFERRED_SIZE, 85, GroupLayout.PREFERRED_SIZE))
+							.addGap(52))
 						.addGroup(gl_panel.createSequentialGroup()
 							.addComponent(textUsuario, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
-							.addPreferredGap(ComponentPlacement.RELATED)
-							.addComponent(passwordField)))
+							.addPreferredGap(ComponentPlacement.RELATED)))
 					.addContainerGap(22, Short.MAX_VALUE))
 				.addGroup(gl_panel.createSequentialGroup()
 					.addContainerGap(177, Short.MAX_VALUE)
@@ -339,12 +332,10 @@ public class DetalleCliente extends JDialog {
 					.addComponent(lblDatosUsuario)
 					.addGap(18)
 					.addGroup(gl_panel.createParallelGroup(Alignment.BASELINE)
-						.addComponent(lblUsuari)
-						.addComponent(lblContrasea))
+						.addComponent(lblUsuari))
 					.addPreferredGap(ComponentPlacement.RELATED)
 					.addGroup(gl_panel.createParallelGroup(Alignment.BASELINE)
-						.addComponent(textUsuario, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
-						.addComponent(passwordField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
+						.addComponent(textUsuario, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
 					.addPreferredGap(ComponentPlacement.RELATED, 70, Short.MAX_VALUE)
 					.addComponent(btnNewButton))
 		);
@@ -359,15 +350,6 @@ public class DetalleCliente extends JDialog {
 				JButton okButton = new JButton("Guardar Todo");
 				okButton.addActionListener(new ActionListener() {
 					public void actionPerformed(ActionEvent e) {
-						if(Movistar.getInstance().existeUsuario(textUsuario.getText(), cliente, null)) {
-							javax.swing.JOptionPane.showMessageDialog(
-									DetalleCliente.this,
-									"El usuario ya existe. Intenta con otro.",
-									"Usuario Existente",
-									javax.swing.JOptionPane.WARNING_MESSAGE
-								);
-							return;
-						}
 						if (guardarDatosPersonales()) {
 							guardarPlanes();
 							Movistar.getInstance().guardarDatos();
@@ -406,14 +388,12 @@ public class DetalleCliente extends JDialog {
 		String nombre = textNombre.getText().trim();
 		String apellido = textApellido.getText().trim();
 		String telefono = textTelefono.getText().trim();
-		String usuario = textUsuario.getText().trim();
-		String clave = new String(passwordField.getPassword()).trim();
 
-		if (nombre.isEmpty() || apellido.isEmpty() || telefono.isEmpty() || usuario.isEmpty() || clave.isEmpty()) {
+		if (nombre.isEmpty() || apellido.isEmpty() || telefono.isEmpty()) {
 			javax.swing.JOptionPane.showMessageDialog(
 				DetalleCliente.this,
 				"Completa todos los campos antes de guardar.",
-				"Campos vacíos",
+				"Campos vaci\u00EDos",
 				javax.swing.JOptionPane.WARNING_MESSAGE
 			);
 			return false;
@@ -422,8 +402,6 @@ public class DetalleCliente extends JDialog {
 		cliente.setNombre(nombre);
 		cliente.setApeliidos(apellido);
 		cliente.setTelefono(telefono);
-		cliente.setUsuario(usuario);
-		cliente.setClave(clave);
 		return true;
 	}
 

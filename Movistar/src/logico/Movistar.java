@@ -39,6 +39,20 @@ public class Movistar implements Serializable{
 		}
 		return instancia;
 	}
+	public boolean existeCedula(String ced) {
+		String cedula = ced.trim().replace(" ", "");
+		for(Personal p: losEmpleados) {
+			if(p.getCedula().equalsIgnoreCase(cedula)) {
+				return true;
+			}
+		}
+		for(Cliente c: losClientes) {
+			if(c.getCedula().equalsIgnoreCase(cedula)) {
+				return true;
+			}
+		}
+		return false;
+	}
 	public static void setInstance(Movistar nueva) {
 		instancia = nueva;
 		

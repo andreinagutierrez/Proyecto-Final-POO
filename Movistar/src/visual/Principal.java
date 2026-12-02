@@ -12,6 +12,7 @@ import javax.swing.border.EmptyBorder;
 
 import logico.Cliente;
 import logico.Comercial;
+import logico.Factura;
 import logico.Movistar;
 import logico.Personal;
 
@@ -109,6 +110,13 @@ public class Principal extends JFrame {
 		popupMenu.add(mntmNewMenuItem);
 		
 		JMenuItem mntmNewMenuItem_1 = new JMenuItem("Lista de Personal");
+		mntmNewMenuItem_1.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				ListarPersonal tabla = new ListarPersonal();
+				tabla.setLocationRelativeTo(null); 
+				tabla.setVisible(true);
+			}
+		});
 		popupMenu.add(mntmNewMenuItem_1);
 		
 		
@@ -315,6 +323,21 @@ public class Principal extends JFrame {
 		popupConsultas.add(itemMisFacturas);
 		itemMisFacturas.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				int tiene = 0;
+				for(Factura f: Movistar.getInstance().getLasFacturas()) {
+					if(f.getCliente() == Movistar.getClienteActual()) {
+						tiene++;
+					}
+				}
+				if(tiene == 0) {
+					javax.swing.JOptionPane.showMessageDialog(
+							Principal.this,
+							"Usted no tiene facturas.",
+							"Aviso",
+							javax.swing.JOptionPane.INFORMATION_MESSAGE
+						);
+					return;
+				}
 				ListarFacturas tabla = new ListarFacturas();
 				tabla.setLocationRelativeTo(null);
 				tabla.setVisible(true);
@@ -363,6 +386,15 @@ public class Principal extends JFrame {
 			popupConsultas.add(itemConsultaPersonal);
 			itemConsultaPersonal.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
+					if(Movistar.getInstance().getLosClientes().isEmpty()) {
+						javax.swing.JOptionPane.showMessageDialog(
+								Principal.this,
+								"No hay clientes registrados.",
+								"Aviso",
+								javax.swing.JOptionPane.INFORMATION_MESSAGE
+							);
+						return;
+					}
 					ListarClientes tabla = new ListarClientes();
 					tabla.setLocationRelativeTo(null);
 					tabla.setVisible(true);
@@ -379,6 +411,44 @@ public class Principal extends JFrame {
 		btnReportes.setFont(new Font("Tahoma", Font.BOLD, 11));
 		btnReportes.setBounds(68, 391, 157, 23);
 		contentPanel.add(btnReportes);
+		
+		JPopupMenu popupReportes = new JPopupMenu();
+		addPopup(btnReportes, popupReportes);
+		btnReportes.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				popupReportes.show(btnReportes, 0, btnReportes.getHeight());
+			}
+		});
+		
+		JMenuItem itemSucursalVentas = new JMenuItem("Ventas Sucursal");
+		itemSucursalVentas.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				ReporteSucursalVentas tabla = new ReporteSucursalVentas();
+				tabla.setLocationRelativeTo(null);
+				tabla.setVisible(true);
+			}
+		});
+		popupReportes.add(itemSucursalVentas);
+		
+		JMenuItem itemPersonalVentas = new JMenuItem("Personal Ventas");
+		itemPersonalVentas.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				ReportesVentasPersonal tabla = new ReportesVentasPersonal();
+				tabla.setLocationRelativeTo(null);
+				tabla.setVisible(true);
+			}
+		});
+		popupReportes.add(itemPersonalVentas);
+		
+		JMenuItem itemPlanesContratados = new JMenuItem("Planes Contratados");
+		itemPlanesContratados.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				ReportesPlanesContratados tabla = new ReportesPlanesContratados();
+				tabla.setLocationRelativeTo(null);
+				tabla.setVisible(true);
+			}
+		});
+		popupReportes.add(itemPlanesContratados);
 		
 		JLabel lblNewLabel_2 = new JLabel("");
 		lblNewLabel_2.setIcon(new ImageIcon(Principal.class.getResource("/images/imagenderecha.png")));

@@ -16,6 +16,7 @@ public class Cliente implements Serializable{
 	private boolean contratoActivo;
 	private String usuario;
 	private String clave;
+	private boolean cuentaActiva;
 
 	public Cliente(int id, String nombre, String apeliidos, String cedula, String telefono, double deuda, String usuario, String clave) {
 		super();
@@ -29,6 +30,7 @@ public class Cliente implements Serializable{
 		this.contratoActivo = true;
 		this.usuario = usuario;
 		this.clave = clave;
+		this.setCuentaActiva(false);
 	}
 	public String getCedula() {
 		return cedula;
@@ -145,5 +147,11 @@ public class Cliente implements Serializable{
 	            deuda = 0;
 	        }
 	    }
+	}
+	public boolean isCuentaActiva() {
+		return cuentaActiva;
+	}
+	public void setCuentaActiva(boolean cuentaActiva) {
+		this.cuentaActiva = cuentaActiva;
 	}
 }
