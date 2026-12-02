@@ -15,6 +15,9 @@ public class Factura implements Serializable{
 	private String sucursal;
 	private ArrayList<Plan> planesFacturados;
 	private double montoTotal;
+	private double subtotal;
+	private double itbis;
+	public static final double TASA_ITBIS = 0.18;
 	private boolean pagada;
 	private Date fechaPago;
 	private Date fechaCorte;
@@ -33,13 +36,17 @@ public class Factura implements Serializable{
 				planesFacturados.add(p.copiarParaFactura());
 			}
 		}
-		this.montoTotal = calcularTotal();
+		recalcular();
 		this.pagada = false;
 		this.fechaCorte = calcularFechaCorte(fechaEmision, 30);
 		this.vencida = false;
 	}
-	
-	private double calcularTotal() {
+	private void recalcular() {
+		this.subtotal = (calcularSubtotal());
+		this.itbis = (this.subtotal * TASA_ITBIS);
+		this.montoTotal = (this.subtotal + this.itbis);
+	}
+	private double calcularSubtotal() {
 		double total = 0.0;
 		for(Plan p: planesFacturados) {
 			total += p.calcularPrecio();
@@ -90,7 +97,13 @@ public class Factura implements Serializable{
 		if(p != null) {
 			planesFacturados.add(p.copiarParaFactura());
 		}
-		this.montoTotal = calcularTotal();
+		recalcular();
+	}
+	public double getItbis() {
+		return itbis;
+	}
+	public double getSubtotal() {
+		return subtotal;
 	}
 	public double getMontoTotal() {
 		return montoTotal;

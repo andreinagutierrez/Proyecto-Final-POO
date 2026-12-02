@@ -48,6 +48,8 @@ public class DetalleFactura extends JDialog {
 	private JLabel lblFechaDeCorte;
 	private JButton btnPagarFactura;
 	private final SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+	private JTextField textItbis;
+	private JTextField textTotal;
 
 	public DetalleFactura(java.awt.Window owner, Factura factura) {
 		super(owner);
@@ -68,7 +70,7 @@ public class DetalleFactura extends JDialog {
 		modeloContratados.addColumn("Precio");
 
 		setTitle("Detalle Factura");
-		setBounds(100, 100, 522, 526);
+		setBounds(100, 100, 522, 601);
 		contentPanel.setBorder(new EmptyBorder(5, 5, 5, 5));
 
 		JScrollPane scrollPane = new JScrollPane();
@@ -269,8 +271,7 @@ public class DetalleFactura extends JDialog {
 			groupLayout.createParallelGroup(Alignment.LEADING)
 				.addGroup(groupLayout.createSequentialGroup()
 					.addContainerGap()
-					.addComponent(contentPanel, GroupLayout.PREFERRED_SIZE, 520, GroupLayout.PREFERRED_SIZE)
-					.addGap(61))
+					.addComponent(contentPanel, GroupLayout.DEFAULT_SIZE, 544, Short.MAX_VALUE))
 		);
 
 		JLabel lblMontoTotal = new JLabel("Monto Total");
@@ -298,34 +299,61 @@ public class DetalleFactura extends JDialog {
 			btnPagarFactura.setEnabled(false);
 			btnPagarFactura.setVisible(false);
 		}
+		
+		JLabel lblTotal = new JLabel("Subtotal");
+		lblTotal.setFont(new Font("Lucida Grande", Font.BOLD, 14));
+		
+		JLabel lblItbis = new JLabel("ITBIS");
+		lblItbis.setFont(new Font("Lucida Grande", Font.BOLD, 14));
+		
+		textItbis = new JTextField();
+		textItbis.setText("0.0");
+		textItbis.setEditable(false);
+		textItbis.setColumns(10);
+		
+		textTotal = new JTextField();
+		textTotal.setText("0.0");
+		textTotal.setEditable(false);
+		textTotal.setColumns(10);
 
 		GroupLayout gl_contentPanel = new GroupLayout(contentPanel);
 		gl_contentPanel.setHorizontalGroup(
-			gl_contentPanel.createParallelGroup(Alignment.TRAILING)
-				.addGroup(Alignment.LEADING, gl_contentPanel.createSequentialGroup()
+			gl_contentPanel.createParallelGroup(Alignment.LEADING)
+				.addGroup(gl_contentPanel.createSequentialGroup()
+					.addContainerGap()
 					.addGroup(gl_contentPanel.createParallelGroup(Alignment.TRAILING)
-						.addGroup(Alignment.LEADING, gl_contentPanel.createSequentialGroup()
-							.addContainerGap()
-							.addGroup(gl_contentPanel.createParallelGroup(Alignment.TRAILING)
-								.addGroup(gl_contentPanel.createSequentialGroup()
-									.addGroup(gl_contentPanel.createParallelGroup(Alignment.LEADING)
-										.addComponent(lblDatosDelCliente, GroupLayout.PREFERRED_SIZE, 155, GroupLayout.PREFERRED_SIZE)
-										.addGroup(gl_contentPanel.createParallelGroup(Alignment.TRAILING, false)
-											.addComponent(panel_1, Alignment.LEADING, 0, 0, Short.MAX_VALUE)
-											.addComponent(panel, Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 292, Short.MAX_VALUE))
-										.addComponent(lblNewLabel_1, GroupLayout.PREFERRED_SIZE, 155, GroupLayout.PREFERRED_SIZE))
-									.addPreferredGap(ComponentPlacement.UNRELATED))
-								.addComponent(lblMontoTotal, GroupLayout.PREFERRED_SIZE, 100, GroupLayout.PREFERRED_SIZE))
-							.addGroup(gl_contentPanel.createParallelGroup(Alignment.LEADING, false)
-								.addComponent(lblNewLabel)
-								.addComponent(scrollPane, GroupLayout.DEFAULT_SIZE, 195, Short.MAX_VALUE)
-								.addComponent(textMonto)))
 						.addGroup(gl_contentPanel.createSequentialGroup()
-							.addContainerGap()
+							.addGroup(gl_contentPanel.createParallelGroup(Alignment.TRAILING)
+								.addGroup(gl_contentPanel.createParallelGroup(Alignment.LEADING)
+									.addComponent(lblDatosDelCliente, GroupLayout.PREFERRED_SIZE, 155, GroupLayout.PREFERRED_SIZE)
+									.addGroup(gl_contentPanel.createParallelGroup(Alignment.TRAILING, false)
+										.addComponent(panel_1, Alignment.LEADING, 0, 0, Short.MAX_VALUE)
+										.addComponent(panel, Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 292, Short.MAX_VALUE)
+										.addGroup(gl_contentPanel.createParallelGroup(Alignment.LEADING)
+											.addComponent(lblItbis, GroupLayout.PREFERRED_SIZE, 46, GroupLayout.PREFERRED_SIZE)
+											.addComponent(lblTotal)))
+									.addComponent(lblNewLabel_1, GroupLayout.PREFERRED_SIZE, 155, GroupLayout.PREFERRED_SIZE))
+								.addComponent(lblMontoTotal, GroupLayout.PREFERRED_SIZE, 100, GroupLayout.PREFERRED_SIZE))
+							.addPreferredGap(ComponentPlacement.RELATED)
+							.addGroup(gl_contentPanel.createParallelGroup(Alignment.LEADING)
+								.addGroup(gl_contentPanel.createSequentialGroup()
+									.addComponent(textTotal, GroupLayout.PREFERRED_SIZE, 195, GroupLayout.PREFERRED_SIZE)
+									.addContainerGap())
+								.addGroup(gl_contentPanel.createParallelGroup(Alignment.LEADING)
+									.addGroup(gl_contentPanel.createSequentialGroup()
+										.addGroup(gl_contentPanel.createParallelGroup(Alignment.LEADING)
+											.addComponent(lblNewLabel)
+											.addComponent(scrollPane, GroupLayout.DEFAULT_SIZE, 198, Short.MAX_VALUE)
+											.addComponent(textMonto, 195, 195, 195))
+										.addContainerGap(25, Short.MAX_VALUE))
+									.addGroup(gl_contentPanel.createSequentialGroup()
+										.addComponent(textItbis, GroupLayout.PREFERRED_SIZE, 195, GroupLayout.PREFERRED_SIZE)
+										.addContainerGap()))))
+						.addGroup(gl_contentPanel.createSequentialGroup()
 							.addComponent(btnPagarFactura)
 							.addPreferredGap(ComponentPlacement.RELATED)
-							.addComponent(btnNewButton)))
-					.addContainerGap(22, Short.MAX_VALUE))
+							.addComponent(btnNewButton)
+							.addGap(23))))
 		);
 		gl_contentPanel.setVerticalGroup(
 			gl_contentPanel.createParallelGroup(Alignment.LEADING)
@@ -334,7 +362,7 @@ public class DetalleFactura extends JDialog {
 					.addGroup(gl_contentPanel.createParallelGroup(Alignment.BASELINE)
 						.addComponent(lblNewLabel_1)
 						.addComponent(lblNewLabel))
-					.addGroup(gl_contentPanel.createParallelGroup(Alignment.LEADING)
+					.addGroup(gl_contentPanel.createParallelGroup(Alignment.LEADING, false)
 						.addGroup(gl_contentPanel.createSequentialGroup()
 							.addGap(6)
 							.addComponent(panel, GroupLayout.PREFERRED_SIZE, 199, GroupLayout.PREFERRED_SIZE)
@@ -347,13 +375,20 @@ public class DetalleFactura extends JDialog {
 							.addComponent(scrollPane, 0, 0, Short.MAX_VALUE)))
 					.addPreferredGap(ComponentPlacement.RELATED)
 					.addGroup(gl_contentPanel.createParallelGroup(Alignment.BASELINE)
-						.addComponent(textMonto, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
-						.addComponent(lblMontoTotal, GroupLayout.PREFERRED_SIZE, 17, GroupLayout.PREFERRED_SIZE))
+						.addComponent(lblTotal, GroupLayout.PREFERRED_SIZE, 17, GroupLayout.PREFERRED_SIZE)
+						.addComponent(textTotal, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
+					.addGap(8)
+					.addGroup(gl_contentPanel.createParallelGroup(Alignment.BASELINE)
+						.addComponent(lblItbis, GroupLayout.PREFERRED_SIZE, 17, GroupLayout.PREFERRED_SIZE)
+						.addComponent(textItbis, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
 					.addPreferredGap(ComponentPlacement.UNRELATED)
 					.addGroup(gl_contentPanel.createParallelGroup(Alignment.BASELINE)
-						.addComponent(btnNewButton)
-						.addComponent(btnPagarFactura))
-					.addGap(30))
+						.addComponent(textMonto, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+						.addComponent(lblMontoTotal, GroupLayout.PREFERRED_SIZE, 17, GroupLayout.PREFERRED_SIZE))
+					.addPreferredGap(ComponentPlacement.RELATED)
+					.addGroup(gl_contentPanel.createParallelGroup(Alignment.BASELINE)
+						.addComponent(btnPagarFactura)
+						.addComponent(btnNewButton)))
 		);
 		contentPanel.setLayout(gl_contentPanel);
 		getContentPane().setLayout(groupLayout);
@@ -404,7 +439,8 @@ public class DetalleFactura extends JDialog {
 			textTelefonoC.setText("-");
 			textEstadoC.setText("-");
 		}
-
+		textTotal.setText(String.valueOf(factura.getSubtotal()));
+		textItbis.setText(String.valueOf(factura.getItbis()));
 		textMonto.setText(String.valueOf(factura.getMontoTotal()));
 	}
 

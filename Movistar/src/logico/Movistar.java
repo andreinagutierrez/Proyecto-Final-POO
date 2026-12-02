@@ -157,8 +157,8 @@ public class Movistar implements Serializable{
 		
 	}
 	public void cargarDatosIniciales() {
-		Internet internet = new Internet(1, "Internet qsy", 100, 50, 25, "Fibra");
-		Cable cable = new Cable(2, "Cable idk", 150, 165);
+		Internet internet = new Internet(1, "Internet", 100, 50, 25, "Fibra");
+		Cable cable = new Cable(2, "Cable", 150, 165);
 		Telefono telefono = new Telefono(3, "Telefono", 50, "505", 100);
 		this.registrarServicio(internet);
 		this.registrarServicio(cable);
@@ -168,8 +168,8 @@ public class Movistar implements Serializable{
 		plan.agregarServicio(cable);
 		plan.agregarServicio(telefono);
 		this.registrarPlan(plan);
-		Administrativo admin = new Administrativo(1, "John", "Doe", "402182392", new Date(), "dumb@gmail.com",
-		        "8081031", 500, true, "admin", "admin", "La Vega", "no se", "no se tampoco", "ni idea");
+		Administrativo admin = new Administrativo(1, "John", "Doe", "1", new Date(), "dumb@gmail.com",
+		        "8081031", 500, true, "admin", "admin", "Oficina Central", "", "", "Administrativo");
 		this.losEmpleados.add(admin);
 			
 	}
@@ -384,7 +384,11 @@ public class Movistar implements Serializable{
 	
 	public boolean eliminarServicio(int id) {
 		Servicio elim = buscarServicio(id);
-		
+		for (Plan p : losPlanes) {
+		    if (p.incluyeServicio(id)) {
+		        return false;
+		    }
+		}
 		if(elim != null) {
 			losServicios.remove(elim);
 			return true;
@@ -430,10 +434,7 @@ public class Movistar implements Serializable{
 	        return null;
 	    }
 	    
-	    if(contarFacturasPendientes(cliente.getId()) >= 2) {
-	    	cancelarContrato(idCliente);
-	    	return null;
-	    }
+	    
 	    
 	    if (cliente.getPlanesContratados().isEmpty()) {
 	    	return null;
@@ -444,6 +445,10 @@ public class Movistar implements Serializable{
 	    cliente.aumentarDeuda(f.getMontoTotal());
 	    if(vendedor instanceof Comercial) {
 	    	((Comercial)vendedor).registrarVenta(f.getMontoTotal());
+	    }
+	    
+	    if(contarFacturasPendientes(cliente.getId()) >= 3) {
+	    	cancelarContrato(idCliente);
 	    }
 	    return f;
 	}
@@ -510,7 +515,7 @@ public class Movistar implements Serializable{
 			return false;
 		}
 		
-		if(contarFacturasPendientes(cliente.getId()) >= 2) {
+		if(contarFacturasPendientes(cliente.getId()) >= 3) {
 			return false;
 		}
 		

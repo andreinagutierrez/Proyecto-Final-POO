@@ -117,6 +117,13 @@ public class DetalleCliente extends JDialog {
 						);
 						return;
 				}
+				if(!cliente.isContratoActivo()) {
+					javax.swing.JOptionPane.showMessageDialog(
+							DetalleCliente.this,
+							"El Cliente est\u00e1 desactivado. No se le pueden agregar Planes."
+						);
+						return;
+				}
 				Plan selec = disponiblesVista.remove(fila);
 				modeloDisponibles.removeRow(fila);
 				contratadosVista.add(selec);
@@ -263,7 +270,7 @@ public class DetalleCliente extends JDialog {
 					else {
 						JOptionPane.showMessageDialog(
 								DetalleCliente.this,
-								"El cliente no puede ser activado, debe 2 o m\u00e1s facturas.",
+								"El cliente no puede ser activado, debe 3 o m\u00e1s facturas.",
 								"Error",
 								JOptionPane.WARNING_MESSAGE
 							);

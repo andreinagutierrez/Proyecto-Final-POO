@@ -10,6 +10,7 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
+import logico.Administrativo;
 import logico.Cliente;
 import logico.Comercial;
 import logico.Factura;
@@ -191,6 +192,9 @@ public class Principal extends JFrame {
 		popupMenu_Plan_Servicio.add(mnNewMenu);
 		
 		JMenuItem mntmNewMenuItem_2 = new JMenuItem("Registrar Servicios");
+		if(Movistar.getUsuarioActual() != null && Movistar.getUsuarioActual() instanceof Comercial) {
+			mntmNewMenuItem_2.setVisible(false);
+		}
 		mntmNewMenuItem_2.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				GestionDeServicios servicios = new GestionDeServicios(null);
@@ -420,7 +424,7 @@ public class Principal extends JFrame {
 			}
 		});
 		
-		JMenuItem itemSucursalVentas = new JMenuItem("Ventas Sucursal");
+		JMenuItem itemSucursalVentas = new JMenuItem("Facturas Sucursal");
 		itemSucursalVentas.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				ReporteSucursalVentas tabla = new ReporteSucursalVentas();
@@ -430,7 +434,7 @@ public class Principal extends JFrame {
 		});
 		popupReportes.add(itemSucursalVentas);
 		
-		JMenuItem itemPersonalVentas = new JMenuItem("Personal Ventas");
+		JMenuItem itemPersonalVentas = new JMenuItem("Facturas por Personal");
 		itemPersonalVentas.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				ReportesVentasPersonal tabla = new ReportesVentasPersonal();
@@ -518,6 +522,9 @@ public class Principal extends JFrame {
 				hiloEnvio.start();
 			}
 		});
+		if(Movistar.getClienteActual() != null || Movistar.getUsuarioActual() instanceof Comercial) {
+			btnRespaldar.setVisible(false);
+		}
 		btnRespaldar.setFont(new Font("Tahoma", Font.BOLD, 11));
 		btnRespaldar.setBounds(68, 513, 157, 23);
 		contentPanel.add(btnRespaldar);

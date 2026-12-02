@@ -19,6 +19,7 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
+import javax.swing.SwingUtilities;
 import javax.swing.LayoutStyle.ComponentPlacement;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.TitledBorder;
@@ -41,12 +42,13 @@ public class ReportesVentasPersonal extends JDialog {
 	private ChartPanel chartPanel;
 	private JLabel lblSinDatos;
 	private final SimpleDateFormat formatoFecha = new SimpleDateFormat("dd-MM-yyyy");
+	private boolean ejecutando = true;
 
 	/**
 	 * Create the dialog.
 	 */
 	public ReportesVentasPersonal() {
-		setTitle("Reporte Ventas Personal");
+		setTitle("Reporte Facturas Personal");
 		setModal(true);
 		setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
 		setBounds(100, 100, 672, 476);
@@ -60,26 +62,26 @@ public class ReportesVentasPersonal extends JDialog {
 		panel.setBorder(new TitledBorder(null, "", TitledBorder.LEADING, TitledBorder.TOP, null, null));
 
 		panelGraficoContenedor = new JPanel(new BorderLayout());
-		lblSinDatos = new JLabel("No hay ventas.", JLabel.CENTER);
+		lblSinDatos = new JLabel("No hay facturas.", JLabel.CENTER);
 		lblSinDatos.setFont(new Font("Lucida Grande", Font.BOLD, 14));
 
 		GroupLayout gl_contentPanel = new GroupLayout(contentPanel);
 		gl_contentPanel.setHorizontalGroup(
-			gl_contentPanel.createParallelGroup(Alignment.LEADING)
+				gl_contentPanel.createParallelGroup(Alignment.LEADING)
 				.addComponent(panel, GroupLayout.DEFAULT_SIZE, 646, Short.MAX_VALUE)
 				.addComponent(panelGraficoContenedor, GroupLayout.DEFAULT_SIZE, 646, Short.MAX_VALUE)
-		);
+				);
 		gl_contentPanel.setVerticalGroup(
-			gl_contentPanel.createParallelGroup(Alignment.LEADING)
+				gl_contentPanel.createParallelGroup(Alignment.LEADING)
 				.addGroup(gl_contentPanel.createSequentialGroup()
-					.addComponent(panel, GroupLayout.PREFERRED_SIZE, 53, GroupLayout.PREFERRED_SIZE)
-					.addPreferredGap(ComponentPlacement.RELATED)
-					.addComponent(panelGraficoContenedor, GroupLayout.DEFAULT_SIZE, 335, Short.MAX_VALUE))
-		);
+						.addComponent(panel, GroupLayout.PREFERRED_SIZE, 53, GroupLayout.PREFERRED_SIZE)
+						.addPreferredGap(ComponentPlacement.RELATED)
+						.addComponent(panelGraficoContenedor, GroupLayout.DEFAULT_SIZE, 335, Short.MAX_VALUE))
+				);
 
 		JLabel lblNewLabel = new JLabel("");
 		lblNewLabel.setIcon(new ImageIcon(ReportesVentasPersonal.class.getResource("/images/miniatura.png")));
-		JLabel lblNewLabel_1 = new JLabel("Ventas por Personal");
+		JLabel lblNewLabel_1 = new JLabel("Facturas por Personal");
 		lblNewLabel_1.setFont(new Font("Lucida Grande", Font.BOLD, 14));
 
 		JLabel lblNewLabel_2 = new JLabel("Desde:");
@@ -93,47 +95,47 @@ public class ReportesVentasPersonal extends JDialog {
 		JButton btnFiltro = new JButton("Filtrar");
 		btnFiltro.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				actualizarGrafico();
+				actualizarGrafico(true);
 			}
 		});
 
 		GroupLayout gl_panel = new GroupLayout(panel);
 		gl_panel.setHorizontalGroup(
-			gl_panel.createParallelGroup(Alignment.LEADING)
+				gl_panel.createParallelGroup(Alignment.LEADING)
 				.addGroup(gl_panel.createSequentialGroup()
-					.addContainerGap()
-					.addComponent(lblNewLabel)
-					.addPreferredGap(ComponentPlacement.RELATED)
-					.addComponent(lblNewLabel_1)
-					.addGap(18)
-					.addComponent(lblNewLabel_2)
-					.addPreferredGap(ComponentPlacement.RELATED)
-					.addComponent(txtDesde, GroupLayout.PREFERRED_SIZE, 85, GroupLayout.PREFERRED_SIZE)
-					.addPreferredGap(ComponentPlacement.RELATED)
-					.addComponent(lblHasta)
-					.addPreferredGap(ComponentPlacement.RELATED)
-					.addComponent(txtHasta, GroupLayout.PREFERRED_SIZE, 85, GroupLayout.PREFERRED_SIZE)
-					.addPreferredGap(ComponentPlacement.RELATED, 20, Short.MAX_VALUE)
-					.addComponent(btnFiltro)
-					.addContainerGap())
-		);
-		gl_panel.setVerticalGroup(
-			gl_panel.createParallelGroup(Alignment.LEADING)
-				.addGroup(gl_panel.createSequentialGroup()
-					.addContainerGap()
-					.addComponent(lblNewLabel)
-					.addContainerGap(15, Short.MAX_VALUE))
-				.addGroup(Alignment.TRAILING, gl_panel.createSequentialGroup()
-					.addContainerGap(12, Short.MAX_VALUE)
-					.addGroup(gl_panel.createParallelGroup(Alignment.BASELINE)
-						.addComponent(btnFiltro)
+						.addContainerGap()
+						.addComponent(lblNewLabel)
+						.addPreferredGap(ComponentPlacement.RELATED)
 						.addComponent(lblNewLabel_1)
+						.addGap(18)
 						.addComponent(lblNewLabel_2)
-						.addComponent(txtDesde, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+						.addPreferredGap(ComponentPlacement.RELATED)
+						.addComponent(txtDesde, GroupLayout.PREFERRED_SIZE, 85, GroupLayout.PREFERRED_SIZE)
+						.addPreferredGap(ComponentPlacement.RELATED)
 						.addComponent(lblHasta)
-						.addComponent(txtHasta, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
-					.addGap(10))
-		);
+						.addPreferredGap(ComponentPlacement.RELATED)
+						.addComponent(txtHasta, GroupLayout.PREFERRED_SIZE, 85, GroupLayout.PREFERRED_SIZE)
+						.addPreferredGap(ComponentPlacement.RELATED, 20, Short.MAX_VALUE)
+						.addComponent(btnFiltro)
+						.addContainerGap())
+				);
+		gl_panel.setVerticalGroup(
+				gl_panel.createParallelGroup(Alignment.LEADING)
+				.addGroup(gl_panel.createSequentialGroup()
+						.addContainerGap()
+						.addComponent(lblNewLabel)
+						.addContainerGap(15, Short.MAX_VALUE))
+				.addGroup(Alignment.TRAILING, gl_panel.createSequentialGroup()
+						.addContainerGap(12, Short.MAX_VALUE)
+						.addGroup(gl_panel.createParallelGroup(Alignment.BASELINE)
+								.addComponent(btnFiltro)
+								.addComponent(lblNewLabel_1)
+								.addComponent(lblNewLabel_2)
+								.addComponent(txtDesde, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+								.addComponent(lblHasta)
+								.addComponent(txtHasta, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
+						.addGap(10))
+				);
 		panel.setLayout(gl_panel);
 		contentPanel.setLayout(gl_contentPanel);
 
@@ -151,10 +153,39 @@ public class ReportesVentasPersonal extends JDialog {
 		cancelButton.setActionCommand("Cancel");
 		buttonPane.add(cancelButton);
 
-		actualizarGrafico();
+		actualizarGrafico(false);
+		threadUpdate();
 	}
 
-	private void actualizarGrafico() {
+	private void threadUpdate() {
+		// TODO Auto-generated method stub
+		Thread hiloGrafico = new Thread(new Runnable() {
+			public void run() {
+				while(ejecutando) {
+					try {
+						Thread.sleep(2000);
+						if(ejecutando) {
+							SwingUtilities.invokeLater(new Runnable(){
+								public void run() {
+									actualizarGrafico(false);
+								}
+							});
+						}
+					} catch (InterruptedException e) {
+						ejecutando = false;
+					}
+				}
+			}
+		});
+		hiloGrafico.start();
+	}
+
+	public void dispose() {
+		ejecutando = false;
+		super.dispose();
+	}
+
+	private void actualizarGrafico(boolean alertas) {
 		Date desde = null;
 		Date hasta = null;
 
@@ -177,22 +208,28 @@ public class ReportesVentasPersonal extends JDialog {
 				hasta = fin.getTime();
 			}
 		} catch (ParseException e) {
-			JOptionPane.showMessageDialog(
-				this,
-				"Usa el formato DD-MM-AAAA (ej. 01-12-2026) o deja vac\u00edo sin filtro.",
-				"Fecha inv\u00e1lida",
-				JOptionPane.WARNING_MESSAGE
-			);
+			if(alertas) {
+				JOptionPane.showMessageDialog(
+						this,
+						"Usa el formato DD-MM-AAAA (ej. 01-12-2026) o deja vac\u00edo sin filtro.",
+						"Fecha inv\u00e1lida",
+						JOptionPane.WARNING_MESSAGE
+						);
+			}
+
 			return;
 		}
 
 		if (desde != null && hasta != null && desde.after(hasta)) {
-			JOptionPane.showMessageDialog(
-				this,
-				"La fecha 'Desde' no puede ser mayor que 'Hasta'.",
-				"Rango inv\u00e1lido",
-				JOptionPane.WARNING_MESSAGE
-			);
+			if(alertas) {
+				JOptionPane.showMessageDialog(
+						this,
+						"La fecha 'Desde' no puede ser mayor que 'Hasta'.",
+						"Rango inv\u00e1lido",
+						JOptionPane.WARNING_MESSAGE
+						);
+			}
+
 			return;
 		}
 
@@ -208,15 +245,15 @@ public class ReportesVentasPersonal extends JDialog {
 		}
 
 		JFreeChart chart = ChartFactory.createBarChart(
-			"Ventas por Personal",
-			"Personal",
-			"Monto",
-			datos,
-			PlotOrientation.VERTICAL,
-			true,
-			true,
-			false
-		);
+				"Facturas por Personal",
+				"Personal",
+				"Monto",
+				datos,
+				PlotOrientation.VERTICAL,
+				true,
+				true,
+				false
+				);
 
 		if (chartPanel == null) {
 			chartPanel = new ChartPanel(chart);
@@ -247,12 +284,12 @@ public class ReportesVentasPersonal extends JDialog {
 
 			double monto = 0;
 			if (datos.getColumnIndex(vendedor) >= 0) {
-				Number actual = datos.getValue("Ventas", vendedor);
+				Number actual = datos.getValue("Facturas", vendedor);
 				if (actual != null) {
 					monto = actual.doubleValue();
 				}
 			}
-			datos.setValue(monto + f.getMontoTotal(), "Ventas", vendedor);
+			datos.setValue(monto + f.getMontoTotal(), "Facturas", vendedor);
 		}
 
 		return datos;

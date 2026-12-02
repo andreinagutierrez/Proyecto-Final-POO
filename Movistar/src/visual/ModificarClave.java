@@ -125,11 +125,11 @@ public class ModificarClave extends JDialog {
 		Cliente cli = Movistar.getClienteActual();
 		Personal emp = Movistar.getUsuarioActual();
 		if(emp != null && !emp.getClave().equals(actual)) {
-			JOptionPane.showMessageDialog(null, "La contrasena actual no coincide", "Aviso", JOptionPane.WARNING_MESSAGE);
+			JOptionPane.showMessageDialog(null, "La contrase\u00f1a actual no coincide", "Aviso", JOptionPane.WARNING_MESSAGE);
 			return;
 		}
 		if(cli != null && !cli.getClave().equals(actual)) {
-			JOptionPane.showMessageDialog(null, "La contrasena actual no coincide", "Aviso", JOptionPane.WARNING_MESSAGE);
+			JOptionPane.showMessageDialog(null, "La contrase\u00f1a actual no coincide", "Aviso", JOptionPane.WARNING_MESSAGE);
 			return;
 		}
 		if(actual.isEmpty() || nueva.isEmpty() || validar.isEmpty()) {
@@ -137,7 +137,7 @@ public class ModificarClave extends JDialog {
 			return;
 		}
 		if(!nueva.equals(validar)) {
-			JOptionPane.showMessageDialog(null, "Las contrasenas no coinciden", "Aviso", JOptionPane.WARNING_MESSAGE);
+			JOptionPane.showMessageDialog(null, "Las contrase\u00f1as no coinciden", "Aviso", JOptionPane.WARNING_MESSAGE);
 			return;
 		}
 		if (emp != null) {

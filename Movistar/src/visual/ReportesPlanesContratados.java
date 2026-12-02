@@ -14,6 +14,7 @@ import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.LayoutStyle.ComponentPlacement;
+import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.TitledBorder;
 
@@ -33,13 +34,14 @@ public class ReportesPlanesContratados extends JDialog {
 	private JPanel panelGraficoContenedor;
 	private ChartPanel chartPanel;
 	private JLabel lblSinDatos;
+	private boolean ejecutando = true;
 
 	/**
 	 * Create the dialog.
 	 */
 	public ReportesPlanesContratados() {
 		setTitle("Reporte Planes Contratados");
-		setModal(true);
+		setModal(false);
 		setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
 		setBounds(100, 100, 672, 476);
 
@@ -56,17 +58,17 @@ public class ReportesPlanesContratados extends JDialog {
 
 		GroupLayout gl_contentPanel = new GroupLayout(contentPanel);
 		gl_contentPanel.setHorizontalGroup(
-			gl_contentPanel.createParallelGroup(Alignment.LEADING)
+				gl_contentPanel.createParallelGroup(Alignment.LEADING)
 				.addComponent(panel, GroupLayout.DEFAULT_SIZE, 646, Short.MAX_VALUE)
 				.addComponent(panelGraficoContenedor, GroupLayout.DEFAULT_SIZE, 646, Short.MAX_VALUE)
-		);
+				);
 		gl_contentPanel.setVerticalGroup(
-			gl_contentPanel.createParallelGroup(Alignment.LEADING)
+				gl_contentPanel.createParallelGroup(Alignment.LEADING)
 				.addGroup(gl_contentPanel.createSequentialGroup()
-					.addComponent(panel, GroupLayout.PREFERRED_SIZE, 53, GroupLayout.PREFERRED_SIZE)
-					.addPreferredGap(ComponentPlacement.RELATED)
-					.addComponent(panelGraficoContenedor, GroupLayout.DEFAULT_SIZE, 335, Short.MAX_VALUE))
-		);
+						.addComponent(panel, GroupLayout.PREFERRED_SIZE, 53, GroupLayout.PREFERRED_SIZE)
+						.addPreferredGap(ComponentPlacement.RELATED)
+						.addComponent(panelGraficoContenedor, GroupLayout.DEFAULT_SIZE, 335, Short.MAX_VALUE))
+				);
 
 		JLabel lblNewLabel = new JLabel("");
 		lblNewLabel.setIcon(new ImageIcon(ReportesPlanesContratados.class.getResource("/images/miniatura.png")));
@@ -75,25 +77,25 @@ public class ReportesPlanesContratados extends JDialog {
 
 		GroupLayout gl_panel = new GroupLayout(panel);
 		gl_panel.setHorizontalGroup(
-			gl_panel.createParallelGroup(Alignment.LEADING)
+				gl_panel.createParallelGroup(Alignment.LEADING)
 				.addGroup(gl_panel.createSequentialGroup()
-					.addContainerGap()
-					.addComponent(lblNewLabel)
-					.addPreferredGap(ComponentPlacement.UNRELATED)
-					.addComponent(lblNewLabel_1)
-					.addContainerGap(450, Short.MAX_VALUE))
-		);
+						.addContainerGap()
+						.addComponent(lblNewLabel)
+						.addPreferredGap(ComponentPlacement.UNRELATED)
+						.addComponent(lblNewLabel_1)
+						.addContainerGap(450, Short.MAX_VALUE))
+				);
 		gl_panel.setVerticalGroup(
-			gl_panel.createParallelGroup(Alignment.LEADING)
+				gl_panel.createParallelGroup(Alignment.LEADING)
 				.addGroup(gl_panel.createSequentialGroup()
-					.addContainerGap()
-					.addComponent(lblNewLabel)
-					.addContainerGap(GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+						.addContainerGap()
+						.addComponent(lblNewLabel)
+						.addContainerGap(GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
 				.addGroup(Alignment.TRAILING, gl_panel.createSequentialGroup()
-					.addContainerGap(17, Short.MAX_VALUE)
-					.addComponent(lblNewLabel_1)
-					.addGap(15))
-		);
+						.addContainerGap(17, Short.MAX_VALUE)
+						.addComponent(lblNewLabel_1)
+						.addGap(15))
+				);
 		panel.setLayout(gl_panel);
 		contentPanel.setLayout(gl_contentPanel);
 
@@ -112,7 +114,38 @@ public class ReportesPlanesContratados extends JDialog {
 		buttonPane.add(cancelButton);
 
 		actualizarGrafico();
+		threadUpdate();
 	}
+
+	private void threadUpdate() {
+		// TODO Auto-generated method stub
+		Thread hiloGrafico = new Thread(new Runnable() {
+			public void run() {
+				while (ejecutando) {
+					try {
+						Thread.sleep(2000);
+						if (ejecutando) {
+							SwingUtilities.invokeLater(new Runnable() {
+								public void run() {
+									actualizarGrafico();
+								}
+							});
+						}
+					} catch (InterruptedException e) {
+						ejecutando = false;
+					}
+				}
+			}
+		}); 
+		hiloGrafico.start();
+	}
+
+
+	public void dispose() {
+		ejecutando = false;
+		super.dispose();
+	}
+
 
 	private void actualizarGrafico() {
 		DefaultCategoryDataset datos = cargarDatos();
@@ -127,15 +160,15 @@ public class ReportesPlanesContratados extends JDialog {
 		}
 
 		JFreeChart chart = ChartFactory.createBarChart(
-			"Planes Contratados",
-			"Plan",
-			"Cantidad",
-			datos,
-			PlotOrientation.VERTICAL,
-			true,
-			true,
-			false
-		);
+				"Planes Contratados",
+				"Plan",
+				"Cantidad",
+				datos,
+				PlotOrientation.VERTICAL,
+				true,
+				true,
+				false
+				);
 
 		if (chartPanel == null) {
 			chartPanel = new ChartPanel(chart);
