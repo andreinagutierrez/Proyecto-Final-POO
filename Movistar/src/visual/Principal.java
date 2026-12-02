@@ -18,13 +18,23 @@ import logico.Personal;
 import javax.swing.JMenuBar;
 import javax.swing.JMenu;
 import javax.swing.JPopupMenu;
+import javax.swing.SwingUtilities;
+
 import java.awt.Component;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
+import java.io.BufferedOutputStream;
+import java.io.DataOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.net.Socket;
+import java.net.UnknownHostException;
 
 import javax.swing.JMenuItem;
+import javax.swing.JOptionPane;
 import javax.swing.JLabel;
 import java.awt.Font;
 import javax.swing.ImageIcon;
@@ -390,6 +400,57 @@ public class Principal extends JFrame {
 		lblNewLabel_3.setIcon(new ImageIcon(Principal.class.getResource("/images/useridk.png")));
 		lblNewLabel_3.setBounds(838, 68, 37, 43);
 		contentPanel.add(lblNewLabel_3);
+		
+		JButton btnRespaldar = new JButton("Respaldar Datos");
+		btnRespaldar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				Movistar.getInstance().guardarDatos();
+
+				Thread hiloEnvio = new Thread(new Runnable() {
+					public void run() {
+						Socket sfd = null;
+						DataOutputStream salidaSocket = null;
+						FileInputStream lector = null;
+
+						try {
+							File archivoLocal = new File("movistar.dat");
+							lector = new FileInputStream(archivoLocal);
+
+							sfd = new Socket("127.0.0.1", 7000);
+							salidaSocket = new DataOutputStream(new BufferedOutputStream(sfd.getOutputStream()));
+
+							int unByte;
+							while ((unByte = lector.read()) != -1) {
+								salidaSocket.write(unByte);
+							}
+
+							salidaSocket.flush();
+							lector.close();
+							salidaSocket.close();
+							sfd.close();
+
+							SwingUtilities.invokeLater(new Runnable() {
+								public void run() {
+									JOptionPane.showMessageDialog(null, "Respaldo enviado con éxito", "Respaldo", JOptionPane.INFORMATION_MESSAGE);
+								}
+							});
+						} catch (UnknownHostException uhe) {
+							System.out.println("No se puede acceder al servidor.");
+						} catch (IOException ioe) {
+							SwingUtilities.invokeLater(new Runnable() {
+								public void run() {
+									JOptionPane.showMessageDialog(null, "No se pudo conectar con el servidor de respaldo", "Error de red", JOptionPane.ERROR_MESSAGE);
+								}
+							});
+						}
+					}
+				});
+				hiloEnvio.start();
+			}
+		});
+		btnRespaldar.setFont(new Font("Tahoma", Font.BOLD, 11));
+		btnRespaldar.setBounds(68, 513, 157, 23);
+		contentPanel.add(btnRespaldar);
 		
 		
 		
