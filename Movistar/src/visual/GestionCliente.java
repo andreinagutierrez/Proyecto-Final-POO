@@ -30,6 +30,7 @@ import javax.swing.JTable;
 import javax.swing.ScrollPaneConstants;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
+import java.awt.SystemColor;
 
 public class GestionCliente extends JDialog {
 
@@ -55,12 +56,14 @@ public class GestionCliente extends JDialog {
 		modeloTabla.addColumn("Deuda");
 		modeloTabla.addColumn("Estado");
 		setTitle("Gesti\u00F3n de Clientes");
-		setBounds(100, 100, 750, 450);
+		setBounds(100, 100, 752, 541);
 		getContentPane().setLayout(new BorderLayout());
+		contentPanel.setBackground(SystemColor.inactiveCaptionBorder);
 		contentPanel.setBorder(new EmptyBorder(5, 5, 5, 5));
 		getContentPane().add(contentPanel, BorderLayout.CENTER);
 		
 		JPanel panel = new JPanel();
+		panel.setBackground(SystemColor.textHighlight);
 		panel.setBorder(new TitledBorder(null, "", TitledBorder.LEADING, TitledBorder.TOP, null, null));
 		
 		JScrollPane scrollPane = new JScrollPane();
@@ -68,15 +71,15 @@ public class GestionCliente extends JDialog {
 		GroupLayout gl_contentPanel = new GroupLayout(contentPanel);
 		gl_contentPanel.setHorizontalGroup(
 			gl_contentPanel.createParallelGroup(Alignment.TRAILING)
-				.addComponent(panel, Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 740, Short.MAX_VALUE)
-				.addComponent(scrollPane, Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 740, Short.MAX_VALUE)
+				.addComponent(panel, Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 722, Short.MAX_VALUE)
+				.addComponent(scrollPane, Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 722, Short.MAX_VALUE)
 		);
 		gl_contentPanel.setVerticalGroup(
 			gl_contentPanel.createParallelGroup(Alignment.LEADING)
 				.addGroup(gl_contentPanel.createSequentialGroup()
-					.addComponent(panel, GroupLayout.PREFERRED_SIZE, 51, GroupLayout.PREFERRED_SIZE)
-					.addPreferredGap(ComponentPlacement.UNRELATED)
-					.addComponent(scrollPane, GroupLayout.DEFAULT_SIZE, 300, Short.MAX_VALUE)
+					.addComponent(panel, GroupLayout.PREFERRED_SIZE, 76, GroupLayout.PREFERRED_SIZE)
+					.addGap(18)
+					.addComponent(scrollPane, GroupLayout.DEFAULT_SIZE, 337, Short.MAX_VALUE)
 					.addContainerGap())
 		);
 		
@@ -84,12 +87,16 @@ public class GestionCliente extends JDialog {
 		table.setRowSelectionAllowed(true);
 		scrollPane.setViewportView(table);
 		JLabel lblNewLabel = new JLabel("Listado de Clientes");
-		lblNewLabel.setFont(new Font("Times New Roman", Font.BOLD, 14));
+		lblNewLabel.setForeground(SystemColor.text);
+		lblNewLabel.setBounds(90, 15, 173, 41);
+		lblNewLabel.setFont(new Font("Microsoft YaHei UI", Font.BOLD, 17));
 		textFiltro = new JTextField();
+		textFiltro.setBounds(426, 17, 203, 22);
 		textFiltro.setColumns(10);
 		cargarClientes("");
 		
 		JButton btnBuscar = new JButton("Buscar");
+		btnBuscar.setBounds(636, 16, 71, 25);
 		btnBuscar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				String filtro = textFiltro.getText().trim().toLowerCase();
@@ -98,45 +105,21 @@ public class GestionCliente extends JDialog {
 		});
 		
 		JLabel lblNewLabel_1 = new JLabel("Nombre:");
+		lblNewLabel_1.setBounds(371, 20, 50, 16);
+		panel.setLayout(null);
 		
 		JLabel lblNewLabel_2 = new JLabel("");
-		lblNewLabel_2.setIcon(new ImageIcon(GestionCliente.class.getResource("/images/miniatura.png")));
-		GroupLayout gl_panel = new GroupLayout(panel);
-		gl_panel.setHorizontalGroup(
-			gl_panel.createParallelGroup(Alignment.LEADING)
-				.addGroup(Alignment.TRAILING, gl_panel.createSequentialGroup()
-					.addGap(9)
-					.addComponent(lblNewLabel_2)
-					.addPreferredGap(ComponentPlacement.RELATED)
-					.addComponent(lblNewLabel)
-					.addPreferredGap(ComponentPlacement.RELATED, 187, Short.MAX_VALUE)
-					.addComponent(lblNewLabel_1)
-					.addPreferredGap(ComponentPlacement.RELATED)
-					.addComponent(textFiltro, GroupLayout.PREFERRED_SIZE, 203, GroupLayout.PREFERRED_SIZE)
-					.addPreferredGap(ComponentPlacement.RELATED)
-					.addComponent(btnBuscar)
-					.addGap(15))
-		);
-		gl_panel.setVerticalGroup(
-			gl_panel.createParallelGroup(Alignment.LEADING)
-				.addGroup(gl_panel.createSequentialGroup()
-					.addGroup(gl_panel.createParallelGroup(Alignment.LEADING)
-						.addGroup(gl_panel.createSequentialGroup()
-							.addGap(14)
-							.addGroup(gl_panel.createParallelGroup(Alignment.BASELINE)
-								.addComponent(textFiltro, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
-								.addComponent(btnBuscar)
-								.addComponent(lblNewLabel_1)
-								.addComponent(lblNewLabel)))
-						.addGroup(gl_panel.createSequentialGroup()
-							.addContainerGap()
-							.addComponent(lblNewLabel_2)))
-					.addContainerGap(8, Short.MAX_VALUE))
-		);
-		panel.setLayout(gl_panel);
+		lblNewLabel_2.setBounds(11, 15, 67, 48);
+		lblNewLabel_2.setIcon(new ImageIcon(GestionCliente.class.getResource("/images/movistar_Blanco.png")));
+		panel.add(lblNewLabel_2);
+		panel.add(lblNewLabel);
+		panel.add(lblNewLabel_1);
+		panel.add(textFiltro);
+		panel.add(btnBuscar);
 		contentPanel.setLayout(gl_contentPanel);
 		{
 			JPanel buttonPane = new JPanel();
+			buttonPane.setBackground(SystemColor.inactiveCaptionBorder);
 			buttonPane.setBorder(new TitledBorder(null, "", TitledBorder.LEADING, TitledBorder.TOP, null, null));
 			buttonPane.setLayout(new FlowLayout(FlowLayout.RIGHT));
 			getContentPane().add(buttonPane, BorderLayout.SOUTH);

@@ -30,6 +30,7 @@ import javax.swing.JTable;
 import javax.swing.ScrollPaneConstants;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
+import java.awt.SystemColor;
 
 public class ListarClientes extends JDialog {
 
@@ -55,12 +56,14 @@ public class ListarClientes extends JDialog {
 		modeloTabla.addColumn("Deuda");
 		modeloTabla.addColumn("Estado");
 		setTitle("Consulta de Clientes");
-		setBounds(100, 100, 750, 450);
+		setBounds(100, 100, 752, 516);
 		getContentPane().setLayout(new BorderLayout());
+		contentPanel.setBackground(SystemColor.inactiveCaptionBorder);
 		contentPanel.setBorder(new EmptyBorder(5, 5, 5, 5));
 		getContentPane().add(contentPanel, BorderLayout.CENTER);
 		
 		JPanel panel = new JPanel();
+		panel.setBackground(SystemColor.textHighlight);
 		panel.setBorder(new TitledBorder(null, "", TitledBorder.LEADING, TitledBorder.TOP, null, null));
 		
 		JScrollPane scrollPane = new JScrollPane();
@@ -68,15 +71,15 @@ public class ListarClientes extends JDialog {
 		GroupLayout gl_contentPanel = new GroupLayout(contentPanel);
 		gl_contentPanel.setHorizontalGroup(
 			gl_contentPanel.createParallelGroup(Alignment.TRAILING)
-				.addComponent(panel, Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 740, Short.MAX_VALUE)
-				.addComponent(scrollPane, Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 740, Short.MAX_VALUE)
+				.addComponent(panel, Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 722, Short.MAX_VALUE)
+				.addComponent(scrollPane, Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 722, Short.MAX_VALUE)
 		);
 		gl_contentPanel.setVerticalGroup(
 			gl_contentPanel.createParallelGroup(Alignment.LEADING)
 				.addGroup(gl_contentPanel.createSequentialGroup()
-					.addComponent(panel, GroupLayout.PREFERRED_SIZE, 51, GroupLayout.PREFERRED_SIZE)
-					.addPreferredGap(ComponentPlacement.UNRELATED)
-					.addComponent(scrollPane, GroupLayout.DEFAULT_SIZE, 300, Short.MAX_VALUE)
+					.addComponent(panel, GroupLayout.PREFERRED_SIZE, 78, GroupLayout.PREFERRED_SIZE)
+					.addGap(18)
+					.addComponent(scrollPane, GroupLayout.DEFAULT_SIZE, 310, Short.MAX_VALUE)
 					.addContainerGap())
 		);
 		
@@ -84,12 +87,19 @@ public class ListarClientes extends JDialog {
 		table.setRowSelectionAllowed(true);
 		scrollPane.setViewportView(table);
 		JLabel lblNewLabel = new JLabel("Listado de Clientes");
-		lblNewLabel.setFont(new Font("Times New Roman", Font.BOLD, 14));
+		lblNewLabel.setForeground(SystemColor.text);
+		lblNewLabel.setBounds(87, 35, 181, 16);
+		lblNewLabel.setFont(new Font("Microsoft YaHei UI", Font.BOLD, 17));
 		textFiltro = new JTextField();
+		textFiltro.setBounds(383, 31, 203, 25);
 		textFiltro.setColumns(10);
 		cargarClientes("");
 		
 		JButton btnBuscar = new JButton("Buscar");
+		btnBuscar.setForeground(SystemColor.text);
+		btnBuscar.setFont(new Font("Tahoma", Font.BOLD, 13));
+		btnBuscar.setBackground(SystemColor.activeCaption);
+		btnBuscar.setBounds(598, 33, 88, 25);
 		btnBuscar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				String filtro = textFiltro.getText().trim().toLowerCase();
@@ -98,50 +108,31 @@ public class ListarClientes extends JDialog {
 		});
 		
 		JLabel lblNewLabel_1 = new JLabel("Nombre:");
+		lblNewLabel_1.setFont(new Font("Tahoma", Font.BOLD, 14));
+		lblNewLabel_1.setForeground(SystemColor.text);
+		lblNewLabel_1.setBounds(308, 34, 71, 22);
+		panel.setLayout(null);
 		
 		JLabel lblNewLabel_2 = new JLabel("");
-		lblNewLabel_2.setIcon(new ImageIcon(GestionCliente.class.getResource("/images/miniatura.png")));
-		GroupLayout gl_panel = new GroupLayout(panel);
-		gl_panel.setHorizontalGroup(
-			gl_panel.createParallelGroup(Alignment.LEADING)
-				.addGroup(Alignment.TRAILING, gl_panel.createSequentialGroup()
-					.addGap(9)
-					.addComponent(lblNewLabel_2)
-					.addPreferredGap(ComponentPlacement.RELATED)
-					.addComponent(lblNewLabel)
-					.addPreferredGap(ComponentPlacement.RELATED, 187, Short.MAX_VALUE)
-					.addComponent(lblNewLabel_1)
-					.addPreferredGap(ComponentPlacement.RELATED)
-					.addComponent(textFiltro, GroupLayout.PREFERRED_SIZE, 203, GroupLayout.PREFERRED_SIZE)
-					.addPreferredGap(ComponentPlacement.RELATED)
-					.addComponent(btnBuscar)
-					.addGap(15))
-		);
-		gl_panel.setVerticalGroup(
-			gl_panel.createParallelGroup(Alignment.LEADING)
-				.addGroup(gl_panel.createSequentialGroup()
-					.addGroup(gl_panel.createParallelGroup(Alignment.LEADING)
-						.addGroup(gl_panel.createSequentialGroup()
-							.addGap(14)
-							.addGroup(gl_panel.createParallelGroup(Alignment.BASELINE)
-								.addComponent(textFiltro, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
-								.addComponent(btnBuscar)
-								.addComponent(lblNewLabel_1)
-								.addComponent(lblNewLabel)))
-						.addGroup(gl_panel.createSequentialGroup()
-							.addContainerGap()
-							.addComponent(lblNewLabel_2)))
-					.addContainerGap(8, Short.MAX_VALUE))
-		);
-		panel.setLayout(gl_panel);
+		lblNewLabel_2.setBounds(11, 15, 64, 64);
+		lblNewLabel_2.setIcon(new ImageIcon(ListarClientes.class.getResource("/images/movistar_Blanco.png")));
+		panel.add(lblNewLabel_2);
+		panel.add(lblNewLabel);
+		panel.add(lblNewLabel_1);
+		panel.add(textFiltro);
+		panel.add(btnBuscar);
 		contentPanel.setLayout(gl_contentPanel);
 		{
 			JPanel buttonPane = new JPanel();
+			buttonPane.setBackground(SystemColor.inactiveCaptionBorder);
 			buttonPane.setBorder(new TitledBorder(null, "", TitledBorder.LEADING, TitledBorder.TOP, null, null));
 			buttonPane.setLayout(new FlowLayout(FlowLayout.RIGHT));
 			getContentPane().add(buttonPane, BorderLayout.SOUTH);
 			{
 				JButton okButton = new JButton("Consultar");
+				okButton.setBackground(SystemColor.textHighlight);
+				okButton.setForeground(SystemColor.text);
+				okButton.setFont(new Font("Tahoma", Font.BOLD, 14));
 				okButton.addActionListener(new ActionListener() {
 					public void actionPerformed(ActionEvent e) {
 						mostrarCliente();
@@ -153,6 +144,9 @@ public class ListarClientes extends JDialog {
 			}
 			{
 				JButton cancelButton = new JButton("Cerrar");
+				cancelButton.setForeground(Color.WHITE);
+				cancelButton.setBackground(Color.RED);
+				cancelButton.setFont(new Font("Tahoma", Font.BOLD, 14));
 				cancelButton.addActionListener(new ActionListener() {
 					public void actionPerformed(ActionEvent e) {
 						dispose();
