@@ -39,13 +39,11 @@ public class RegistroDePersonal extends JFrame {
 	private JTextField txtApellidos;
 	private JTextField txtCedula;
 	private JTextField txtCorreo;
-	private JTextField txtUsuario;
 	private JRadioButton rdtbnComercial;
 	private JRadioButton rdbtnAdm;
 	private final ButtonGroup buttonGroup = new ButtonGroup();
 	private JTextField txtDepartamento;
-	private JPasswordField pwClave;
-	private JComboBox<String> cbxZona;
+	JComboBox<String> cbxZona;
 	private JComboBox<String> cbxCargo;
 
 	/**
@@ -118,23 +116,6 @@ public class RegistroDePersonal extends JFrame {
 		contentPane.add(txtCorreo);
 		txtCorreo.setColumns(10);
 
-		JLabel lblNewLabel_6 = new JLabel("Genera tu usuario");
-		lblNewLabel_6.setFont(new Font("Times New Roman", Font.BOLD, 13));
-		lblNewLabel_6.setBounds(98, 232, 154, 14);
-		contentPane.add(lblNewLabel_6);
-
-		JLabel lblNewLabel_7 = new JLabel("Usuario");
-		lblNewLabel_7.setBounds(36, 268, 52, 14);
-		contentPane.add(lblNewLabel_7);
-
-		txtUsuario = new JTextField();
-		txtUsuario.setBounds(118, 265, 169, 20);
-		contentPane.add(txtUsuario);
-		txtUsuario.setColumns(10);
-
-		JLabel lblNewLabel_8 = new JLabel("Clave");
-		lblNewLabel_8.setBounds(42, 296, 46, 14);
-		contentPane.add(lblNewLabel_8);
 
 		JLabel lblTipoDeTrabajador = new JLabel("Tipo de Trabajador");
 		lblTipoDeTrabajador.setFont(new Font("Times New Roman", Font.BOLD, 13));
@@ -223,13 +204,19 @@ public class RegistroDePersonal extends JFrame {
 			public void actionPerformed(ActionEvent arg0) {
 				String nombre = txtNombre.getText().trim();
 				String apellidos = txtApellidos.getText().trim();
-				String cedula = txtCedula.getText().trim();
+				String cedula = txtCedula.getText().trim().replace(" ","");
 				String correo = txtCorreo.getText().trim();
 				Date fechaNac = (Date) spnNacimiento.getValue();
-				String usuario = txtUsuario.getText().trim();
-				String clave = new String(pwClave.getPassword()); 
+				
+				if(Movistar.getInstance().existeCedula(cedula)){
+					JOptionPane.showMessageDialog(null,
+							"La cedula ya esta registrada. Intenta con otra",
+							"Cedula Existente",
+							JOptionPane.WARNING_MESSAGE);
+					return;
+				}
 
-				if (nombre.isEmpty() || apellidos.isEmpty() || cedula.isEmpty() || usuario.isEmpty() || clave.isEmpty()) {
+				if (nombre.isEmpty() || apellidos.isEmpty() || cedula.isEmpty()) {
 					JOptionPane.showMessageDialog(null, "Debe completar todos los campos", "Campos incompletos", JOptionPane.WARNING_MESSAGE);
 					return;
 				}
@@ -245,7 +232,7 @@ public class RegistroDePersonal extends JFrame {
 				if (rdtbnComercial.isSelected()) {
 				    String zona = cbxZona.getSelectedItem().toString();
 				    String tipo = rdtbnComercial.getText();
-				    nuevoPersonal = new Comercial(id, nombre, apellidos, cedula, fechaNac, correo, "", 0.0, true, usuario, clave, null, 0.0, zona, 0.0, tipo);
+				    nuevoPersonal = new Comercial(id, nombre, apellidos, cedula, fechaNac, correo, "", 0.0, true, null, null, zona, 0.0, zona, 0.0, tipo);
 				    Movistar.getInstance().registrarPersonal(nuevoPersonal);
 				    Movistar.getInstance().guardarDatos();
 
@@ -258,12 +245,12 @@ public class RegistroDePersonal extends JFrame {
 				        JOptionPane.showMessageDialog(null, "Debe ingresar el departamento", "Campos incompletos", JOptionPane.WARNING_MESSAGE);
 				        return;
 				    }
-				    nuevoPersonal = new Administrativo(id, nombre, apellidos, cedula, fechaNac, correo, "", 0.0, true, usuario, clave, null, departamento, cargo, tipo);
+				    nuevoPersonal = new Administrativo(id, nombre, apellidos, cedula, fechaNac, correo, "", 0.0, true,null, null, null, departamento, cargo, tipo);
 				    Movistar.getInstance().registrarPersonal(nuevoPersonal);
 				    Movistar.getInstance().guardarDatos();
 				}
 
-				JOptionPane.showMessageDialog(null, "Personal registrado exitosamente.", "Registro completado", JOptionPane.INFORMATION_MESSAGE);
+				JOptionPane.showMessageDialog(null, "Personal registrado exitosamente.\n\nCree su Usuario en \"Activar\"\n\n", "Registro completado", JOptionPane.INFORMATION_MESSAGE);
 				dispose();
 			}
 			
@@ -271,8 +258,5 @@ public class RegistroDePersonal extends JFrame {
 		btnRegistrar.setBounds(356, 527, 89, 23);
 		contentPane.add(btnRegistrar);
 
-		pwClave = new JPasswordField();
-		pwClave.setBounds(118, 293, 169, 20);
-		contentPane.add(pwClave);
 	}
 }

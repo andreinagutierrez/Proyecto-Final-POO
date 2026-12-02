@@ -174,37 +174,37 @@ public class login extends JFrame {
 		lblNewLabel_5.setFont(new Font("Tahoma", Font.BOLD, 14));
 		lblNewLabel_5.setForeground(new Color(0, 102, 255));
 		
-		JLabel lblolvido = new JLabel("\u00BFOlvidaste tus datos?");
-		lblolvido.setFont(new Font("Tahoma", Font.BOLD, 14));
-		lblolvido.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
-		lblolvido.addMouseListener(new java.awt.event.MouseAdapter() {
-			@Override
-			public void mouseClicked(java.awt.event.MouseEvent e) {
-				javax.swing.JOptionPane.showMessageDialog(
-					login.this,
-					"Prueba con admin/admin",
-					"Ayuda de acceso",
-					javax.swing.JOptionPane.INFORMATION_MESSAGE
-				);
+		JLabel lblNewLabel_6 = new JLabel("Activa tu Cuenta");
+		
+		JButton btnNewButton = new JButton("Activar");
+		btnNewButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				ActivarCuenta mostrar = new ActivarCuenta();
+				mostrar.setLocationRelativeTo(null);
+				mostrar.setVisible(true);
+				
 			}
 		});
 		
-		lblolvido.setForeground(new Color(0, 102, 255));
+		
 		GroupLayout gl_contentPane = new GroupLayout(contentPane);
 		gl_contentPane.setHorizontalGroup(
 			gl_contentPane.createParallelGroup(Alignment.LEADING)
 				.addGroup(gl_contentPane.createSequentialGroup()
 					.addComponent(panel, GroupLayout.PREFERRED_SIZE, 227, GroupLayout.PREFERRED_SIZE)
-					.addPreferredGap(ComponentPlacement.RELATED, 42, Short.MAX_VALUE)
+					.addPreferredGap(ComponentPlacement.RELATED, 56, Short.MAX_VALUE)
 					.addGroup(gl_contentPane.createParallelGroup(Alignment.TRAILING)
 						.addGroup(gl_contentPane.createSequentialGroup()
 							.addComponent(lblNewLabel_4, GroupLayout.PREFERRED_SIZE, 148, GroupLayout.PREFERRED_SIZE)
 							.addGap(66))
 						.addGroup(gl_contentPane.createSequentialGroup()
-							.addComponent(lblolvido)
+							.addComponent(lblNewLabel_5, GroupLayout.PREFERRED_SIZE, 229, GroupLayout.PREFERRED_SIZE)
 							.addContainerGap())
 						.addGroup(gl_contentPane.createSequentialGroup()
-							.addComponent(lblNewLabel_5, GroupLayout.PREFERRED_SIZE, 229, GroupLayout.PREFERRED_SIZE)
+							.addComponent(lblNewLabel_6)
+							.addContainerGap())
+						.addGroup(gl_contentPane.createSequentialGroup()
+							.addComponent(btnNewButton)
 							.addContainerGap())))
 		);
 		gl_contentPane.setVerticalGroup(
@@ -215,8 +215,10 @@ public class login extends JFrame {
 					.addComponent(lblNewLabel_4)
 					.addGap(18)
 					.addComponent(lblNewLabel_5)
-					.addPreferredGap(ComponentPlacement.RELATED, 152, Short.MAX_VALUE)
-					.addComponent(lblolvido)
+					.addPreferredGap(ComponentPlacement.RELATED, 132, Short.MAX_VALUE)
+					.addComponent(lblNewLabel_6)
+					.addPreferredGap(ComponentPlacement.RELATED)
+					.addComponent(btnNewButton)
 					.addContainerGap())
 		);
 		contentPane.setLayout(gl_contentPane);

@@ -19,6 +19,7 @@ public abstract class Personal implements Serializable{
 	protected String clave;
 	protected String sucursal;
 	protected String tipo;
+	protected boolean cuentaActiva;
 	
 	public Personal(int id, String nombre, String apellidos, String cedula, Date fechaNacimiento, String correo,
 			String telefono, double salarioBase, boolean estado, String usuario, String clave, String sucursal, String tipo) {
@@ -36,8 +37,15 @@ public abstract class Personal implements Serializable{
 		this.clave = clave;
 		this.sucursal = sucursal;
 		this.tipo = tipo;
+		this.cuentaActiva = false;
 	}
 
+	public boolean isCuentaActiva() {
+		return cuentaActiva;
+	}
+	public void setCuentaActiva(boolean cuentaActiva) {
+		this.cuentaActiva = cuentaActiva;
+	}
 	public String getNombre() {
 		return nombre;
 	}
