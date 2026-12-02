@@ -23,7 +23,7 @@ public class FlujoRespaldo extends Thread {
 			int unByte;
 			while ((unByte = entrada.read()) != -1) {
 				escritor.write(unByte);
-			}
+			} 
 
 			System.out.println("Respaldo '" + respaldo + "' guardado exitosamente");
 			escritor.close();

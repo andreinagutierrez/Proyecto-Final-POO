@@ -462,7 +462,7 @@ public class Principal extends JFrame {
 				ventanaLogin.setLocationRelativeTo(null);
 				ventanaLogin.setVisible(true);
 			}
-		});
+		}); 
 		btnNewButton_2.setBounds(866, 79, 127, 23);
 		contentPanel.add(btnNewButton_2);
 		
