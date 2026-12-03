@@ -44,7 +44,7 @@ public class ListarPersonal extends JDialog {
 	public ListarPersonal() {
 		setTitle("Base de Datos");
 		setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
-		setBounds(100, 100, 523, 488);
+		setBounds(100, 100, 525, 489);
 		contentPane = new JPanel();
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);

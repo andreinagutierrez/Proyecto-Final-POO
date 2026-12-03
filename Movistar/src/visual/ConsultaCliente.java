@@ -29,6 +29,8 @@ import javax.swing.JPasswordField;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.awt.event.ActionEvent;
+import java.awt.SystemColor;
+import java.awt.Color;
 
 public class ConsultaCliente extends JDialog {
 
@@ -75,112 +77,102 @@ public class ConsultaCliente extends JDialog {
 		modeloFacturas.addColumn("Estado");
 		setTitle("Consulta Cliente");
 		this.cliente = cliente;
-		setBounds(100, 100, 753, 453);
+		setBounds(100, 100, 798, 607);
 		getContentPane().setLayout(new BorderLayout());
+		contentPanel.setBackground(SystemColor.inactiveCaptionBorder);
 		contentPanel.setBorder(new EmptyBorder(5, 5, 5, 5));
 		getContentPane().add(contentPanel, BorderLayout.CENTER);
 		
 		JScrollPane scrollPane = new JScrollPane();
+		scrollPane.setBounds(338, 149, 186, 300);
 		
 		JLabel lblNewLabel = new JLabel("Planes Contratados");
+		lblNewLabel.setBounds(338, 123, 137, 19);
 		lblNewLabel.setFont(new Font("Lucida Grande", Font.BOLD, 14));
 		
 		JPanel panel = new JPanel();
+		panel.setBounds(12, 123, 298, 323);
+		panel.setBackground(SystemColor.text);
 		panel.setBorder(new TitledBorder(null, "", TitledBorder.LEADING, TitledBorder.TOP, null, null));
 		
 		JLabel lblPlanesDisponibles = new JLabel("Facturas");
+		lblPlanesDisponibles.setBounds(555, 124, 140, 17);
 		lblPlanesDisponibles.setFont(new Font("Lucida Grande", Font.BOLD, 14));
 		
 		JScrollPane scrollPane_1 = new JScrollPane();
+		scrollPane_1.setBounds(555, 149, 186, 300);
 		
 		JLabel lblDeudaTotal = new JLabel("Deuda Total:");
+		lblDeudaTotal.setBounds(453, 475, 98, 17);
 		lblDeudaTotal.setFont(new Font("Lucida Grande", Font.BOLD, 14));
 		
 		textField = new JTextField();
+		textField.setBackground(Color.WHITE);
+		textField.setBounds(555, 464, 186, 40);
 		textField.setEditable(false);
 		textField.setColumns(10);
 		double dato = Movistar.getInstance().consultarDeuda(cliente.getId());
 		textField.setText(String.valueOf(dato));
-		
-		
-
-		GroupLayout gl_contentPanel = new GroupLayout(contentPanel);
-		gl_contentPanel.setHorizontalGroup(
-			gl_contentPanel.createParallelGroup(Alignment.TRAILING)
-				.addGroup(gl_contentPanel.createSequentialGroup()
-					.addContainerGap(GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-					.addGroup(gl_contentPanel.createParallelGroup(Alignment.TRAILING)
-						.addGroup(gl_contentPanel.createSequentialGroup()
-							.addComponent(panel, GroupLayout.PREFERRED_SIZE, 298, GroupLayout.PREFERRED_SIZE)
-							.addGap(18)
-							.addGroup(gl_contentPanel.createParallelGroup(Alignment.LEADING)
-								.addComponent(lblNewLabel)
-								.addComponent(scrollPane, GroupLayout.PREFERRED_SIZE, 186, GroupLayout.PREFERRED_SIZE))
-							.addGap(31))
-						.addComponent(lblDeudaTotal, GroupLayout.PREFERRED_SIZE, 98, GroupLayout.PREFERRED_SIZE))
-					.addGroup(gl_contentPanel.createParallelGroup(Alignment.LEADING, false)
-						.addComponent(lblPlanesDisponibles, GroupLayout.PREFERRED_SIZE, 140, GroupLayout.PREFERRED_SIZE)
-						.addComponent(scrollPane_1, GroupLayout.DEFAULT_SIZE, 186, Short.MAX_VALUE)
-						.addComponent(textField))
-					.addGap(89))
-		);
-		gl_contentPanel.setVerticalGroup(
-			gl_contentPanel.createParallelGroup(Alignment.LEADING)
-				.addGroup(gl_contentPanel.createSequentialGroup()
-					.addContainerGap()
-					.addGroup(gl_contentPanel.createParallelGroup(Alignment.LEADING, false)
-						.addGroup(gl_contentPanel.createSequentialGroup()
-							.addGroup(gl_contentPanel.createParallelGroup(Alignment.BASELINE)
-								.addComponent(lblNewLabel)
-								.addComponent(lblPlanesDisponibles, GroupLayout.PREFERRED_SIZE, 17, GroupLayout.PREFERRED_SIZE))
-							.addPreferredGap(ComponentPlacement.RELATED)
-							.addGroup(gl_contentPanel.createParallelGroup(Alignment.TRAILING)
-								.addComponent(scrollPane, 0, 0, Short.MAX_VALUE)
-								.addComponent(scrollPane_1, GroupLayout.PREFERRED_SIZE, 300, GroupLayout.PREFERRED_SIZE)))
-						.addComponent(panel, GroupLayout.PREFERRED_SIZE, 323, GroupLayout.PREFERRED_SIZE))
-					.addPreferredGap(ComponentPlacement.UNRELATED)
-					.addGroup(gl_contentPanel.createParallelGroup(Alignment.BASELINE)
-						.addComponent(lblDeudaTotal, GroupLayout.PREFERRED_SIZE, 17, GroupLayout.PREFERRED_SIZE)
-						.addComponent(textField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
-					.addContainerGap(GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-		);
 		
 		tableContratados = new JTable(modeloContratados);
 		scrollPane.setViewportView(tableContratados);
 		
 		tableFacturas = new JTable(modeloFacturas);
 		scrollPane_1.setViewportView(tableFacturas);
+		contentPanel.setLayout(null);
 		
 		JLabel lblNewLabel_1 = new JLabel("Datos Cliente");
+		lblNewLabel_1.setForeground(SystemColor.text);
+		lblNewLabel_1.setBounds(14, 2, 94, 32);
 		lblNewLabel_1.setFont(new Font("Lucida Grande", Font.BOLD, 14));
 		
 		JLabel lblNombre = new JLabel("Nombre");
+		lblNombre.setFont(new Font("Tahoma", Font.BOLD, 13));
+		lblNombre.setBounds(14, 52, 85, 16);
 		
 		textNombre = new JTextField();
+		textNombre.setBackground(Color.WHITE);
+		textNombre.setBounds(14, 75, 131, 32);
 		textNombre.setEditable(false);
 		textNombre.setColumns(10);
 		
 		JLabel lblApellido = new JLabel("Apellido");
+		lblApellido.setFont(new Font("Tahoma", Font.BOLD, 13));
+		lblApellido.setBounds(157, 52, 85, 16);
 		
 		textApellido = new JTextField();
+		textApellido.setBackground(Color.WHITE);
+		textApellido.setBounds(157, 75, 129, 32);
 		textApellido.setEditable(false);
 		textApellido.setColumns(10);
 		
 		JLabel lblCdula = new JLabel("C\u00E9dula");
+		lblCdula.setFont(new Font("Tahoma", Font.BOLD, 13));
+		lblCdula.setBounds(14, 131, 85, 16);
 		
 		textCedula = new JTextField();
+		textCedula.setBackground(Color.WHITE);
+		textCedula.setBounds(14, 154, 131, 32);
 		textCedula.setEditable(false);
 		textCedula.setColumns(10);
 		
 		JLabel lblTelefono = new JLabel("Tel\u00E9fono");
+		lblTelefono.setFont(new Font("Tahoma", Font.BOLD, 13));
+		lblTelefono.setBounds(157, 131, 85, 16);
 		
 		textTelefono = new JTextField();
+		textTelefono.setBackground(Color.WHITE);
+		textTelefono.setBounds(157, 154, 129, 32);
 		textTelefono.setEditable(false);
 		textTelefono.setColumns(10);
 		
 		JLabel lblUsuari = new JLabel("Usuario");
+		lblUsuari.setFont(new Font("Tahoma", Font.BOLD, 13));
+		lblUsuari.setBounds(157, 215, 85, 16);
 		
 		textUsuario = new JTextField();
+		textUsuario.setBackground(Color.WHITE);
+		textUsuario.setBounds(157, 244, 129, 28);
 		textUsuario.setEditable(false);
 		textUsuario.setColumns(10);
 		textNombre.setText(cliente.getNombre());
@@ -190,79 +182,56 @@ public class ConsultaCliente extends JDialog {
 		textUsuario.setText(cliente.getUsuario());
 		
 		JLabel lblEstado = new JLabel("Estado");
+		lblEstado.setFont(new Font("Tahoma", Font.BOLD, 13));
+		lblEstado.setBounds(14, 215, 85, 16);
 		
 		textField_1 = new JTextField();
+		textField_1.setBackground(Color.WHITE);
+		textField_1.setBounds(14, 244, 131, 28);
 		textField_1.setText(cliente.isContratoActivo() ? "Activo" : "Inactivo");
 		textField_1.setEditable(false);
 		textField_1.setColumns(10);
 		
+		JPanel panel_2 = new JPanel();
+		panel_2.setBackground(SystemColor.textHighlight);
+		panel_2.setBounds(2, 2, 296, 37);
+		contentPanel.add(panel);
+		panel.setLayout(null);
+		panel.add(lblNewLabel_1);
+		panel.add(lblNombre);
+		panel.add(lblApellido);
+		panel.add(textNombre);
+		panel.add(textApellido);
+		panel.add(textCedula);
+		panel.add(lblCdula);
+		panel.add(lblEstado);
+		panel.add(lblUsuari);
+		panel.add(lblTelefono);
+		panel.add(textTelefono);
+		panel.add(textField_1);
+		panel.add(textUsuario);
+		panel.add(panel_2);
+		contentPanel.add(lblNewLabel);
+		contentPanel.add(scrollPane);
+		contentPanel.add(lblDeudaTotal);
+		contentPanel.add(lblPlanesDisponibles);
+		contentPanel.add(scrollPane_1);
+		contentPanel.add(textField);
 		
-		GroupLayout gl_panel = new GroupLayout(panel);
-		gl_panel.setHorizontalGroup(
-			gl_panel.createParallelGroup(Alignment.TRAILING)
-				.addGroup(gl_panel.createSequentialGroup()
-					.addContainerGap()
-					.addGroup(gl_panel.createParallelGroup(Alignment.LEADING)
-						.addComponent(lblNewLabel_1)
-						.addGroup(gl_panel.createSequentialGroup()
-							.addComponent(lblNombre, GroupLayout.PREFERRED_SIZE, 85, GroupLayout.PREFERRED_SIZE)
-							.addGap(53)
-							.addComponent(lblApellido, GroupLayout.PREFERRED_SIZE, 85, GroupLayout.PREFERRED_SIZE))
-						.addGroup(gl_panel.createSequentialGroup()
-							.addComponent(textNombre, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
-							.addPreferredGap(ComponentPlacement.RELATED)
-							.addComponent(textApellido, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
-						.addGroup(gl_panel.createSequentialGroup()
-							.addGroup(gl_panel.createParallelGroup(Alignment.LEADING)
-								.addComponent(textCedula, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
-								.addComponent(lblCdula, GroupLayout.PREFERRED_SIZE, 85, GroupLayout.PREFERRED_SIZE)
-								.addComponent(lblEstado, GroupLayout.PREFERRED_SIZE, 85, GroupLayout.PREFERRED_SIZE))
-							.addPreferredGap(ComponentPlacement.RELATED)
-							.addGroup(gl_panel.createParallelGroup(Alignment.LEADING)
-								.addComponent(lblUsuari, GroupLayout.PREFERRED_SIZE, 85, GroupLayout.PREFERRED_SIZE)
-								.addComponent(lblTelefono, GroupLayout.PREFERRED_SIZE, 85, GroupLayout.PREFERRED_SIZE)
-								.addComponent(textTelefono, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)))
-						.addGroup(gl_panel.createSequentialGroup()
-							.addComponent(textField_1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
-							.addPreferredGap(ComponentPlacement.RELATED)
-							.addComponent(textUsuario, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)))
-					.addContainerGap(22, Short.MAX_VALUE))
-		);
-		gl_panel.setVerticalGroup(
-			gl_panel.createParallelGroup(Alignment.LEADING)
-				.addGroup(gl_panel.createSequentialGroup()
-					.addContainerGap()
-					.addComponent(lblNewLabel_1)
-					.addGap(18)
-					.addGroup(gl_panel.createParallelGroup(Alignment.BASELINE)
-						.addComponent(lblNombre)
-						.addComponent(lblApellido))
-					.addPreferredGap(ComponentPlacement.RELATED)
-					.addGroup(gl_panel.createParallelGroup(Alignment.BASELINE)
-						.addComponent(textNombre, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
-						.addComponent(textApellido, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
-					.addGap(34)
-					.addGroup(gl_panel.createParallelGroup(Alignment.BASELINE)
-						.addComponent(lblCdula)
-						.addComponent(lblTelefono))
-					.addPreferredGap(ComponentPlacement.RELATED)
-					.addGroup(gl_panel.createParallelGroup(Alignment.BASELINE)
-						.addComponent(textCedula, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
-						.addComponent(textTelefono, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
-					.addGap(28)
-					.addGroup(gl_panel.createParallelGroup(Alignment.BASELINE)
-						.addComponent(lblEstado)
-						.addComponent(lblUsuari))
-					.addPreferredGap(ComponentPlacement.RELATED)
-					.addGroup(gl_panel.createParallelGroup(Alignment.BASELINE)
-						.addComponent(textField_1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
-						.addComponent(textUsuario, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
-					.addGap(29))
-		);
-		panel.setLayout(gl_panel);
-		contentPanel.setLayout(gl_contentPanel);
+		JPanel panel_1 = new JPanel();
+		panel_1.setBackground(SystemColor.textHighlight);
+		panel_1.setBounds(0, 0, 780, 86);
+		contentPanel.add(panel_1);
+		panel_1.setLayout(null);
+		
+		JLabel lblNewLabel_2 = new JLabel("Ar\u00E9a de Consulta");
+		lblNewLabel_2.setForeground(SystemColor.text);
+		lblNewLabel_2.setFont(new Font("Microsoft YaHei UI", Font.BOLD, 17));
+		lblNewLabel_2.setBounds(22, 25, 212, 48);
+		panel_1.add(lblNewLabel_2);
 		{
 			JPanel buttonPane = new JPanel();
+			buttonPane.setBackground(SystemColor.inactiveCaptionBorder);
 			buttonPane.setBorder(new TitledBorder(null, "", TitledBorder.LEADING, TitledBorder.TOP, null, null));
 			buttonPane.setLayout(new FlowLayout(FlowLayout.RIGHT));
 			getContentPane().add(buttonPane, BorderLayout.SOUTH);
@@ -270,6 +239,9 @@ public class ConsultaCliente extends JDialog {
 			}
 			{
 				JButton cancelButton = new JButton("Cerrar");
+				cancelButton.setForeground(Color.WHITE);
+				cancelButton.setBackground(Color.RED);
+				cancelButton.setFont(new Font("Tahoma", Font.BOLD, 14));
 				cancelButton.addActionListener(new ActionListener() {
 					public void actionPerformed(ActionEvent e) {
 						dispose();

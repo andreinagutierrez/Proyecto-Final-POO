@@ -63,25 +63,13 @@ public class GestionCliente extends JDialog {
 		getContentPane().add(contentPanel, BorderLayout.CENTER);
 		
 		JPanel panel = new JPanel();
+		panel.setBounds(5, 5, 724, 76);
 		panel.setBackground(SystemColor.textHighlight);
 		panel.setBorder(new TitledBorder(null, "", TitledBorder.LEADING, TitledBorder.TOP, null, null));
 		
 		JScrollPane scrollPane = new JScrollPane();
+		scrollPane.setBounds(5, 99, 724, 337);
 		scrollPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-		GroupLayout gl_contentPanel = new GroupLayout(contentPanel);
-		gl_contentPanel.setHorizontalGroup(
-			gl_contentPanel.createParallelGroup(Alignment.TRAILING)
-				.addComponent(panel, Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 722, Short.MAX_VALUE)
-				.addComponent(scrollPane, Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 722, Short.MAX_VALUE)
-		);
-		gl_contentPanel.setVerticalGroup(
-			gl_contentPanel.createParallelGroup(Alignment.LEADING)
-				.addGroup(gl_contentPanel.createSequentialGroup()
-					.addComponent(panel, GroupLayout.PREFERRED_SIZE, 76, GroupLayout.PREFERRED_SIZE)
-					.addGap(18)
-					.addComponent(scrollPane, GroupLayout.DEFAULT_SIZE, 337, Short.MAX_VALUE)
-					.addContainerGap())
-		);
 		
 		table = new JTable(modeloTabla);
 		table.setRowSelectionAllowed(true);
@@ -91,21 +79,27 @@ public class GestionCliente extends JDialog {
 		lblNewLabel.setBounds(90, 15, 173, 41);
 		lblNewLabel.setFont(new Font("Microsoft YaHei UI", Font.BOLD, 17));
 		textFiltro = new JTextField();
-		textFiltro.setBounds(426, 17, 203, 22);
+		textFiltro.setBounds(388, 25, 203, 27);
 		textFiltro.setColumns(10);
 		cargarClientes("");
 		
 		JButton btnBuscar = new JButton("Buscar");
-		btnBuscar.setBounds(636, 16, 71, 25);
+		btnBuscar.setBackground(SystemColor.activeCaption);
+		btnBuscar.setForeground(SystemColor.text);
+		btnBuscar.setFont(new Font("Tahoma", Font.BOLD, 14));
+		btnBuscar.setBounds(607, 24, 84, 29);
 		btnBuscar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				String filtro = textFiltro.getText().trim().toLowerCase();
 				cargarClientes(filtro);
 			}
 		});
+		contentPanel.setLayout(null);
 		
 		JLabel lblNewLabel_1 = new JLabel("Nombre:");
-		lblNewLabel_1.setBounds(371, 20, 50, 16);
+		lblNewLabel_1.setForeground(SystemColor.text);
+		lblNewLabel_1.setFont(new Font("Tahoma", Font.BOLD, 14));
+		lblNewLabel_1.setBounds(320, 29, 80, 16);
 		panel.setLayout(null);
 		
 		JLabel lblNewLabel_2 = new JLabel("");
@@ -116,7 +110,8 @@ public class GestionCliente extends JDialog {
 		panel.add(lblNewLabel_1);
 		panel.add(textFiltro);
 		panel.add(btnBuscar);
-		contentPanel.setLayout(gl_contentPanel);
+		contentPanel.add(panel);
+		contentPanel.add(scrollPane);
 		{
 			JPanel buttonPane = new JPanel();
 			buttonPane.setBackground(SystemColor.inactiveCaptionBorder);
@@ -125,6 +120,9 @@ public class GestionCliente extends JDialog {
 			getContentPane().add(buttonPane, BorderLayout.SOUTH);
 			{
 				JButton okButton = new JButton("Mostrar");
+				okButton.setForeground(SystemColor.text);
+				okButton.setFont(new Font("Tahoma", Font.BOLD, 14));
+				okButton.setBackground(SystemColor.textHighlight);
 				okButton.addActionListener(new ActionListener() {
 					public void actionPerformed(ActionEvent e) {
 						mostrarCliente();
@@ -136,6 +134,9 @@ public class GestionCliente extends JDialog {
 			}
 			{
 				JButton cancelButton = new JButton("Cerrar");
+				cancelButton.setBackground(Color.RED);
+				cancelButton.setForeground(SystemColor.text);
+				cancelButton.setFont(new Font("Tahoma", Font.BOLD, 14));
 				cancelButton.addActionListener(new ActionListener() {
 					public void actionPerformed(ActionEvent e) {
 						dispose();
