@@ -212,41 +212,30 @@ public class DetalleCliente extends JDialog {
 		textUsuario.setColumns(10);
 		textUsuario.setEditable(false);
 
-		textNombre.setText(cliente.getNombre());
-		textApellido.setText(cliente.getApeliidos());
-		textCedula.setText(cliente.getCedula());
-		textTelefono.setText(cliente.getTelefono());
-		textUsuario.setText(cliente.getUsuario());
 		
-		JButton btnNewButton;
-		if(cliente.isContratoActivo()) {
-		btnNewButton = new JButton("Desactivar Contrato");
+		JButton btnNewButton = new JButton("Desactivar Contrato");
 		btnNewButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				int opcion = JOptionPane.showConfirmDialog(
-					DetalleCliente.this,
-					"\u00bfSeguro que deseas desactivar el contrato de este cliente?",
-					"Confirmar desactivaci\u00f3n",
-					JOptionPane.YES_NO_OPTION
-				);
-
-				if (opcion == JOptionPane.YES_OPTION) {
-					Movistar.getInstance().cancelarContrato(cliente.getId());
-					Movistar.getInstance().guardarDatos();
-					JOptionPane.showMessageDialog(
+				if (cliente.isContratoActivo()) {
+					int opcion = JOptionPane.showConfirmDialog(
 						DetalleCliente.this,
-						"Cliente desactivado.",
-						"Listo",
-						JOptionPane.INFORMATION_MESSAGE
+						"\u00bfSeguro que deseas desactivar el contrato de este cliente?",
+						"Confirmar desactivaci\u00f3n",
+						JOptionPane.YES_NO_OPTION
 					);
-					dispose();
-				}
-			}
-		});
-		}else {
-			btnNewButton = new JButton("Activar Contrato");
-			btnNewButton.addActionListener(new ActionListener() {
-				public void actionPerformed(ActionEvent e) {
+
+					if (opcion == JOptionPane.YES_OPTION) {
+						Movistar.getInstance().cancelarContrato(cliente.getId());
+						Movistar.getInstance().guardarDatos();
+						JOptionPane.showMessageDialog(
+							DetalleCliente.this,
+							"Cliente desactivado.",
+							"Listo",
+							JOptionPane.INFORMATION_MESSAGE
+						);
+						dispose();
+					}
+				} else {
 					int opcion = JOptionPane.showConfirmDialog(
 						DetalleCliente.this,
 						"\u00bfSeguro que deseas activar el contrato de este cliente?",
@@ -254,7 +243,7 @@ public class DetalleCliente extends JDialog {
 						JOptionPane.YES_NO_OPTION
 					);
 
-					if(opcion != JOptionPane.YES_OPTION) {
+					if (opcion != JOptionPane.YES_OPTION) {
 						return;
 					}
 					if (Movistar.getInstance().renovarContrato(cliente.getId())) {
@@ -266,19 +255,18 @@ public class DetalleCliente extends JDialog {
 							JOptionPane.INFORMATION_MESSAGE
 						);
 						dispose();
-					}
-					else {
+					} else {
 						JOptionPane.showMessageDialog(
-								DetalleCliente.this,
-								"El cliente no puede ser activado, debe 3 o m\u00e1s facturas.",
-								"Error",
-								JOptionPane.WARNING_MESSAGE
-							);
-							dispose();
+							DetalleCliente.this,
+							"El cliente no puede ser activado, debe 3 o m\u00e1s facturas.",
+							"Error",
+							JOptionPane.WARNING_MESSAGE
+						);
+						dispose();
 					}
 				}
-			});
-		}
+			}
+		});
 		GroupLayout gl_panel = new GroupLayout(panel);
 		gl_panel.setHorizontalGroup(
 			gl_panel.createParallelGroup(Alignment.TRAILING)
@@ -388,9 +376,28 @@ public class DetalleCliente extends JDialog {
 			}
 		}
 		
-		cargarTablas(cliente);
+		if (cliente != null) {
+			cargarDatosCliente(cliente, btnNewButton);
+			cargarTablas(cliente);
+		}
+
 		
 	}
+	private void cargarDatosCliente(Cliente cliente, JButton btnContrato) {
+		textNombre.setText(cliente.getNombre());
+		textApellido.setText(cliente.getApeliidos());
+		textCedula.setText(cliente.getCedula());
+		textTelefono.setText(cliente.getTelefono());
+		textUsuario.setText(cliente.getUsuario());
+
+		if (cliente.isContratoActivo()) {
+			btnContrato.setText("Desactivar Contrato");
+		} else {
+			btnContrato.setText("Activar Contrato");
+		}
+	}
+
+	
 	private boolean guardarDatosPersonales() {
 		String nombre = textNombre.getText().trim();
 		String apellido = textApellido.getText().trim();
