@@ -10,6 +10,7 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
 
 import logico.Administrativo;
+import logico.Cliente;
 import logico.Comercial;
 import logico.Movistar;
 import logico.Personal;
@@ -42,6 +43,7 @@ public class ListarPersonal extends JDialog {
 	private static Object[] columnas;
 	private JPanel panel;
 	private JPanel panel_1;
+	private JButton btnMostrar;
 
 	/**
 	 * Create the frame.
@@ -142,8 +144,48 @@ public class ListarPersonal extends JDialog {
 													}
 												});
 												buttonGroup.add(rdbtnAdm);
+												btnMostrar = new JButton("Mostrar");
+												btnMostrar.setForeground(Color.WHITE);
+												btnMostrar.setFont(new Font("Tahoma", Font.BOLD, 14));
+												btnMostrar.setBackground(Color.BLUE);
+												btnMostrar.setBounds(409, 498, 97, 25);
+												contentPane.add(btnMostrar);
+												btnMostrar.addActionListener(new ActionListener() {
+													public void actionPerformed(ActionEvent e) {
+														int filaVista = tablePersonal.getSelectedRow();
+														if (filaVista < 0) {
+															javax.swing.JOptionPane.showMessageDialog(
+																ListarPersonal.this,
+																"Selecciona un empleado en la tabla.",
+																"Aviso",
+																javax.swing.JOptionPane.WARNING_MESSAGE
+															);
+															return;
+														}
+
+														int filaModelo = tablePersonal.convertRowIndexToModel(filaVista);
+														int idEmpleado = Integer.parseInt(model.getValueAt(filaModelo, 0).toString());
+														Personal selec = Movistar.getInstance().buscarEmpleado(idEmpleado);
+
+														if (selec == null) {
+															javax.swing.JOptionPane.showMessageDialog(
+																ListarPersonal.this,
+																"No se encontró el empleado seleccionado.",
+																"Error",
+																javax.swing.JOptionPane.ERROR_MESSAGE
+															);
+															return;
+														}
+														DetallePersonal dialog = new DetallePersonal(selec);
+														 dialog.setModal(true);
+														 dialog.setVisible(true);
+														 cargarPersonal("Todos");
+													}
+												});
+												
 	}
 
+	
 	private void cargarPersonal(String filtro) {
 		// TODO Auto-generated method stub
 		model.setRowCount(0);
