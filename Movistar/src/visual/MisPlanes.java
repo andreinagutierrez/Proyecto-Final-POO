@@ -24,6 +24,9 @@ import javax.swing.table.DefaultTableModel;
 import logico.Cliente;
 import logico.Movistar;
 import logico.Plan;
+import java.awt.SystemColor;
+import java.awt.Font;
+import java.awt.Color;
 
 public class MisPlanes extends JDialog {
 
@@ -38,25 +41,15 @@ public class MisPlanes extends JDialog {
 		setTitle("Mis Planes");
 		setBounds(100, 100, 507, 329);
 		getContentPane().setLayout(new BorderLayout());
+		contentPanel.setBackground(SystemColor.inactiveCaptionBorder);
 		contentPanel.setBorder(new EmptyBorder(5, 5, 5, 5));
 		getContentPane().add(contentPanel, BorderLayout.CENTER);
 		JPanel panel = new JPanel();
+		panel.setBackground(SystemColor.textHighlight);
+		panel.setBounds(5, 5, 479, 50);
 		panel.setBorder(new TitledBorder(null, "", TitledBorder.LEADING, TitledBorder.TOP, null, null));
 		JScrollPane scrollPane = new JScrollPane();
-		GroupLayout gl_contentPanel = new GroupLayout(contentPanel);
-		gl_contentPanel.setHorizontalGroup(
-			gl_contentPanel.createParallelGroup(Alignment.LEADING)
-				.addComponent(panel, GroupLayout.DEFAULT_SIZE, 497, Short.MAX_VALUE)
-				.addComponent(scrollPane, GroupLayout.DEFAULT_SIZE, 497, Short.MAX_VALUE)
-		);
-		gl_contentPanel.setVerticalGroup(
-			gl_contentPanel.createParallelGroup(Alignment.LEADING)
-				.addGroup(gl_contentPanel.createSequentialGroup()
-					.addComponent(panel, GroupLayout.PREFERRED_SIZE, 50, GroupLayout.PREFERRED_SIZE)
-					.addPreferredGap(ComponentPlacement.RELATED)
-					.addComponent(scrollPane, GroupLayout.DEFAULT_SIZE, 190, Short.MAX_VALUE)
-					.addContainerGap())
-		);
+		scrollPane.setBounds(5, 62, 479, 167);
 		{
 			modelo = new DefaultTableModel(
 				new Object[][] {},
@@ -70,39 +63,29 @@ public class MisPlanes extends JDialog {
 			table = new JTable(modelo);
 			scrollPane.setViewportView(table);
 		}
+		contentPanel.setLayout(null);
 		JLabel lblNewLabel = new JLabel("");
-		lblNewLabel.setIcon(new ImageIcon(MisPlanes.class.getResource("/images/miniatura.png")));
+		lblNewLabel.setBounds(14, 0, 64, 52);
+		lblNewLabel.setIcon(new ImageIcon(MisPlanes.class.getResource("/images/movistar_Blanco.png")));
 		JLabel lblNewLabel_1 = new JLabel("Listado de mis Planes");
-		GroupLayout gl_panel = new GroupLayout(panel);
-		gl_panel.setHorizontalGroup(
-			gl_panel.createParallelGroup(Alignment.LEADING)
-				.addGroup(gl_panel.createSequentialGroup()
-					.addContainerGap()
-					.addComponent(lblNewLabel)
-					.addPreferredGap(ComponentPlacement.RELATED)
-					.addComponent(lblNewLabel_1)
-					.addContainerGap(295, Short.MAX_VALUE))
-		);
-		gl_panel.setVerticalGroup(
-			gl_panel.createParallelGroup(Alignment.LEADING)
-				.addGroup(gl_panel.createSequentialGroup()
-					.addGroup(gl_panel.createParallelGroup(Alignment.LEADING)
-						.addGroup(gl_panel.createSequentialGroup()
-							.addContainerGap()
-							.addComponent(lblNewLabel))
-						.addGroup(gl_panel.createSequentialGroup()
-							.addGap(15)
-							.addComponent(lblNewLabel_1)))
-					.addContainerGap(3, Short.MAX_VALUE))
-		);
-		panel.setLayout(gl_panel);
-		contentPanel.setLayout(gl_contentPanel);
+		lblNewLabel_1.setForeground(SystemColor.text);
+		lblNewLabel_1.setFont(new Font("Tahoma", Font.BOLD, 15));
+		lblNewLabel_1.setBounds(90, 15, 212, 16);
+		panel.setLayout(null);
+		panel.add(lblNewLabel);
+		panel.add(lblNewLabel_1);
+		contentPanel.add(panel);
+		contentPanel.add(scrollPane);
 		{
 			JPanel buttonPane = new JPanel();
+			buttonPane.setBackground(SystemColor.inactiveCaptionBorder);
 			buttonPane.setLayout(new FlowLayout(FlowLayout.RIGHT));
 			getContentPane().add(buttonPane, BorderLayout.SOUTH);
 			{
 				JButton okButton = new JButton("Mostrar");
+				okButton.setFont(new Font("Tahoma", Font.BOLD, 14));
+				okButton.setForeground(SystemColor.text);
+				okButton.setBackground(SystemColor.textHighlight);
 				okButton.addActionListener(new ActionListener() {
 					public void actionPerformed(ActionEvent e) {
 						mostrarDetalle();
@@ -115,6 +98,9 @@ public class MisPlanes extends JDialog {
 			}
 			{
 				JButton cancelButton = new JButton("Cerrar");
+				cancelButton.setBackground(Color.RED);
+				cancelButton.setForeground(SystemColor.controlLtHighlight);
+				cancelButton.setFont(new Font("Tahoma", Font.BOLD, 14));
 				cancelButton.addActionListener(new ActionListener() {
 					public void actionPerformed(ActionEvent e) {
 						dispose();

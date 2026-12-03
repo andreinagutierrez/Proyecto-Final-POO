@@ -24,6 +24,8 @@ import javax.swing.table.DefaultTableModel;
 
 import logico.Plan;
 import logico.Servicio;
+import java.awt.SystemColor;
+import java.awt.Color;
 
 public class DetalleServiciosPlan extends JDialog {
 
@@ -42,11 +44,13 @@ public class DetalleServiciosPlan extends JDialog {
 		setModal(true);
 		setLocationRelativeTo(owner);
 		setTitle("Detalle Plan");
-		setBounds(100, 100, 465, 397);
+		setBounds(100, 100, 467, 426);
 		getContentPane().setLayout(new BorderLayout());
+		contentPanel.setBackground(SystemColor.inactiveCaptionBorder);
 		contentPanel.setBorder(new EmptyBorder(5, 5, 5, 5));
 		getContentPane().add(contentPanel, BorderLayout.CENTER);
 		JPanel panel = new JPanel();
+		panel.setBackground(SystemColor.textHighlight);
 		panel.setBorder(new TitledBorder(null, "", TitledBorder.LEADING, TitledBorder.TOP, null, null));
 		JScrollPane scrollPane = new JScrollPane();
 		JLabel lblServiciosIncluidos = new JLabel("Servicios Incluidos");
@@ -83,60 +87,47 @@ public class DetalleServiciosPlan extends JDialog {
 			scrollPane.setViewportView(table);
 		}
 		JLabel lblNewLabel = new JLabel("ID");
+		lblNewLabel.setBounds(14, 15, 17, 17);
+		lblNewLabel.setForeground(SystemColor.text);
+		lblNewLabel.setFont(new Font("Tahoma", Font.BOLD, 14));
 		textField = new JTextField();
+		textField.setBounds(14, 39, 116, 22);
 		textField.setEditable(false);
 		textField.setColumns(10);
 		JLabel lblNombre = new JLabel("Nombre");
+		lblNombre.setBounds(151, 15, 92, 17);
+		lblNombre.setForeground(SystemColor.text);
+		lblNombre.setFont(new Font("Tahoma", Font.BOLD, 14));
 		textField_1 = new JTextField();
+		textField_1.setBounds(151, 39, 116, 22);
 		textField_1.setEditable(false);
 		textField_1.setColumns(10);
 		JLabel lblPrecio = new JLabel("Precio");
+		lblPrecio.setBounds(290, 15, 92, 17);
+		lblPrecio.setForeground(SystemColor.text);
+		lblPrecio.setFont(new Font("Tahoma", Font.BOLD, 14));
 		textField_2 = new JTextField();
+		textField_2.setBounds(290, 39, 116, 22);
 		textField_2.setEditable(false);
 		textField_2.setColumns(10);
-		GroupLayout gl_panel = new GroupLayout(panel);
-		gl_panel.setHorizontalGroup(
-			gl_panel.createParallelGroup(Alignment.LEADING)
-				.addGroup(gl_panel.createSequentialGroup()
-					.addContainerGap()
-					.addGroup(gl_panel.createParallelGroup(Alignment.LEADING)
-						.addGroup(gl_panel.createSequentialGroup()
-							.addComponent(lblNewLabel)
-							.addGap(127)
-							.addComponent(lblNombre, GroupLayout.PREFERRED_SIZE, 92, GroupLayout.PREFERRED_SIZE)
-							.addGap(43)
-							.addComponent(lblPrecio, GroupLayout.PREFERRED_SIZE, 92, GroupLayout.PREFERRED_SIZE))
-						.addGroup(gl_panel.createSequentialGroup()
-							.addComponent(textField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
-							.addPreferredGap(ComponentPlacement.RELATED)
-							.addComponent(textField_1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
-							.addPreferredGap(ComponentPlacement.RELATED)
-							.addComponent(textField_2, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)))
-					.addContainerGap(43, Short.MAX_VALUE))
-		);
-		gl_panel.setVerticalGroup(
-			gl_panel.createParallelGroup(Alignment.LEADING)
-				.addGroup(gl_panel.createSequentialGroup()
-					.addContainerGap()
-					.addGroup(gl_panel.createParallelGroup(Alignment.BASELINE)
-						.addComponent(lblNewLabel)
-						.addComponent(lblNombre)
-						.addComponent(lblPrecio))
-					.addPreferredGap(ComponentPlacement.RELATED, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-					.addGroup(gl_panel.createParallelGroup(Alignment.BASELINE)
-						.addComponent(textField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
-						.addComponent(textField_1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
-						.addComponent(textField_2, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
-					.addContainerGap())
-		);
-		panel.setLayout(gl_panel);
+		panel.setLayout(null);
+		panel.add(lblNewLabel);
+		panel.add(lblNombre);
+		panel.add(lblPrecio);
+		panel.add(textField);
+		panel.add(textField_1);
+		panel.add(textField_2);
 		contentPanel.setLayout(gl_contentPanel);
 		{
 			JPanel buttonPane = new JPanel();
+			buttonPane.setBackground(SystemColor.inactiveCaptionBorder);
 			buttonPane.setLayout(new FlowLayout(FlowLayout.RIGHT));
 			getContentPane().add(buttonPane, BorderLayout.SOUTH);
 			{
 				JButton cancelButton = new JButton("Cerrar");
+				cancelButton.setBackground(Color.RED);
+				cancelButton.setForeground(SystemColor.text);
+				cancelButton.setFont(new Font("Tahoma", Font.BOLD, 14));
 				cancelButton.addActionListener(new ActionListener() {
 					public void actionPerformed(ActionEvent e) {
 						dispose();

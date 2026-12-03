@@ -32,6 +32,8 @@ import org.jfree.data.category.DefaultCategoryDataset;
 
 import logico.Factura;
 import logico.Movistar;
+import java.awt.SystemColor;
+import java.awt.Color;
 
 public class ReportesVentasPersonal extends JDialog {
 
@@ -55,10 +57,12 @@ public class ReportesVentasPersonal extends JDialog {
 		formatoFecha.setLenient(false);
 
 		getContentPane().setLayout(new BorderLayout());
+		contentPanel.setBackground(SystemColor.inactiveCaptionBorder);
 		contentPanel.setBorder(new EmptyBorder(5, 5, 5, 5));
 		getContentPane().add(contentPanel, BorderLayout.CENTER);
 
 		JPanel panel = new JPanel();
+		panel.setBackground(SystemColor.textHighlight);
 		panel.setBorder(new TitledBorder(null, "", TitledBorder.LEADING, TitledBorder.TOP, null, null));
 
 		panelGraficoContenedor = new JPanel(new BorderLayout());
@@ -67,84 +71,73 @@ public class ReportesVentasPersonal extends JDialog {
 
 		GroupLayout gl_contentPanel = new GroupLayout(contentPanel);
 		gl_contentPanel.setHorizontalGroup(
-				gl_contentPanel.createParallelGroup(Alignment.LEADING)
-				.addComponent(panel, GroupLayout.DEFAULT_SIZE, 646, Short.MAX_VALUE)
-				.addComponent(panelGraficoContenedor, GroupLayout.DEFAULT_SIZE, 646, Short.MAX_VALUE)
-				);
+			gl_contentPanel.createParallelGroup(Alignment.LEADING)
+				.addComponent(panelGraficoContenedor, GroupLayout.DEFAULT_SIZE, 644, Short.MAX_VALUE)
+				.addComponent(panel, GroupLayout.DEFAULT_SIZE, 644, Short.MAX_VALUE)
+		);
 		gl_contentPanel.setVerticalGroup(
-				gl_contentPanel.createParallelGroup(Alignment.LEADING)
+			gl_contentPanel.createParallelGroup(Alignment.LEADING)
 				.addGroup(gl_contentPanel.createSequentialGroup()
-						.addComponent(panel, GroupLayout.PREFERRED_SIZE, 53, GroupLayout.PREFERRED_SIZE)
-						.addPreferredGap(ComponentPlacement.RELATED)
-						.addComponent(panelGraficoContenedor, GroupLayout.DEFAULT_SIZE, 335, Short.MAX_VALUE))
-				);
+					.addComponent(panel, GroupLayout.PREFERRED_SIZE, 53, GroupLayout.PREFERRED_SIZE)
+					.addPreferredGap(ComponentPlacement.RELATED)
+					.addComponent(panelGraficoContenedor, GroupLayout.DEFAULT_SIZE, 319, Short.MAX_VALUE))
+		);
 
 		JLabel lblNewLabel = new JLabel("");
-		lblNewLabel.setIcon(new ImageIcon(ReportesVentasPersonal.class.getResource("/images/miniatura.png")));
+		lblNewLabel.setFont(new Font("Tahoma", Font.BOLD, 13));
+		lblNewLabel.setBounds(14, 0, 67, 52);
+		lblNewLabel.setIcon(new ImageIcon(ReportesVentasPersonal.class.getResource("/images/movistar_Blanco.png")));
 		JLabel lblNewLabel_1 = new JLabel("Facturas por Personal");
-		lblNewLabel_1.setFont(new Font("Lucida Grande", Font.BOLD, 14));
+		lblNewLabel_1.setForeground(SystemColor.text);
+		lblNewLabel_1.setBounds(79, 12, 170, 27);
+		lblNewLabel_1.setFont(new Font("Dialog", Font.BOLD, 15));
 
 		JLabel lblNewLabel_2 = new JLabel("Desde:");
+		lblNewLabel_2.setForeground(SystemColor.text);
+		lblNewLabel_2.setFont(new Font("Tahoma", Font.BOLD, 13));
+		lblNewLabel_2.setBounds(268, 16, 56, 21);
 		txtDesde = new JTextField(8);
+		txtDesde.setBounds(315, 13, 85, 22);
 		txtDesde.setToolTipText("DD-MM-AAAA");
 
 		JLabel lblHasta = new JLabel("Hasta:");
+		lblHasta.setForeground(SystemColor.text);
+		lblHasta.setFont(new Font("Tahoma", Font.BOLD, 13));
+		lblHasta.setBounds(412, 8, 50, 32);
 		txtHasta = new JTextField(8);
+		txtHasta.setBounds(461, 13, 85, 22);
 		txtHasta.setToolTipText("DD-MM-AAAA");
 
 		JButton btnFiltro = new JButton("Filtrar");
+		btnFiltro.setForeground(SystemColor.text);
+		btnFiltro.setFont(new Font("Tahoma", Font.BOLD, 13));
+		btnFiltro.setBackground(SystemColor.activeCaption);
+		btnFiltro.setBounds(558, 12, 74, 25);
 		btnFiltro.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				actualizarGrafico(true);
 			}
 		});
-
-		GroupLayout gl_panel = new GroupLayout(panel);
-		gl_panel.setHorizontalGroup(
-				gl_panel.createParallelGroup(Alignment.LEADING)
-				.addGroup(gl_panel.createSequentialGroup()
-						.addContainerGap()
-						.addComponent(lblNewLabel)
-						.addPreferredGap(ComponentPlacement.RELATED)
-						.addComponent(lblNewLabel_1)
-						.addGap(18)
-						.addComponent(lblNewLabel_2)
-						.addPreferredGap(ComponentPlacement.RELATED)
-						.addComponent(txtDesde, GroupLayout.PREFERRED_SIZE, 85, GroupLayout.PREFERRED_SIZE)
-						.addPreferredGap(ComponentPlacement.RELATED)
-						.addComponent(lblHasta)
-						.addPreferredGap(ComponentPlacement.RELATED)
-						.addComponent(txtHasta, GroupLayout.PREFERRED_SIZE, 85, GroupLayout.PREFERRED_SIZE)
-						.addPreferredGap(ComponentPlacement.RELATED, 20, Short.MAX_VALUE)
-						.addComponent(btnFiltro)
-						.addContainerGap())
-				);
-		gl_panel.setVerticalGroup(
-				gl_panel.createParallelGroup(Alignment.LEADING)
-				.addGroup(gl_panel.createSequentialGroup()
-						.addContainerGap()
-						.addComponent(lblNewLabel)
-						.addContainerGap(15, Short.MAX_VALUE))
-				.addGroup(Alignment.TRAILING, gl_panel.createSequentialGroup()
-						.addContainerGap(12, Short.MAX_VALUE)
-						.addGroup(gl_panel.createParallelGroup(Alignment.BASELINE)
-								.addComponent(btnFiltro)
-								.addComponent(lblNewLabel_1)
-								.addComponent(lblNewLabel_2)
-								.addComponent(txtDesde, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
-								.addComponent(lblHasta)
-								.addComponent(txtHasta, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
-						.addGap(10))
-				);
-		panel.setLayout(gl_panel);
+		panel.setLayout(null);
+		panel.add(lblNewLabel);
+		panel.add(lblNewLabel_1);
+		panel.add(lblNewLabel_2);
+		panel.add(txtDesde);
+		panel.add(lblHasta);
+		panel.add(txtHasta);
+		panel.add(btnFiltro);
 		contentPanel.setLayout(gl_contentPanel);
 
 		JPanel buttonPane = new JPanel();
+		buttonPane.setBackground(SystemColor.inactiveCaptionBorder);
 		buttonPane.setBorder(new TitledBorder(null, "", TitledBorder.LEADING, TitledBorder.TOP, null, null));
 		buttonPane.setLayout(new FlowLayout(FlowLayout.RIGHT));
 		getContentPane().add(buttonPane, BorderLayout.SOUTH);
 
 		JButton cancelButton = new JButton("Cerrar");
+		cancelButton.setBackground(Color.RED);
+		cancelButton.setForeground(SystemColor.text);
+		cancelButton.setFont(new Font("Tahoma", Font.BOLD, 14));
 		cancelButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				dispose();

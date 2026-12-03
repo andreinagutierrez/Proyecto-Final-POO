@@ -24,6 +24,7 @@ import javax.swing.LayoutStyle.ComponentPlacement;
 import javax.swing.JPasswordField;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
+import java.awt.SystemColor;
 
 public class ModificarClave extends JDialog {
 
@@ -38,74 +39,67 @@ public class ModificarClave extends JDialog {
 	 */
 	public ModificarClave() {
 		setTitle("Cambio de Contrase\u00F1a");
-		setBounds(100, 100, 324, 314);
+		setBounds(100, 100, 326, 372);
 		getContentPane().setLayout(new BorderLayout());
+		contentPanel.setBackground(SystemColor.inactiveCaptionBorder);
 		contentPanel.setBorder(new EmptyBorder(5, 5, 5, 5));
 		getContentPane().add(contentPanel, BorderLayout.CENTER);
 		
 		JLabel lblNewLabel = new JLabel("");
+		lblNewLabel.setBounds(17, 18, 0, 0);
 		lblNewLabel.setFont(new Font("Lucida Grande", Font.BOLD, 14));
 		
 		JLabel lblNewLabel_1 = new JLabel("Cambio de Contrase\u00F1a");
-		lblNewLabel_1.setFont(new Font("Lucida Grande", Font.BOLD, 15));
+		lblNewLabel_1.setForeground(SystemColor.textHighlightText);
+		lblNewLabel_1.setBounds(17, 13, 189, 25);
+		lblNewLabel_1.setFont(new Font("Dialog", Font.BOLD, 17));
 		
 		JLabel lblNewLabel_2 = new JLabel("Contrase\u00F1a Actual:");
+		lblNewLabel_2.setFont(new Font("Tahoma", Font.BOLD, 15));
+		lblNewLabel_2.setBounds(17, 56, 175, 16);
 		
 		passwordFieldActcual = new JPasswordField();
+		passwordFieldActcual.setBounds(17, 79, 263, 27);
 		
 		JLabel lblNuevaContrasea = new JLabel("Nueva Contrase\u00F1a:");
+		lblNuevaContrasea.setFont(new Font("Tahoma", Font.BOLD, 15));
+		lblNuevaContrasea.setForeground(SystemColor.desktop);
+		lblNuevaContrasea.setBounds(17, 119, 175, 16);
 		
 		passwordFieldNueva = new JPasswordField();
+		passwordFieldNueva.setBounds(17, 148, 263, 31);
 		
 		JLabel lblValidar = new JLabel("Validar:");
+		lblValidar.setFont(new Font("Tahoma", Font.BOLD, 15));
+		lblValidar.setBounds(17, 192, 119, 16);
 		
 		passwordFieldValidar = new JPasswordField();
-		GroupLayout gl_contentPanel = new GroupLayout(contentPanel);
-		gl_contentPanel.setHorizontalGroup(
-			gl_contentPanel.createParallelGroup(Alignment.LEADING)
-				.addGroup(gl_contentPanel.createSequentialGroup()
-					.addContainerGap()
-					.addGroup(gl_contentPanel.createParallelGroup(Alignment.LEADING)
-						.addGroup(gl_contentPanel.createParallelGroup(Alignment.LEADING, false)
-							.addComponent(lblNewLabel)
-							.addComponent(lblNewLabel_1, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-							.addComponent(lblNewLabel_2)
-							.addComponent(passwordFieldActcual))
-						.addComponent(lblNuevaContrasea, GroupLayout.PREFERRED_SIZE, 119, GroupLayout.PREFERRED_SIZE)
-						.addComponent(passwordFieldNueva, GroupLayout.PREFERRED_SIZE, 178, GroupLayout.PREFERRED_SIZE)
-						.addComponent(lblValidar, GroupLayout.PREFERRED_SIZE, 119, GroupLayout.PREFERRED_SIZE)
-						.addComponent(passwordFieldValidar, GroupLayout.PREFERRED_SIZE, 178, GroupLayout.PREFERRED_SIZE))
-					.addContainerGap(256, Short.MAX_VALUE))
-		);
-		gl_contentPanel.setVerticalGroup(
-			gl_contentPanel.createParallelGroup(Alignment.LEADING)
-				.addGroup(gl_contentPanel.createSequentialGroup()
-					.addContainerGap()
-					.addGroup(gl_contentPanel.createParallelGroup(Alignment.LEADING)
-						.addComponent(lblNewLabel_1)
-						.addComponent(lblNewLabel))
-					.addGap(18)
-					.addComponent(lblNewLabel_2)
-					.addPreferredGap(ComponentPlacement.RELATED)
-					.addComponent(passwordFieldActcual, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
-					.addGap(18)
-					.addComponent(lblNuevaContrasea)
-					.addPreferredGap(ComponentPlacement.RELATED)
-					.addComponent(passwordFieldNueva, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
-					.addPreferredGap(ComponentPlacement.RELATED)
-					.addComponent(lblValidar)
-					.addPreferredGap(ComponentPlacement.RELATED)
-					.addComponent(passwordFieldValidar, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
-					.addContainerGap(8, Short.MAX_VALUE))
-		);
-		contentPanel.setLayout(gl_contentPanel);
+		passwordFieldValidar.setBounds(17, 220, 263, 30);
+		contentPanel.setLayout(null);
+		contentPanel.add(lblNewLabel);
+		contentPanel.add(lblNewLabel_1);
+		contentPanel.add(lblNewLabel_2);
+		contentPanel.add(passwordFieldActcual);
+		contentPanel.add(lblNuevaContrasea);
+		contentPanel.add(passwordFieldNueva);
+		contentPanel.add(lblValidar);
+		contentPanel.add(passwordFieldValidar);
+		
+		JPanel panel = new JPanel();
+		panel.setBackground(SystemColor.textHighlight);
+		panel.setBounds(0, 0, 308, 45);
+		contentPanel.add(panel);
 		{
 			JPanel buttonPane = new JPanel();
+			buttonPane.setBackground(SystemColor.inactiveCaptionBorder);
 			buttonPane.setBorder(new TitledBorder(null, "", TitledBorder.LEADING, TitledBorder.TOP, null, null));
 			buttonPane.setLayout(new FlowLayout(FlowLayout.RIGHT));
 			getContentPane().add(buttonPane, BorderLayout.SOUTH);
 			{
-				JButton okButton = new JButton("Guardar Cambio");
+				JButton okButton = new JButton("Guardar Cambios");
+				okButton.setBackground(SystemColor.textHighlight);
+				okButton.setForeground(SystemColor.text);
+				okButton.setFont(new Font("Tahoma", Font.BOLD, 14));
 				okButton.addActionListener(new ActionListener() {
 					public void actionPerformed(ActionEvent e) {
 						guardarCambio();

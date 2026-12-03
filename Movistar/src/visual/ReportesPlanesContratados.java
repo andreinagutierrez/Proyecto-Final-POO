@@ -27,6 +27,8 @@ import org.jfree.data.category.DefaultCategoryDataset;
 import logico.Cliente;
 import logico.Movistar;
 import logico.Plan;
+import java.awt.SystemColor;
+import java.awt.Color;
 
 public class ReportesPlanesContratados extends JDialog {
 
@@ -46,10 +48,12 @@ public class ReportesPlanesContratados extends JDialog {
 		setBounds(100, 100, 672, 476);
 
 		getContentPane().setLayout(new BorderLayout());
+		contentPanel.setBackground(SystemColor.inactiveCaptionBorder);
 		contentPanel.setBorder(new EmptyBorder(5, 5, 5, 5));
 		getContentPane().add(contentPanel, BorderLayout.CENTER);
 
 		JPanel panel = new JPanel();
+		panel.setBackground(SystemColor.textHighlight);
 		panel.setBorder(new TitledBorder(null, "", TitledBorder.LEADING, TitledBorder.TOP, null, null));
 
 		panelGraficoContenedor = new JPanel(new BorderLayout());
@@ -71,40 +75,27 @@ public class ReportesPlanesContratados extends JDialog {
 				);
 
 		JLabel lblNewLabel = new JLabel("");
-		lblNewLabel.setIcon(new ImageIcon(ReportesPlanesContratados.class.getResource("/images/miniatura.png")));
+		lblNewLabel.setBounds(12, 0, 64, 52);
+		lblNewLabel.setIcon(new ImageIcon(ReportesPlanesContratados.class.getResource("/images/movistar_Blanco.png")));
 		JLabel lblNewLabel_1 = new JLabel("Planes Contratados");
-		lblNewLabel_1.setFont(new Font("Lucida Grande", Font.BOLD, 14));
-
-		GroupLayout gl_panel = new GroupLayout(panel);
-		gl_panel.setHorizontalGroup(
-				gl_panel.createParallelGroup(Alignment.LEADING)
-				.addGroup(gl_panel.createSequentialGroup()
-						.addContainerGap()
-						.addComponent(lblNewLabel)
-						.addPreferredGap(ComponentPlacement.UNRELATED)
-						.addComponent(lblNewLabel_1)
-						.addContainerGap(450, Short.MAX_VALUE))
-				);
-		gl_panel.setVerticalGroup(
-				gl_panel.createParallelGroup(Alignment.LEADING)
-				.addGroup(gl_panel.createSequentialGroup()
-						.addContainerGap()
-						.addComponent(lblNewLabel)
-						.addContainerGap(GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-				.addGroup(Alignment.TRAILING, gl_panel.createSequentialGroup()
-						.addContainerGap(17, Short.MAX_VALUE)
-						.addComponent(lblNewLabel_1)
-						.addGap(15))
-				);
-		panel.setLayout(gl_panel);
+		lblNewLabel_1.setForeground(SystemColor.text);
+		lblNewLabel_1.setBounds(77, 15, 182, 25);
+		lblNewLabel_1.setFont(new Font("Dialog", Font.BOLD, 15));
+		panel.setLayout(null);
+		panel.add(lblNewLabel);
+		panel.add(lblNewLabel_1);
 		contentPanel.setLayout(gl_contentPanel);
 
 		JPanel buttonPane = new JPanel();
+		buttonPane.setBackground(SystemColor.inactiveCaptionBorder);
 		buttonPane.setBorder(new TitledBorder(null, "", TitledBorder.LEADING, TitledBorder.TOP, null, null));
 		buttonPane.setLayout(new FlowLayout(FlowLayout.RIGHT));
 		getContentPane().add(buttonPane, BorderLayout.SOUTH);
 
 		JButton cancelButton = new JButton("Cerrar");
+		cancelButton.setBackground(Color.RED);
+		cancelButton.setForeground(SystemColor.text);
+		cancelButton.setFont(new Font("Verdana", Font.BOLD, 14));
 		cancelButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				dispose();

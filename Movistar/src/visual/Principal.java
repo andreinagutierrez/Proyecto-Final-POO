@@ -43,6 +43,9 @@ import javax.swing.ImageIcon;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 import java.awt.SystemColor;
+import java.awt.Color;
+import javax.swing.border.TitledBorder;
+import javax.swing.UIManager;
 
 public class Principal extends JFrame {
 
@@ -74,27 +77,17 @@ public class Principal extends JFrame {
 		contentPanel.setBorder(new EmptyBorder(5, 5, 5, 5));
 		getContentPane().add(contentPanel, BorderLayout.CENTER);
 		contentPanel.setLayout(null);
-		{
-			JLabel lblNewLabel = new JLabel("Movistar");
-			lblNewLabel.setFont(new Font("Times New Roman", Font.BOLD, 40));
-			lblNewLabel.setBounds(411, 49, 246, 65);
-			contentPanel.add(lblNewLabel);
-		}
-		{
-			JLabel lblNewLabel_1 = new JLabel("New label");
-			lblNewLabel_1.setIcon(new ImageIcon(Principal.class.getResource("/images/logomovistarmini.png")));
-			lblNewLabel_1.setBounds(235, 22, 152, 138);
-			contentPanel.add(lblNewLabel_1);
-		}
 		
 		JButton btnGestionPersonal = new JButton("Gesti\u00F3n de Personal");
+		btnGestionPersonal.setBackground(SystemColor.textHighlight);
+		btnGestionPersonal.setForeground(Color.WHITE);
 		btnGestionPersonal.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				popupMenu.show(btnGestionPersonal, 0, btnGestionPersonal.getHeight());
 			}
 		});
-		btnGestionPersonal.setFont(new Font("Tahoma", Font.BOLD, 11));
-		btnGestionPersonal.setBounds(68, 217, 157, 23);
+		btnGestionPersonal.setFont(new Font("Tahoma", Font.BOLD, 12));
+		btnGestionPersonal.setBounds(68, 189, 157, 32);
 		contentPanel.add(btnGestionPersonal);
 		
 		popupMenu = new JPopupMenu();
@@ -123,14 +116,16 @@ public class Principal extends JFrame {
 		
 		JPopupMenu popupMenu_1 = new JPopupMenu();
 		JButton btnControlDeClientes = new JButton("Control de Clientes");
+		btnControlDeClientes.setBackground(SystemColor.textHighlight);
+		btnControlDeClientes.setForeground(Color.WHITE);
 		addPopup(btnControlDeClientes, popupMenu_1);
 		btnControlDeClientes.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				popupMenu_1.show(btnControlDeClientes, 0, btnControlDeClientes.getHeight());
 			}
 		});
-		btnControlDeClientes.setFont(new Font("Tahoma", Font.BOLD, 11));
-		btnControlDeClientes.setBounds(68, 251, 157, 23);
+		btnControlDeClientes.setFont(new Font("Tahoma", Font.BOLD, 12));
+		btnControlDeClientes.setBounds(68, 234, 157, 32);
 		contentPanel.add(btnControlDeClientes);
 		
 		JMenuItem mntmNewMenuItem_4 = new JMenuItem("Registrar Cliente");
@@ -167,13 +162,15 @@ public class Principal extends JFrame {
 		popupMenu_Plan_Servicio = new JPopupMenu();
 		
 		JButton btnPlanesYServicios = new JButton("Planes y Servicios");
+		btnPlanesYServicios.setForeground(Color.WHITE);
+		btnPlanesYServicios.setBackground(SystemColor.textHighlight);
 		btnPlanesYServicios.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				popupMenu_Plan_Servicio.show(btnPlanesYServicios, 0, btnPlanesYServicios.getHeight());
 			}
 		});
-		btnPlanesYServicios.setFont(new Font("Tahoma", Font.BOLD, 11));
-		btnPlanesYServicios.setBounds(68, 289, 157, 23);
+		btnPlanesYServicios.setFont(new Font("Tahoma", Font.BOLD, 12));
+		btnPlanesYServicios.setBounds(68, 279, 157, 31);
 		contentPanel.add(btnPlanesYServicios);
 		
 		
@@ -216,9 +213,11 @@ public class Principal extends JFrame {
 		popupMenu_Plan_Servicio.add(mntmNewMenuItem_3);
 		
 		JButton btnFacturacin = new JButton("Facturaci\u00F3n");
+		btnFacturacin.setForeground(Color.WHITE);
+		btnFacturacin.setBackground(SystemColor.textHighlight);
 
-		btnFacturacin.setFont(new Font("Tahoma", Font.BOLD, 11));
-		btnFacturacin.setBounds(68, 323, 157, 23);
+		btnFacturacin.setFont(new Font("Tahoma", Font.BOLD, 12));
+		btnFacturacin.setBounds(68, 323, 157, 32);
 		contentPanel.add(btnFacturacin);
 
 		JPopupMenu popupMenuFacturas = new JPopupMenu();
@@ -316,8 +315,10 @@ public class Principal extends JFrame {
 		});
 		
 		JButton btnConsultas = new JButton("Consultas");
-		btnConsultas.setFont(new Font("Tahoma", Font.BOLD, 11));
-		btnConsultas.setBounds(68, 357, 157, 23);
+		btnConsultas.setForeground(Color.WHITE);
+		btnConsultas.setBackground(SystemColor.textHighlight);
+		btnConsultas.setFont(new Font("Tahoma", Font.BOLD, 12));
+		btnConsultas.setBounds(68, 362, 157, 31);
 		contentPanel.add(btnConsultas);
 		JPopupMenu popupConsultas = new JPopupMenu();
 		if(Movistar.getClienteActual() != null) {
@@ -412,8 +413,10 @@ public class Principal extends JFrame {
 			}
 		});
 		JButton btnReportes = new JButton("Reportes");
-		btnReportes.setFont(new Font("Tahoma", Font.BOLD, 11));
-		btnReportes.setBounds(68, 391, 157, 23);
+		btnReportes.setBackground(SystemColor.textHighlight);
+		btnReportes.setForeground(Color.WHITE);
+		btnReportes.setFont(new Font("Tahoma", Font.BOLD, 12));
+		btnReportes.setBounds(68, 400, 157, 32);
 		contentPanel.add(btnReportes);
 		
 		JPopupMenu popupReportes = new JPopupMenu();
@@ -455,27 +458,14 @@ public class Principal extends JFrame {
 		popupReportes.add(itemPlanesContratados);
 		
 		JLabel lblNewLabel_2 = new JLabel("");
-		lblNewLabel_2.setIcon(new ImageIcon(Principal.class.getResource("/images/imagenderecha.png")));
-		lblNewLabel_2.setBounds(364, 132, 612, 404);
+		lblNewLabel_2.setBackground(SystemColor.inactiveCaptionBorder);
+		lblNewLabel_2.setIcon(new ImageIcon(Principal.class.getResource("/images/ImagendederechaBlanco.png")));
+		lblNewLabel_2.setBounds(359, 189, 600, 330);
 		contentPanel.add(lblNewLabel_2);
 		
-		JButton btnNewButton_2 = new JButton("Sesi\u00F3n");
-		btnNewButton_2.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent arg0) {
-				SesionActual ventanaLogin = new SesionActual();
-				ventanaLogin.setLocationRelativeTo(null);
-				ventanaLogin.setVisible(true);
-			}
-		}); 
-		btnNewButton_2.setBounds(866, 79, 127, 23);
-		contentPanel.add(btnNewButton_2);
-		
-		JLabel lblNewLabel_3 = new JLabel("New label");
-		lblNewLabel_3.setIcon(new ImageIcon(Principal.class.getResource("/images/useridk.png")));
-		lblNewLabel_3.setBounds(838, 68, 37, 43);
-		contentPanel.add(lblNewLabel_3);
-		
 		JButton btnRespaldar = new JButton("Respaldar Datos");
+		btnRespaldar.setForeground(SystemColor.window);
+		btnRespaldar.setBackground(SystemColor.textHighlight);
 		btnRespaldar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				Movistar.getInstance().guardarDatos();
@@ -525,9 +515,57 @@ public class Principal extends JFrame {
 		if(Movistar.getClienteActual() != null || Movistar.getUsuarioActual() instanceof Comercial) {
 			btnRespaldar.setVisible(false);
 		}
-		btnRespaldar.setFont(new Font("Tahoma", Font.BOLD, 11));
-		btnRespaldar.setBounds(68, 513, 157, 23);
+		btnRespaldar.setFont(new Font("Tahoma", Font.BOLD, 12));
+		btnRespaldar.setBounds(68, 504, 157, 32);
 		contentPanel.add(btnRespaldar);
+		
+		JButton btnSesion = new JButton("Sesi\u00F3n");
+		btnSesion.setForeground(SystemColor.textHighlight);
+		btnSesion.setFont(new Font("Tahoma", Font.BOLD, 14));
+		btnSesion.setBackground(SystemColor.window);
+		btnSesion.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				SesionActual ventanaLogin = new SesionActual();
+				ventanaLogin.setLocationRelativeTo(null);
+				ventanaLogin.setVisible(true);
+			}
+		});
+		btnSesion.setBounds(907, 88, 97, 32);
+		contentPanel.add(btnSesion);
+		
+		JLabel lblNewLabel_3 = new JLabel("Bienvenido al Sistema");
+		lblNewLabel_3.setFont(new Font("Microsoft JhengHei UI", Font.BOLD, 20));
+		lblNewLabel_3.setBounds(358, 99, 339, 52);
+		contentPanel.add(lblNewLabel_3);
+		
+		JLabel lblNewLabel_4 = new JLabel("Plataforma de Gesti\u00F3n y administraci\u00F3n de Movistar");
+		lblNewLabel_4.setFont(new Font("Microsoft JhengHei", Font.PLAIN, 15));
+		lblNewLabel_4.setBounds(359, 144, 390, 32);
+		contentPanel.add(lblNewLabel_4);
+		
+		JLabel lblConectando = new JLabel("Conectando personas, servicios y soluciones.");
+		lblConectando.setFont(new Font("Microsoft JhengHei", Font.PLAIN, 15));
+		lblConectando.setBounds(498, 526, 390, 32);
+		contentPanel.add(lblConectando);
+		
+		JPanel panel = new JPanel();
+		panel.setBorder(new TitledBorder(UIManager.getBorder("TitledBorder.border"), "", TitledBorder.LEADING, TitledBorder.TOP, null, new Color(0, 0, 0)));
+		panel.setBackground(SystemColor.inactiveCaptionBorder);
+		panel.setBounds(0, 0, 1016, 84);
+		contentPanel.add(panel);
+		panel.setLayout(null);
+		{
+			JLabel lblNewLabel = new JLabel("Movistar");
+			lblNewLabel.setBounds(91, 13, 246, 58);
+			panel.add(lblNewLabel);
+			lblNewLabel.setFont(new Font("Microsoft YaHei UI", Font.BOLD, 40));
+		}
+		{
+			JLabel lblNewLabel_1 = new JLabel("");
+			lblNewLabel_1.setBounds(12, 0, 80, 84);
+			panel.add(lblNewLabel_1);
+			lblNewLabel_1.setIcon(new ImageIcon(Principal.class.getResource("/images/logomini.png")));
+		}
 		
 		
 		

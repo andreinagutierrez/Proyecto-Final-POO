@@ -25,6 +25,9 @@ import javax.swing.LayoutStyle.ComponentPlacement;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
+import java.awt.SystemColor;
+import java.awt.Font;
+import java.awt.Color;
 
 public class DeudaFacturas extends JDialog {
 
@@ -53,84 +56,62 @@ public class DeudaFacturas extends JDialog {
 		modeloTabla.addColumn("Monto");
 		modeloTabla.addColumn("Estado");
 		setTitle("Mi Deuda");
-		setBounds(100, 100, 450, 361);
+		setBounds(100, 100, 461, 415);
 		getContentPane().setLayout(new BorderLayout());
+		contentPanel.setBackground(SystemColor.inactiveCaptionBorder);
 		contentPanel.setBorder(new EmptyBorder(5, 5, 5, 5));
 		getContentPane().add(contentPanel, BorderLayout.CENTER);
 		
 		JPanel panel = new JPanel();
+		panel.setBounds(5, 5, 433, 52);
+		panel.setBackground(SystemColor.textHighlight);
 		panel.setBorder(new TitledBorder(null, "", TitledBorder.LEADING, TitledBorder.TOP, null, null));
 		
 		JScrollPane scrollPane = new JScrollPane();
+		scrollPane.setBounds(5, 64, 433, 201);
 		
 		JLabel lblNewLabel_2 = new JLabel("Deuda Total:");
+		lblNewLabel_2.setBounds(5, 291, 88, 17);
+		lblNewLabel_2.setFont(new Font("Tahoma", Font.BOLD, 14));
 		
 		textField = new JTextField();
+		textField.setBackground(Color.WHITE);
+		textField.setBounds(98, 286, 116, 29);
 		textField.setEditable(false);
 		textField.setColumns(10);
-		GroupLayout gl_contentPanel = new GroupLayout(contentPanel);
-		gl_contentPanel.setHorizontalGroup(
-			gl_contentPanel.createParallelGroup(Alignment.LEADING)
-				.addComponent(panel, GroupLayout.DEFAULT_SIZE, 440, Short.MAX_VALUE)
-				.addComponent(scrollPane, GroupLayout.DEFAULT_SIZE, 440, Short.MAX_VALUE)
-				.addGroup(gl_contentPanel.createSequentialGroup()
-					.addComponent(lblNewLabel_2)
-					.addPreferredGap(ComponentPlacement.RELATED)
-					.addComponent(textField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
-					.addGap(224))
-		);
-		gl_contentPanel.setVerticalGroup(
-			gl_contentPanel.createParallelGroup(Alignment.LEADING)
-				.addGroup(gl_contentPanel.createSequentialGroup()
-					.addComponent(panel, GroupLayout.PREFERRED_SIZE, 52, GroupLayout.PREFERRED_SIZE)
-					.addPreferredGap(ComponentPlacement.RELATED)
-					.addComponent(scrollPane, GroupLayout.PREFERRED_SIZE, 193, GroupLayout.PREFERRED_SIZE)
-					.addPreferredGap(ComponentPlacement.RELATED, 11, Short.MAX_VALUE)
-					.addGroup(gl_contentPanel.createParallelGroup(Alignment.BASELINE)
-						.addComponent(lblNewLabel_2)
-						.addComponent(textField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
-					.addContainerGap())
-		);
 		
 		table = new JTable(modeloTabla);
 		scrollPane.setViewportView(table);
 		double deuda = mostrarFacturas();
 		textField.setText(String.valueOf(deuda));
+		contentPanel.setLayout(null);
 		
 		JLabel lblNewLabel = new JLabel("");
-		lblNewLabel.setIcon(new ImageIcon(DeudaFacturas.class.getResource("/images/miniatura.png")));
+		lblNewLabel.setBounds(14, 0, 69, 52);
+		lblNewLabel.setIcon(new ImageIcon(DeudaFacturas.class.getResource("/images/movistar_Blanco.png")));
 		
 		JLabel lblNewLabel_1 = new JLabel("Facturas Pendientes");
-		GroupLayout gl_panel = new GroupLayout(panel);
-		gl_panel.setHorizontalGroup(
-			gl_panel.createParallelGroup(Alignment.LEADING)
-				.addGroup(gl_panel.createSequentialGroup()
-					.addContainerGap()
-					.addComponent(lblNewLabel)
-					.addPreferredGap(ComponentPlacement.RELATED)
-					.addComponent(lblNewLabel_1)
-					.addContainerGap(313, Short.MAX_VALUE))
-		);
-		gl_panel.setVerticalGroup(
-			gl_panel.createParallelGroup(Alignment.LEADING)
-				.addGroup(gl_panel.createSequentialGroup()
-					.addContainerGap()
-					.addComponent(lblNewLabel)
-					.addContainerGap(14, Short.MAX_VALUE))
-				.addGroup(Alignment.TRAILING, gl_panel.createSequentialGroup()
-					.addContainerGap(17, Short.MAX_VALUE)
-					.addComponent(lblNewLabel_1)
-					.addGap(15))
-		);
-		panel.setLayout(gl_panel);
-		contentPanel.setLayout(gl_contentPanel);
+		lblNewLabel_1.setForeground(Color.WHITE);
+		lblNewLabel_1.setFont(new Font("Tahoma", Font.BOLD, 15));
+		lblNewLabel_1.setBounds(86, 0, 163, 52);
+		panel.setLayout(null);
+		panel.add(lblNewLabel);
+		panel.add(lblNewLabel_1);
+		contentPanel.add(panel);
+		contentPanel.add(scrollPane);
+		contentPanel.add(lblNewLabel_2);
+		contentPanel.add(textField);
 		{
 			JPanel buttonPane = new JPanel();
+			buttonPane.setBackground(SystemColor.inactiveCaptionBorder);
 			buttonPane.setBorder(new TitledBorder(null, "", TitledBorder.LEADING, TitledBorder.TOP, null, null));
 			buttonPane.setLayout(new FlowLayout(FlowLayout.RIGHT));
 			getContentPane().add(buttonPane, BorderLayout.SOUTH);
 			{
 				JButton cancelButton = new JButton("Cerrar");
+				cancelButton.setBackground(Color.RED);
+				cancelButton.setForeground(Color.WHITE);
+				cancelButton.setFont(new Font("Tahoma", Font.BOLD, 14));
 				cancelButton.addActionListener(new ActionListener() {
 					public void actionPerformed(ActionEvent e) {
 						dispose();
@@ -138,6 +119,9 @@ public class DeudaFacturas extends JDialog {
 				});
 				
 				JButton btnNewButton = new JButton("Mostrar");
+				btnNewButton.setForeground(SystemColor.text);
+				btnNewButton.setFont(new Font("Tahoma", Font.BOLD, 14));
+				btnNewButton.setBackground(SystemColor.textHighlight);
 				btnNewButton.addActionListener(new ActionListener() {
 					public void actionPerformed(ActionEvent e) {
 						mostrarFactura();
