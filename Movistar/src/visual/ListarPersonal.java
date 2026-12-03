@@ -83,109 +83,111 @@ public class ListarPersonal extends JDialog {
 		});
 		btnCancelar.setBounds(515, 499, 97, 25);
 		contentPane.add(btnCancelar);
-		
+
 		panel = new JPanel();
 		panel.setBackground(SystemColor.textHighlight);
 		panel.setBounds(0, 0, 622, 85);
 		contentPane.add(panel);
 		panel.setLayout(null);
-		
-				JLabel lblNewLabel = new JLabel("New label");
-				lblNewLabel.setBounds(12, 18, 60, 51);
-				panel.add(lblNewLabel);
-				lblNewLabel.setIcon(new ImageIcon(ListarPersonal.class.getResource("/images/movistar_Blanco.png")));
+
+		JLabel lblNewLabel = new JLabel("New label");
+		lblNewLabel.setBounds(12, 18, 60, 51);
+		panel.add(lblNewLabel);
+		lblNewLabel.setIcon(new ImageIcon(ListarPersonal.class.getResource("/images/movistar_Blanco.png")));
+
+		JLabel lblNewLabel_1 = new JLabel("Listado Del Personal");
+		lblNewLabel_1.setBounds(84, 18, 250, 46);
+		panel.add(lblNewLabel_1);
+		lblNewLabel_1.setForeground(SystemColor.text);
+		lblNewLabel_1.setFont(new Font("Microsoft YaHei UI", Font.BOLD, 18));
+
+		panel_1 = new JPanel();
+		panel_1.setBackground(SystemColor.inactiveCaptionBorder);
+		panel_1.setBorder(new TitledBorder(null, "", TitledBorder.LEADING, TitledBorder.TOP, null, null));
+		panel_1.setBounds(12, 98, 598, 48);
+		contentPane.add(panel_1);
+		panel_1.setLayout(null);
+
+		rdbtnTodos = new JRadioButton("Todos");
+		rdbtnTodos.setFont(new Font("Tahoma", Font.BOLD, 15));
+		rdbtnTodos.setBackground(SystemColor.inactiveCaptionBorder);
+		rdbtnTodos.setBounds(22, 16, 97, 23);
+		panel_1.add(rdbtnTodos);
+		rdbtnTodos.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				cargarPersonal("Todos");
+			}
+		});
+		rdbtnTodos.setSelected(true);
+		buttonGroup.add(rdbtnTodos);
+
+		rdbtnComercial = new JRadioButton("Comercial");
+		rdbtnComercial.setBackground(SystemColor.inactiveCaptionBorder);
+		rdbtnComercial.setFont(new Font("Tahoma", Font.BOLD, 15));
+		rdbtnComercial.setBounds(229, 16, 109, 23);
+		panel_1.add(rdbtnComercial);
+		rdbtnComercial.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				cargarPersonal("Comercial");
+			}
+		});
+		buttonGroup.add(rdbtnComercial);
+
+		rdbtnAdm = new JRadioButton("Administrativo");
+		rdbtnAdm.setFont(new Font("Tahoma", Font.BOLD, 15));
+		rdbtnAdm.setBackground(SystemColor.inactiveCaptionBorder);
+		rdbtnAdm.setBounds(440, 16, 139, 23);
+		panel_1.add(rdbtnAdm);
+		rdbtnAdm.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				cargarPersonal("Administrativo");
+			}
+		});
+		buttonGroup.add(rdbtnAdm);
+		btnMostrar = new JButton("Mostrar");
+		btnMostrar.setForeground(Color.WHITE);
+		btnMostrar.setFont(new Font("Tahoma", Font.BOLD, 14));
+		btnMostrar.setBackground(SystemColor.textHighlight);
+		btnMostrar.setBounds(409, 498, 97, 25);
+		contentPane.add(btnMostrar);
+		btnMostrar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				int filaVista = tablePersonal.getSelectedRow();
+				if (filaVista < 0) {
+					javax.swing.JOptionPane.showMessageDialog(
+							ListarPersonal.this,
+							"Selecciona un empleado en la tabla.",
+							"Aviso",
+							javax.swing.JOptionPane.WARNING_MESSAGE
+							);
+					return;
+				}
+
+				int filaModelo = tablePersonal.convertRowIndexToModel(filaVista);
+				int idEmpleado = Integer.parseInt(model.getValueAt(filaModelo, 0).toString());
+				Personal selec = Movistar.getInstance().buscarEmpleado(idEmpleado);
+
+				if (selec == null) {
+					javax.swing.JOptionPane.showMessageDialog(
+							ListarPersonal.this,
+							"No se encontró el empleado seleccionado.",
+							"Error",
+							javax.swing.JOptionPane.ERROR_MESSAGE
+							);
+					return;
+				}
+				DetallePersonal dialog = new DetallePersonal(selec);
+				dialog.setLocationRelativeTo(null);
+				dialog.setModal(true);
+				dialog.setVisible(true);
 				
-						JLabel lblNewLabel_1 = new JLabel("Listado Del Personal");
-						lblNewLabel_1.setBounds(84, 18, 250, 46);
-						panel.add(lblNewLabel_1);
-						lblNewLabel_1.setForeground(SystemColor.text);
-						lblNewLabel_1.setFont(new Font("Microsoft YaHei UI", Font.BOLD, 18));
-						
-						panel_1 = new JPanel();
-						panel_1.setBackground(SystemColor.inactiveCaptionBorder);
-						panel_1.setBorder(new TitledBorder(null, "", TitledBorder.LEADING, TitledBorder.TOP, null, null));
-						panel_1.setBounds(12, 98, 598, 48);
-						contentPane.add(panel_1);
-						panel_1.setLayout(null);
-						
-								rdbtnTodos = new JRadioButton("Todos");
-								rdbtnTodos.setFont(new Font("Tahoma", Font.BOLD, 15));
-								rdbtnTodos.setBackground(SystemColor.inactiveCaptionBorder);
-								rdbtnTodos.setBounds(22, 16, 97, 23);
-								panel_1.add(rdbtnTodos);
-								rdbtnTodos.addActionListener(new ActionListener() {
-									public void actionPerformed(ActionEvent arg0) {
-										cargarPersonal("Todos");
-									}
-								});
-								rdbtnTodos.setSelected(true);
-								buttonGroup.add(rdbtnTodos);
-								
-										rdbtnComercial = new JRadioButton("Comercial");
-										rdbtnComercial.setBackground(SystemColor.inactiveCaptionBorder);
-										rdbtnComercial.setFont(new Font("Tahoma", Font.BOLD, 15));
-										rdbtnComercial.setBounds(229, 16, 109, 23);
-										panel_1.add(rdbtnComercial);
-										rdbtnComercial.addActionListener(new ActionListener() {
-											public void actionPerformed(ActionEvent arg0) {
-												cargarPersonal("Comercial");
-											}
-										});
-										buttonGroup.add(rdbtnComercial);
-										
-												rdbtnAdm = new JRadioButton("Administrativo");
-												rdbtnAdm.setFont(new Font("Tahoma", Font.BOLD, 15));
-												rdbtnAdm.setBackground(SystemColor.inactiveCaptionBorder);
-												rdbtnAdm.setBounds(440, 16, 139, 23);
-												panel_1.add(rdbtnAdm);
-												rdbtnAdm.addActionListener(new ActionListener() {
-													public void actionPerformed(ActionEvent arg0) {
-														cargarPersonal("Administrativo");
-													}
-												});
-												buttonGroup.add(rdbtnAdm);
-												btnMostrar = new JButton("Mostrar");
-												btnMostrar.setForeground(Color.WHITE);
-												btnMostrar.setFont(new Font("Tahoma", Font.BOLD, 14));
-												btnMostrar.setBackground(SystemColor.textHighlight);
-												btnMostrar.setBounds(409, 498, 97, 25);
-												contentPane.add(btnMostrar);
-												btnMostrar.addActionListener(new ActionListener() {
-													public void actionPerformed(ActionEvent e) {
-														int filaVista = tablePersonal.getSelectedRow();
-														if (filaVista < 0) {
-															javax.swing.JOptionPane.showMessageDialog(
-																ListarPersonal.this,
-																"Selecciona un empleado en la tabla.",
-																"Aviso",
-																javax.swing.JOptionPane.WARNING_MESSAGE
-															);
-															return;
-														}
+				cargarPersonal("Todos");
+			}
+		});
 
-														int filaModelo = tablePersonal.convertRowIndexToModel(filaVista);
-														int idEmpleado = Integer.parseInt(model.getValueAt(filaModelo, 0).toString());
-														Personal selec = Movistar.getInstance().buscarEmpleado(idEmpleado);
-
-														if (selec == null) {
-															javax.swing.JOptionPane.showMessageDialog(
-																ListarPersonal.this,
-																"No se encontró el empleado seleccionado.",
-																"Error",
-																javax.swing.JOptionPane.ERROR_MESSAGE
-															);
-															return;
-														}
-														DetallePersonal dialog = new DetallePersonal(selec);
-														 dialog.setModal(true);
-														 dialog.setVisible(true);
-														 cargarPersonal("Todos");
-													}
-												});
-												
 	}
 
-	
+
 	private void cargarPersonal(String filtro) {
 		// TODO Auto-generated method stub
 		model.setRowCount(0);
