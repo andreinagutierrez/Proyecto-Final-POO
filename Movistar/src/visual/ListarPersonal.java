@@ -147,7 +147,7 @@ public class ListarPersonal extends JDialog {
 												btnMostrar = new JButton("Mostrar");
 												btnMostrar.setForeground(Color.WHITE);
 												btnMostrar.setFont(new Font("Tahoma", Font.BOLD, 14));
-												btnMostrar.setBackground(Color.BLUE);
+												btnMostrar.setBackground(SystemColor.textHighlight);
 												btnMostrar.setBounds(409, 498, 97, 25);
 												contentPane.add(btnMostrar);
 												btnMostrar.addActionListener(new ActionListener() {

@@ -44,14 +44,18 @@ public class DetallePersonal extends JDialog {
 	public DetallePersonal(Personal emp) {
 		logueado = emp;
 		setTitle("Detalle Personal");
-		setBounds(100, 100, 317, 617);
+		setBounds(100, 100, 594, 705);
 		getContentPane().setLayout(new BorderLayout());
+		contentPanel.setBackground(SystemColor.inactiveCaptionBorder);
 		contentPanel.setBorder(new EmptyBorder(5, 5, 5, 5));
 		getContentPane().add(contentPanel, BorderLayout.CENTER);
 		
 		JPanel panel = new JPanel();
+		panel.setBounds(5, 5, 564, 65);
+		panel.setBackground(SystemColor.textHighlight);
 		
 		JPanel panel_2 = new JPanel();
+		panel_2.setBounds(5, 83, 557, 358);
 		panel_2.setLayout(null);
 		panel_2.setBorder(new TitledBorder(null, "", TitledBorder.LEADING, TitledBorder.TOP, null, null));
 		panel_2.setBackground(SystemColor.window);
@@ -59,7 +63,7 @@ public class DetallePersonal extends JDialog {
 		JLabel lblDatosEmpleado = new JLabel("Datos Empleado");
 		lblDatosEmpleado.setForeground(SystemColor.menu);
 		lblDatosEmpleado.setFont(new Font("Lucida Grande", Font.BOLD, 14));
-		lblDatosEmpleado.setBounds(14, 0, 94, 34);
+		lblDatosEmpleado.setBounds(14, 0, 141, 34);
 		panel_2.add(lblDatosEmpleado);
 		
 		JLabel label_1 = new JLabel("Nombre");
@@ -69,26 +73,26 @@ public class DetallePersonal extends JDialog {
 		
 		JLabel label_2 = new JLabel("Apellido");
 		label_2.setFont(new Font("Tahoma", Font.BOLD, 13));
-		label_2.setBounds(152, 52, 85, 16);
+		label_2.setBounds(294, 52, 85, 16);
 		panel_2.add(label_2);
 		
 		textNombre = new JTextField();
 		textNombre.setColumns(10);
 		textNombre.setText(logueado.getNombre());
-		textNombre.setBounds(14, 75, 116, 25);
+		textNombre.setBounds(14, 75, 223, 34);
 		panel_2.add(textNombre);
 		
 		textApellido = new JTextField();
 		textApellido.setColumns(10);
 		textApellido.setText(logueado.getApellidos());
-		textApellido.setBounds(152, 75, 123, 25);
+		textApellido.setBounds(294, 75, 240, 34);
 		panel_2.add(textApellido);
 		
 		textCedula = new JTextField();
 		textCedula.setEditable(false);
 		textCedula.setColumns(10);
 		textCedula.setText(logueado.getCedula());
-		textCedula.setBounds(14, 154, 116, 22);
+		textCedula.setBounds(14, 154, 223, 34);
 		panel_2.add(textCedula);
 		
 		JLabel label_3 = new JLabel("C\u00E9dula");
@@ -98,13 +102,13 @@ public class DetallePersonal extends JDialog {
 		
 		JLabel lblCorreo = new JLabel("Correo");
 		lblCorreo.setFont(new Font("Tahoma", Font.BOLD, 13));
-		lblCorreo.setBounds(152, 131, 85, 16);
+		lblCorreo.setBounds(294, 131, 85, 16);
 		panel_2.add(lblCorreo);
 		
 		textCorreo = new JTextField();
 		textCorreo.setColumns(10);
 		textCorreo.setText(logueado.getCorreo());
-		textCorreo.setBounds(152, 154, 123, 22);
+		textCorreo.setBounds(294, 154, 240, 34);
 		panel_2.add(textCorreo);
 		
 		JLabel label_5 = new JLabel("Usuario");
@@ -116,19 +120,19 @@ public class DetallePersonal extends JDialog {
 		textUsuario.setEditable(false);
 		textUsuario.setColumns(10);
 		textUsuario.setText(logueado.getUsuario());
-		textUsuario.setBounds(14, 291, 188, 22);
+		textUsuario.setBounds(14, 291, 261, 34);
 		panel_2.add(textUsuario);
 		
 		JPanel panel_3 = new JPanel();
 		panel_3.setLayout(null);
 		panel_3.setBackground(SystemColor.textHighlight);
-		panel_3.setBounds(0, 0, 296, 39);
+		panel_3.setBounds(0, 0, 562, 39);
 		panel_2.add(panel_3);
 		
 		JPanel panel_4 = new JPanel();
 		panel_4.setLayout(null);
 		panel_4.setBackground(SystemColor.textHighlight);
-		panel_4.setBounds(0, 209, 296, 39);
+		panel_4.setBounds(0, 209, 562, 39);
 		panel_2.add(panel_4);
 		
 		JLabel label_6 = new JLabel("Datos Usuario");
@@ -138,8 +142,14 @@ public class DetallePersonal extends JDialog {
 		panel_4.add(label_6);
 		
 		JPanel panel_1 = new JPanel();
+		panel_1.setBackground(SystemColor.inactiveCaptionBorder);
+		panel_1.setBounds(5, 448, 564, 112);
 		
 		JButton btnNewButton = new JButton("Desactivar");
+		btnNewButton.setBackground(Color.RED);
+		btnNewButton.setForeground(SystemColor.text);
+		btnNewButton.setFont(new Font("Tahoma", Font.BOLD, 14));
+		btnNewButton.setBounds(454, 585, 115, 25);
 		if(logueado instanceof Administrativo) {
 			btnNewButton.setVisible(false);
 		}
@@ -193,83 +203,46 @@ public class DetallePersonal extends JDialog {
 			}
 		});
 		
-		GroupLayout gl_contentPanel = new GroupLayout(contentPanel);
-		gl_contentPanel.setHorizontalGroup(
-			gl_contentPanel.createParallelGroup(Alignment.LEADING)
-				.addComponent(panel, GroupLayout.DEFAULT_SIZE, 349, Short.MAX_VALUE)
-				.addGroup(gl_contentPanel.createSequentialGroup()
-					.addGroup(gl_contentPanel.createParallelGroup(Alignment.TRAILING, false)
-						.addComponent(panel_1, Alignment.LEADING, 0, 0, Short.MAX_VALUE)
-						.addComponent(panel_2, Alignment.LEADING, GroupLayout.DEFAULT_SIZE, 298, Short.MAX_VALUE))
-					.addContainerGap(51, Short.MAX_VALUE))
-				.addGroup(Alignment.TRAILING, gl_contentPanel.createSequentialGroup()
-					.addContainerGap(184, Short.MAX_VALUE)
-					.addComponent(btnNewButton)
-					.addContainerGap())
-		);
-		gl_contentPanel.setVerticalGroup(
-			gl_contentPanel.createParallelGroup(Alignment.LEADING)
-				.addGroup(gl_contentPanel.createSequentialGroup()
-					.addComponent(panel, GroupLayout.PREFERRED_SIZE, 71, GroupLayout.PREFERRED_SIZE)
-					.addPreferredGap(ComponentPlacement.RELATED)
-					.addComponent(panel_2, GroupLayout.PREFERRED_SIZE, 358, GroupLayout.PREFERRED_SIZE)
-					.addPreferredGap(ComponentPlacement.RELATED)
-					.addComponent(panel_1, GroupLayout.PREFERRED_SIZE, 65, GroupLayout.PREFERRED_SIZE)
-					.addPreferredGap(ComponentPlacement.RELATED, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-					.addComponent(btnNewButton))
-		);
-		
 		JLabel lblNewLabel_1 = new JLabel("Tipo de Trabajador");
+		lblNewLabel_1.setForeground(SystemColor.controlLtHighlight);
+		lblNewLabel_1.setBounds(12, 13, 154, 17);
+		lblNewLabel_1.setFont(new Font("Tahoma", Font.BOLD, 14));
+		lblNewLabel_1.setBackground(SystemColor.controlText);
 		
 		textTipo = new JTextField();
+		textTipo.setBounds(12, 53, 540, 40);
 		textTipo.setText((logueado instanceof Comercial) ? "Comercial" : "Administrativo");
 		textTipo.setEditable(false);
 		textTipo.setColumns(10);
-		GroupLayout gl_panel_1 = new GroupLayout(panel_1);
-		gl_panel_1.setHorizontalGroup(
-			gl_panel_1.createParallelGroup(Alignment.LEADING)
-				.addGroup(gl_panel_1.createSequentialGroup()
-					.addContainerGap()
-					.addGroup(gl_panel_1.createParallelGroup(Alignment.LEADING)
-						.addComponent(lblNewLabel_1)
-						.addComponent(textTipo, GroupLayout.PREFERRED_SIZE, 188, GroupLayout.PREFERRED_SIZE))
-					.addContainerGap(104, Short.MAX_VALUE))
-		);
-		gl_panel_1.setVerticalGroup(
-			gl_panel_1.createParallelGroup(Alignment.LEADING)
-				.addGroup(gl_panel_1.createSequentialGroup()
-					.addContainerGap()
-					.addComponent(lblNewLabel_1)
-					.addPreferredGap(ComponentPlacement.UNRELATED)
-					.addComponent(textTipo, GroupLayout.PREFERRED_SIZE, 22, GroupLayout.PREFERRED_SIZE)
-					.addContainerGap(9, Short.MAX_VALUE))
-		);
-		panel_1.setLayout(gl_panel_1);
+		contentPanel.setLayout(null);
+		panel.setLayout(null);
 		
 		JLabel lblNewLabel = new JLabel("Detalles Empleado");
-		GroupLayout gl_panel = new GroupLayout(panel);
-		gl_panel.setHorizontalGroup(
-			gl_panel.createParallelGroup(Alignment.LEADING)
-				.addGroup(gl_panel.createSequentialGroup()
-					.addContainerGap()
-					.addComponent(lblNewLabel)
-					.addContainerGap(463, Short.MAX_VALUE))
-		);
-		gl_panel.setVerticalGroup(
-			gl_panel.createParallelGroup(Alignment.LEADING)
-				.addGroup(gl_panel.createSequentialGroup()
-					.addGap(27)
-					.addComponent(lblNewLabel)
-					.addContainerGap(28, Short.MAX_VALUE))
-		);
-		panel.setLayout(gl_panel);
-		contentPanel.setLayout(gl_contentPanel);
+		lblNewLabel.setForeground(SystemColor.text);
+		lblNewLabel.setFont(new Font("Microsoft YaHei UI", Font.BOLD, 17));
+		lblNewLabel.setBounds(12, 13, 207, 39);
+		panel.add(lblNewLabel);
+		contentPanel.add(panel);
+		contentPanel.add(panel_1);
+		panel_1.setLayout(null);
+		panel_1.add(lblNewLabel_1);
+		panel_1.add(textTipo);
+		
+		JPanel panel_5 = new JPanel();
+		panel_5.setBackground(SystemColor.textHighlight);
+		panel_5.setBounds(0, 0, 564, 40);
+		panel_1.add(panel_5);
+		contentPanel.add(panel_2);
+		contentPanel.add(btnNewButton);
 		{
 			JPanel buttonPane = new JPanel();
 			buttonPane.setLayout(new FlowLayout(FlowLayout.RIGHT));
 			getContentPane().add(buttonPane, BorderLayout.SOUTH);
 			{
 				JButton okButton = new JButton("Guardar Cambios");
+				okButton.setForeground(SystemColor.text);
+				okButton.setFont(new Font("Tahoma", Font.BOLD, 14));
+				okButton.setBackground(SystemColor.textHighlight);
 				okButton.addActionListener(new ActionListener() {
 					public void actionPerformed(ActionEvent e) {
 						String nombre = textNombre.getText().trim();
@@ -301,6 +274,9 @@ public class DetallePersonal extends JDialog {
 			}
 			{
 				JButton cancelButton = new JButton("Cerrar");
+				cancelButton.setBackground(Color.RED);
+				cancelButton.setFont(new Font("Tahoma", Font.BOLD, 14));
+				cancelButton.setForeground(SystemColor.text);
 				cancelButton.addActionListener(new ActionListener() {
 					public void actionPerformed(ActionEvent e) {
 						dispose();
